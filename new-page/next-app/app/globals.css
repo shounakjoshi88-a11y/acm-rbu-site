@@ -502,6 +502,36 @@ img {
   color: var(--ink-2);
 }
 
+/* ---- What we run: restrained restyle ---------------------------------- */
+/* number reads as a schematic datum chip */
+.lines .lines__n {
+  align-self: start;
+  padding: 3px 5px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  text-align: center;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.lines li { transition: border-color 0.15s ease; }
+.lines li:hover { border-bottom-color: var(--ink-3); }
+.lines li:hover .lines__n { color: var(--ink); border-color: var(--ink); }
+/* clearer hierarchy inside each programme line */
+.lines__last {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.lines__last .latest {
+  font-weight: 700;
+  color: var(--ink);
+}
+/* empty P6 reads as an intentional open slot, not a missing card */
+.lines .lines__open { border-bottom-style: dashed; }
+.lines__open .lines__n { border-style: dashed; }
+@media (prefers-reduced-motion: reduce) {
+  .lines .lines__n, .lines li { transition: none; }
+}
+
 /* recent events */
 .log {
   margin-top: 30px;

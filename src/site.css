@@ -876,6 +876,43 @@ html.no-gl .steps__caption {
   color: var(--fg-3);
 }
 
+/* ---- What we run: restrained restyle ---------------------------------- */
+/* number reads as a schematic datum chip, not a grey label */
+.grid6 .grid6__n {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--fg-2);
+  background: var(--bg);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.grid6 li:hover .grid6__n { color: var(--accent); border-color: var(--accent); }
+/* clearer hierarchy inside each programme line */
+.grid6 li { transition: border-color 0.15s ease; }
+.grid6 li:hover { border-bottom-color: var(--fg-3); }
+.grid6 h3 { margin-top: 2px; }
+.grid6 .grid6__last {
+  display: block;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+/* "Latest:" becomes a small accent label; the fact stays verbatim */
+.grid6__last .latest {
+  font-weight: 600;
+  color: var(--fg-2);
+  letter-spacing: 0.01em;
+}
+/* empty P6 reads as an intentional open slot, not a missing card */
+.grid6__open {
+  border-bottom-style: dashed !important;
+}
+.grid6__open .grid6__n { border-style: dashed; }
+.grid6__open p { color: var(--fg-3); }
+@media (prefers-reduced-motion: reduce) {
+  .grid6 .grid6__n, .grid6 li { transition: none; }
+}
+
 /* --------------------------------------------------------------- ticker -- */
 
 /* The chapter's record, running: the events it has already held, set in outline

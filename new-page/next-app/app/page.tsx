@@ -299,7 +299,7 @@ export default function Home() {
                 <div>
                   <h3>Workshops and bootcamps</h3>
                   <p>Hands-on learning in AI/ML, cybersecurity, web development and open source.</p>
-                  <p className="lines__last">Latest: Fundamentals of Deep Learning with NVIDIA, March 2024.</p>
+                  <p className="lines__last"><span className="latest">Latest:</span> Fundamentals of Deep Learning with NVIDIA, March 2024.</p>
                 </div>
               </li>
               <li>
@@ -307,7 +307,7 @@ export default function Home() {
                 <div>
                   <h3>Hackathons and contests</h3>
                   <p>Competitive programming that sharpens how you think under a clock.</p>
-                  <p className="lines__last">Latest: Prajwalan, a DSA contest with ₹12,000 in prizes, October 2025.</p>
+                  <p className="lines__last"><span className="latest">Latest:</span> Prajwalan, a DSA contest with ₹12,000 in prizes, October 2025.</p>
                 </div>
               </li>
               <li>
@@ -315,7 +315,7 @@ export default function Home() {
                 <div>
                   <h3>Talks and guest lectures</h3>
                   <p>Sessions with engineers, alumni and researchers who do the work.</p>
-                  <p className="lines__last">Latest: a principal engineer at Autodesk on cracking MNC interviews, March 2025.</p>
+                  <p className="lines__last"><span className="latest">Latest:</span> a principal engineer at Autodesk on cracking MNC interviews, March 2025.</p>
                 </div>
               </li>
               <li>
@@ -323,7 +323,7 @@ export default function Home() {
                 <div>
                   <h3>Research and paper writing</h3>
                   <p>Academic writing, and sending students to conferences and journals.</p>
-                  <p className="lines__last">Latest: the ACM Winter School on Digital Twins, December 2025.</p>
+                  <p className="lines__last"><span className="latest">Latest:</span> the ACM Winter School on Digital Twins, December 2025.</p>
                 </div>
               </li>
               <li>
@@ -331,7 +331,7 @@ export default function Home() {
                 <div>
                   <h3>Tech for good</h3>
                   <p>Technology pointed at problems outside the campus gate.</p>
-                  <p className="lines__last">Latest: ECOTHON, the sustainability hackathon with REEF RBU.</p>
+                  <p className="lines__last"><span className="latest">Latest:</span> ECOTHON, the sustainability hackathon with REEF RBU.</p>
                 </div>
               </li>
               <li className="lines__open">
