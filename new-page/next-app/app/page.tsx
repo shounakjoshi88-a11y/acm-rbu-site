@@ -1,4 +1,5 @@
 import Experience from "@/components/Experience";
+import Journey from "@/components/Journey";
 
 /* Content from the official RBU ACM site at acm-official-website-plum.vercel.app.
    Names, roles, dates, questions and answers are kept as published there. */
@@ -169,6 +170,7 @@ export default function Home() {
       <Experience />
 
       <div className="chapters">
+        <Journey />
         <section className="chapter chapter--hero" id="top" aria-labelledby="hero-title">
           <div className="chapter__panel">
             <p className="dateline">

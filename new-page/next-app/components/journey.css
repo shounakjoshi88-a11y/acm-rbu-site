@@ -1,0 +1,71 @@
+/* Thread journey overlay: never intercepts clicks or scrolling. */
+.journey {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.journey__thread {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.journey__line-bg {
+  fill: none;
+  stroke: var(--accent, #2f6df6);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 9;
+  opacity: 0.28;
+}
+.journey__line {
+  fill: none;
+  stroke: var(--accent, #2f6df6);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+.journey__node {
+  fill: var(--panel, #fbf7ef);
+  stroke: var(--accent, #2f6df6);
+  stroke-width: 2;
+  opacity: 0.45;
+  transition: opacity 0.3s ease, r 0.3s ease;
+}
+.journey__node.is-active {
+  opacity: 1;
+  r: 10;
+}
+
+.journey__boat {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 64px;
+  margin-left: -60px;
+  margin-top: -32px;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 7px 6px rgba(60, 50, 40, 0.28)) drop-shadow(0 0 12px rgba(47, 109, 246, 0.12));
+  will-change: transform;
+}
+.journey__boat img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 700px) {
+  .journey__boat { width: 80px; height: 44px; margin-left: -40px; margin-top: -22px; }
+  .journey__line { stroke-width: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey__node { transition: none; }
+}

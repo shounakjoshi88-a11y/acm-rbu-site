@@ -1,0 +1,175 @@
+"use client";
+
+/**
+ * Thread journey.
+ *
+ * Draws one continuous thread through every chapter. The approved paper boat
+ * rides the thread: it follows the curve via getPointAtLength, banks with the
+ * tangent, and swirls at each section marker before sailing on. No new copy.
+ */
+
+import { useEffect, useRef } from "react";
+import "./journey.css";
+
+const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+export default function Journey() {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const bgRef = useRef<SVGPathElement>(null);
+  const boatRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wrap = wrapRef.current,
+      path = pathRef.current,
+      boat = boatRef.current;
+    if (!wrap || !path || !boat) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    let length = 0;
+    let anchors: number[] = [];
+    let top = 0,
+      height = 1;
+    let progress = 0;
+
+    const measure = () => {
+      const rect = wrap.getBoundingClientRect();
+      top = rect.top + window.scrollY;
+      height = Math.max(1, rect.height);
+      wrap.style.height = `${height}px`;
+
+      const parent = wrap.parentElement;
+      const sections = Array.from(parent?.querySelectorAll<HTMLElement>("section[id]") ?? []);
+      const w = rect.width;
+      const panel = parent?.querySelector<HTMLElement>(".chapter__panel");
+      const panelRight = panel ? panel.getBoundingClientRect().right - rect.left : w * 0.6;
+      // two lanes just outside the panels, so the thread never crosses copy
+      const limit = w - (w < 700 ? 46 : 14);
+      const laneA = Math.min(limit, panelRight + 26);
+      const laneB = Math.min(limit, panelRight + 164);
+      const pts = sections.map((s, i) => {
+        const r = s.getBoundingClientRect();
+        const y = r.top + window.scrollY - top + r.height * 0.52;
+        const x = i % 2 === 0 ? laneA : laneB;
+        return { x, y };
+      });
+      if (pts.length < 2) return;
+
+      // one smooth continuous curve through all section points
+      let d = `M ${laneA} ${Math.max(0, pts[0].y - height * 0.08)}`;
+      d += ` C ${laneA} ${pts[0].y * 0.5}, ${pts[0].x} ${pts[0].y * 0.55}, ${pts[0].x} ${pts[0].y}`;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1],
+          b = pts[i],
+          mid = (a.y + b.y) / 2;
+        d += ` C ${a.x} ${mid}, ${b.x} ${mid}, ${b.x} ${b.y}`;
+      }
+      d += ` C ${pts[pts.length - 1].x} ${pts[pts.length - 1].y + height * 0.06}, ${laneA} ${height - height * 0.04}, ${laneA} ${height}`;
+      path.setAttribute("d", d);
+      bgRef.current?.setAttribute("d", d);
+
+      length = path.getTotalLength();
+      path.style.strokeDasharray = `${length}`;
+      anchors = pts.map((p) => {
+        // find the nearest length on the path to this anchor
+        let best = 0,
+          bestD = Infinity;
+        for (let l = 0; l <= length; l += Math.max(2, length / 400)) {
+          const q = path.getPointAtLength(l);
+          const dist = (q.x - p.x) ** 2 + (q.y - p.y) ** 2;
+          if (dist < bestD) {
+            bestD = dist;
+            best = l;
+          }
+        }
+        return length > 0 ? best / length : 0;
+      });
+      wrap.querySelectorAll<SVGCircleElement>(".journey__node").forEach((n, i) => {
+        n.setAttribute("cx", String(pts[i].x));
+        n.setAttribute("cy", String(pts[i].y));
+      });
+    };
+
+    const render = (ms: number) => {
+      const viewportCenter = window.scrollY + window.innerHeight * 0.45;
+      progress = clamp((viewportCenter - top) / height);
+      // The thread weaves horizontally, so path length != vertical distance.
+      // Find the length whose point sits at the viewport's document Y.
+      const targetY = progress * height;
+      let lo = 0,
+        hi = length;
+      for (let i = 0; i < 18; i++) {
+        const mid = (lo + hi) / 2;
+        if (path.getPointAtLength(mid).y < targetY) lo = mid;
+        else hi = mid;
+      }
+      const at = clamp((lo + hi) / 2, 0, length);
+      const drawn = length > 0 ? at / length : 0;
+      path.style.strokeDashoffset = `${length - at}`;
+
+      const p = path.getPointAtLength(at);
+      const ahead = path.getPointAtLength(Math.min(length, at + 12));
+      const tangent = (Math.atan2(ahead.y - p.y, ahead.x - p.x) * 180) / Math.PI;
+
+      // swirl strength peaks at each section marker
+      let swirl = 0;
+      let nearest = -1,
+        nearestD = 1;
+      anchors.forEach((a, i) => {
+        const dist = Math.abs(drawn - a);
+        const s = Math.exp(-((dist / 0.032) ** 2));
+        if (s > swirl) swirl = s;
+        if (dist < nearestD) {
+          nearestD = dist;
+          nearest = i;
+        }
+      });
+      const t = ms / 1000;
+      // keep the boat readable: gentle bank, not full tangent rotation
+      const bank = clamp((tangent - 90) / 90, -1, 1) * 26;
+      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 46;
+      const orbit = reduced ? 0 : swirl * 18;
+      const ox = reduced ? 0 : Math.cos(t * 4.1) * orbit;
+      const oy = reduced ? 0 : Math.sin(t * 4.1) * orbit * 0.6;
+
+      const screenY = p.y + top - window.scrollY;
+      boat.style.opacity = screenY > -120 && screenY < window.innerHeight + 120 ? "1" : "0";
+      boat.style.transform = `translate3d(${p.x + ox}px, ${screenY + oy}px, 0) rotate(${bank + spin}deg)`;
+
+      wrap.querySelectorAll<SVGCircleElement>(".journey__node").forEach((n, i) => {
+        n.classList.toggle("is-active", i === nearest && nearestD < 0.04);
+      });
+
+      raf = requestAnimationFrame(render);
+    };
+
+    measure();
+    window.addEventListener("resize", measure);
+    // fonts/images can shift section heights; remeasure once settled
+    const t1 = window.setTimeout(measure, 400);
+    raf = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", measure);
+      window.clearTimeout(t1);
+    };
+  }, []);
+
+  return (
+    <div className="journey" ref={wrapRef} aria-hidden="true">
+      <svg className="journey__thread" width="100%" height="100%" preserveAspectRatio="none">
+        <path ref={bgRef} className="journey__line-bg" />
+        <path ref={pathRef} className="journey__line" />
+        {Array.from({ length: 10 }, (_, i) => (
+          <circle key={i} className="journey__node" r="6" cx="0" cy="0" />
+        ))}
+      </svg>
+      <div className="journey__boat" ref={boatRef}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/next/paper-boat.svg" alt="" width="120" height="64" />
+      </div>
+    </div>
+  );
+}
