@@ -997,10 +997,6 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* paper boat: the approved chapter artwork; sails out with scroll */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <div className="ps-boat" aria-hidden="true"><img src="/next/paper-boat.svg" alt="" width="150" height="80" /></div>
-
         <button className="ar ps-pv" aria-label="Previous page"><svg viewBox="0 0 46 18"><path d="M44 9H3M10 2 3 9l7 7" /></svg></button>
         <button className="ar ps-nx" aria-label="Next page"><svg viewBox="0 0 46 18"><path d="M2 9h41M36 2l7 7-7 7" /></svg></button>
         <div className="ps-ttl">Open the book</div>

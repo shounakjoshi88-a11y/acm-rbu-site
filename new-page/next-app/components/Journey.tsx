@@ -130,10 +130,10 @@ export default function Journey() {
       // (the thread mostly drops, so tangent ~90deg => boat reads vertical)
       // thread-boat.svg already points down; tangent 90deg => zero rotation
       const align = tangent - 90;
-      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 36;
-      const orbit = reduced ? 0 : swirl * 18;
-      const ox = reduced ? 0 : Math.cos(t * 4.1) * orbit;
-      const oy = reduced ? 0 : Math.sin(t * 4.1) * orbit * 0.6;
+      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 22;
+      // stay centred on the thread: swirl is a spin, not a drift
+      const ox = 0;
+      const oy = 0;
 
       const screenY = p.y + top - window.scrollY;
       boat.style.opacity = screenY > -120 && screenY < window.innerHeight + 120 ? "1" : "0";
