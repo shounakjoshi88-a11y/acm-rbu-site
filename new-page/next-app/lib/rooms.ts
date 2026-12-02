@@ -293,7 +293,27 @@ const compute: Room = {
   ],
 };
 
-export const ROOMS: Room[] = [village, steam, dawn, compute];
+// Pop-up geometry mirrors the source scenes' `tr` arrays; the artwork itself
+// is baked from the source canvases in lib/textures.ts.
+const villageSpread: Room = { ...village, popups: [
+  { size: 0.46, at: [0.84, 0.16], draw: tree },
+  { size: 0.26, at: [0.42, 0.74], draw: windmill },
+] };
+const steamSpread: Room = { ...steam, popups: [
+  { size: 0.5, at: [0.55, 0.04], draw: train },
+  { size: 0.17, at: [0.82, 0.72], draw: gear },
+  { size: 0.12, at: [0.7, 0.86], draw: gear },
+] };
+const dawnSpread: Room = { ...dawn, popups: [
+  { size: 0.26, at: [0.55, 0.4], draw: crt },
+  { size: 0.24, at: [0.82, 0.14], draw: mainframe },
+] };
+const boatSpread: Room = { ...compute, name: "纸舟远行", mood: "the paper boat sails away", popups: [
+  { size: 0.4, at: [0.86, 0.1], draw: tree },
+  { size: 0.2, at: [0.1, 0.1], draw: boat },
+] };
+
+export const ROOMS: Room[] = [villageSpread, steamSpread, dawnSpread, boatSpread];
 
 export function drawFrontCover(s: Sketch) {
   s.rect(0.07, 0.07, 0.86, 0.86, { w: 3 });
