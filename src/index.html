@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f9fc">
+<meta name="theme-color" content="#ffffff">
 <title>ACM RBU Student Chapter — Association for Computing Machinery, Ramdeobaba University</title>
 <meta name="description" content="The official ACM Student Chapter at Ramdeobaba University, Nagpur. Hands-on workshops, hackathons, mentorship and projects — assembled by students since 18 October 2018.">
 <link rel="canonical" href="https://acm-rbu-site.vercel.app/">
@@ -25,14 +25,17 @@
 <link rel="apple-touch-icon" href="media/acm-logo-200.png">
 <script>document.documentElement.classList.remove("no-js");
 document.documentElement.classList.add("js");
-try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.classList.add("ink")}}catch(e){}</script>
+/* if the motion module never arrives, stop the stylesheet waiting for it */
+setTimeout(function () {
+  if (!window.__motion) document.documentElement.classList.add("no-motion");
+}, 2200)</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
-<link rel="stylesheet" href="ink.css">
+<script type="module" src="site.js"></script>
 <script type="module" src="scene.js"></script>
-<script src="theme.js" defer></script>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -49,35 +52,43 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
       <a href="#work">What we run</a>
       <a href="#events">Events</a>
       <a href="#crew">Crew</a>
-      <a href="net.html">Network</a>
     </nav>
-    <div class="themes" role="group" aria-label="Colour theme">
-      <button class="themes__btn" type="button" data-theme-set="paper">Paper</button>
-      <button class="themes__btn" type="button" data-theme-set="ink">Ink</button>
-    </div>
     <a class="btn btn--primary btn--sm" href="#join">Join</a>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ============ hero: the machine, assembled by scroll ============ -->
+  <!-- ============ hero: the mark, drawn in ink as you scroll ============ -->
   <section class="hero" id="hero">
     <div class="hero__pin">
-      <div class="hero__copy wrap">
-        <h1>Where computing is built,<br>not just studied.</h1>
-        <p class="hero__lead">The ACM student chapter at Ramdeobaba University, Nagpur.
-        Eight years of workshops, hackathons and late-night builds, run by students for students.</p>
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="#join">Join the chapter</a>
-          <a class="btn btn--quiet" href="#record">See the record</a>
+      <div class="wrap hero__inner">
+        <p class="dateline">
+          <span>Established 18 October 2018</span>
+          <span class="dateline__end">Session 2026–27</span>
+        </p>
+        <div class="hero__copy">
+          <h1>Where computing is built, not just studied.</h1>
+          <p class="hero__lead">The ACM student chapter at Ramdeobaba University, Nagpur.
+          Eight years of workshops, hackathons and late-night builds, run by students for students.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#join">Join the chapter</a>
+            <a class="hero__next" href="#record">See the record</a>
+          </div>
         </div>
-      </div>
 
-      <div class="stage-wrap">
+        <div class="stage-wrap">
         <canvas class="stage-glow" data-glow aria-hidden="true"></canvas>
         <canvas class="stage" data-stage aria-hidden="true"></canvas>
         <img class="stage-poster" src="media/board-poster.jpg" alt="The chapter's mark drawn as a field of blue ink glyphs: three stacked plates turning into a cube and then into the ACM chevron." width="2400" height="1600">
+
+        <div class="steps" role="group" aria-label="Choose a form of the mark">
+          <button class="steps__btn" type="button" data-form="0" aria-pressed="true"><span class="steps__n">01</span>Plates</button>
+          <button class="steps__btn" type="button" data-form="1" aria-pressed="false"><span class="steps__n">02</span>Frame</button>
+          <button class="steps__btn" type="button" data-form="2" aria-pressed="false"><span class="steps__n">03</span>Chevron</button>
+        </div>
+        <p class="steps__caption" data-form-caption aria-live="polite">Three stacked plates — the mark lying flat.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -92,37 +103,56 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
       <ol class="stats">
         <li>
           <span class="stats__n">1300</span>
-          <h3>INNOVANZA'25</h3>
-          <p>Participants in the national project competition, 14 May 2025.</p>
+          <div class="stats__body">
+            <h3>INNOVANZA'25</h3>
+            <p>Participants in the national project competition, 14 May 2025.</p>
+          </div>
         </li>
         <li>
           <span class="stats__n">300</span>
-          <h3>AICWiC 2020</h3>
-          <p>Delegates at ACM India's celebration of women in computing, 5 September 2020.</p>
+          <div class="stats__body">
+            <h3>AICWiC 2020</h3>
+            <p>Delegates at ACM India's celebration of women in computing, 5 September 2020.</p>
+          </div>
         </li>
         <li>
           <span class="stats__n">629</span>
-          <h3>One session</h3>
-          <p>Students in a single sitting for Essential Platforms for CSE, 28 November 2024.</p>
+          <div class="stats__body">
+            <h3>One session</h3>
+            <p>Students in a single sitting for Essential Platforms for CSE, 28 November 2024.</p>
+          </div>
         </li>
         <li>
           <span class="stats__n">350</span>
-          <h3>Dr. Aditya Abhyankar</h3>
-          <p>In the hall for the ACM Distinguished Speaker, 14 May 2025.</p>
+          <div class="stats__body">
+            <h3>Dr. Aditya Abhyankar</h3>
+            <p>In the hall for the ACM Distinguished Speaker, 14 May 2025.</p>
+          </div>
         </li>
         <li>
           <span class="stats__n">50</span>
-          <h3>Winter School</h3>
-          <p>Students selected nationally for Digital Twins, hosted at RBU, December 2025.</p>
+          <div class="stats__body">
+            <h3>Winter School</h3>
+            <p>Students selected nationally for Digital Twins, hosted at RBU, December 2025.</p>
+          </div>
         </li>
         <li>
           <span class="stats__n">18</span>
-          <h3>The crew</h3>
-          <p>Students who run the chapter right now, per its LinkedIn roster.</p>
+          <div class="stats__body">
+            <h3>The crew</h3>
+            <p>Students who run the chapter right now, per its LinkedIn roster.</p>
+          </div>
         </li>
       </ol>
     </div>
   </section>
+
+  <!-- ============ the record, running ============ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>INNOVANZA'25</span><span>AICWiC 2020</span><span>Winter School 2025</span><span>Prajwalan</span><span>Technofrenzy 3.0</span><span>ECOTHON 2026</span><span>TIRP 2026</span><span>INNOVANZA'25</span><span>AICWiC 2020</span><span>Winter School 2025</span><span>Prajwalan</span><span>Technofrenzy 3.0</span><span>ECOTHON 2026</span><span>TIRP 2026</span>
+    </div>
+  </div>
 
   <!-- ============ what we run ============ -->
   <section class="sect" id="work">
@@ -133,42 +163,54 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
       </header>
       <ul class="grid6">
         <li>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#f6f9fc"/><circle cx="15" cy="12" r="2" fill="#f6f9fc"/><circle cx="7" cy="17" r="2" fill="#f6f9fc"/></svg>
+          <span class="grid6__n" aria-hidden="true">P1</span>
           <h3>Workshops and bootcamps</h3>
           <p>Hands-on learning in AI/ML, cybersecurity, web development and open source.</p>
           <p class="grid6__last">Latest: Fundamentals of Deep Learning with NVIDIA, March 2024.</p>
         </li>
         <li>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/><path d="M12 12v4M9 20h6M10 16h4v4h-4z"/></svg>
+          <span class="grid6__n" aria-hidden="true">P2</span>
           <h3>Hackathons and contests</h3>
           <p>Competitive programming that sharpens how you think under a clock.</p>
           <p class="grid6__last">Latest: Prajwalan, a DSA contest with ₹12,000 in prizes, October 2025.</p>
         </li>
         <li>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+          <span class="grid6__n" aria-hidden="true">P3</span>
           <h3>Talks and guest lectures</h3>
           <p>Sessions with engineers, alumni and researchers who do the work.</p>
           <p class="grid6__last">Latest: a principal engineer at Autodesk on cracking MNC interviews, March 2025.</p>
         </li>
         <li>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+          <span class="grid6__n" aria-hidden="true">P4</span>
           <h3>Research and paper writing</h3>
           <p>Academic writing, and sending students to conferences and journals.</p>
           <p class="grid6__last">Latest: the ACM Winter School on Digital Twins, December 2025.</p>
         </li>
         <li>
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21c0-7 4-11 9-11-1 7-4 11-9 11z"/><path d="M12 21C9 16 6 14 3 14c1 5 4 7 9 7z"/><path d="M12 21v-5"/></svg>
+          <span class="grid6__n" aria-hidden="true">P5</span>
           <h3>Tech for good</h3>
           <p>Technology pointed at problems outside the campus gate.</p>
           <p class="grid6__last">Latest: ECOTHON, the sustainability hackathon with REEF RBU.</p>
         </li>
         <li class="grid6__open">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-dasharray="2 3"/></svg>
+          <span class="grid6__n" aria-hidden="true">P6</span>
           <h3>Something new</h3>
           <p>An empty slot this year's crew hasn't filled yet. It usually goes to whoever asks first.</p>
         </li>
       </ul>
     </div>
+  </section>
+
+  <!-- ============ the roll: five frames, no captions needed ============ -->
+  <section class="roll" aria-label="Photos from the chapter's events">
+    <ul class="roll__strip">
+      <li><img src="media/post-2026-02-04-c.jpg" alt="Students filling the hall during ECOTHON" width="800" height="600" loading="lazy"></li>
+      <li><img src="media/post-2026-02-04-d.jpg" alt="Two students presenting their team's idea on stage at ECOTHON" width="800" height="600" loading="lazy"></li>
+      <li><img src="media/post-2026-10-11-c.jpg" alt="Students working at lab machines during the Technical Interview Readiness Program" width="800" height="600" loading="lazy"></li>
+      <li><img src="media/post-2026-02-04-b.jpg" alt="A memento presented at the front of the hall, with the ECOTHON boards behind" width="800" height="600" loading="lazy"></li>
+      <li><img src="media/post-2026-02-04-e.jpg" alt="Judges and organisers at the front of the hall during ECOTHON" width="800" height="600" loading="lazy"></li>
+    </ul>
+    <p class="roll__note">ECOTHON and the Technical Interview Readiness Program, from the chapter's own photos.</p>
   </section>
 
   <!-- ============ events ============ -->
@@ -230,7 +272,7 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
   </section>
 
   <!-- ============ crew ============ -->
-  <section class="sect" id="crew">
+  <section class="sect sect--crew" id="crew">
     <div class="wrap">
       <header class="sect__head">
         <h2>The crew</h2>
@@ -258,11 +300,13 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
   <!-- ============ join ============ -->
   <section class="sect sect--join" id="join">
     <div class="wrap join">
-      <h2>Come build with us.</h2>
-      <p class="join__note">The chapter is students. Turn up to a workshop, pitch an event, or
-      write the first line of the next thing we ship.</p>
+      <div class="join__say">
+        <h2>Come build with us.</h2>
+        <p class="join__note">The chapter is students. Turn up to a workshop, pitch an event,
+        or write the first line of the next thing we ship.</p>
+      </div>
+      <a class="join__mail" href="mailto:info@rbustudentchapter.acm.org">info@rbustudentchapter.acm.org</a>
       <div class="join__links">
-        <a class="btn btn--inverse" href="mailto:info@rbustudentchapter.acm.org">info@rbustudentchapter.acm.org</a>
         <a class="join__text" href="https://www.instagram.com/acm_rbu/" rel="noopener" target="_blank">@acm_rbu on Instagram</a>
         <a class="join__text" href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener" target="_blank">The chapter on LinkedIn</a>
       </div>
@@ -284,7 +328,6 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
       <a href="#events">Events</a>
       <a href="#crew">Crew</a>
       <a href="#join">Join</a>
-      <a href="net.html">The network</a>
     </nav>
     <nav class="foot__col" aria-label="Elsewhere">
       <a href="https://www.acm.org" rel="noopener" target="_blank">ACM</a>
@@ -301,7 +344,7 @@ try{if(localStorage.getItem("acm-theme")==="ink"){document.documentElement.class
   </div>
   <div class="wrap foot__legal">
     <span>© 2026 ACM RBU Student Chapter</span>
-    <span>Assembled and maintained by the chapter's student crew</span>
+    <span>Assembled by the student crew.</span>
   </div>
 </footer>
 

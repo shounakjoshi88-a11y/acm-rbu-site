@@ -2,9 +2,9 @@
 /**
  * Assemble the ACM RBU site into dist/.
  *
- * Pure static output: the page, its styles, the 3D scene and the vendored
- * three.js module, plus the media folder (logo, photos, self-hosted fonts).
- * Nothing is generated for the visitor and nothing needs a server.
+ * Pure static output: the page, its styles, the 3D scene, and the media folder
+ * (logo, photos, self-hosted fonts). Nothing is generated for the visitor and
+ * nothing needs a server.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -17,18 +17,15 @@ const DIST = path.join(SITE, "dist");
 const log = (...a) => console.log(...a);
 const FILES = [
   "index.html",
-  "net.html",
   "site.css",
   "ink.css",
-  "net.css",
   "fonts.css",
   "scene.js",
-  "net.js",
-  "theme.js",
+  "site.js",
   "robots.txt",
   "sitemap.xml",
 ];
-const DIRS = ["media", "vendor"];
+const DIRS = ["media"];
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });

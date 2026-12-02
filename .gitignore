@@ -20,3 +20,7 @@ shots2/
 
 # local QA screenshots (third pass)
 shots3/
+
+# local reference material for the new page (cloned repo, user photos)
+new-page/reference/
+compare photo/

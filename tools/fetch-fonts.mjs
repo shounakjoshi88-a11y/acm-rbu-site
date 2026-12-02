@@ -7,8 +7,10 @@
  * the last face of a family+weight and non-latin glyphs (or everything) fall
  * back to system fonts.
  *
- * Fonts are the ones Modal uses on their own site: Inter for text, Fira Mono
- * for the machine labels.
+ * Archivo carries the page: it is a grotesque with a tight aperture and a heavy
+ * top end, so a masthead set at 800 still reads as a headline and not as a
+ * label. Inter takes the body copy, Fira Mono the small data labels on the
+ * record, the programme and the mark's form controls.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -25,6 +27,11 @@ const SOURCES = [
     family: "Inter",
     slug: "Inter",
     url: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+  },
+  {
+    family: "Archivo",
+    slug: "Archivo",
+    url: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap",
   },
   {
     family: "Fira Mono",

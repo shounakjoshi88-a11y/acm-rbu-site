@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACM RBU — a city folded on the river</title>
+<meta name="description" content="The ACM Student Chapter at Ramdeobaba University, Nagpur: a city folded on the river, opened one spread at a time.">
+<link rel="icon" href="media/acm-logo-200.png">
+<script>document.documentElement.classList.remove("no-js"); document.documentElement.classList.add("js");
+window.__errs = [];
+const _err = console.error;
+console.error = function (...a) { window.__errs.push(a.map(String).join(" ")); _err.apply(console, a); };
+</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+
+<div class="canvas-wrap">
+  <canvas data-canvas aria-hidden="true"></canvas>
+  <img class="fallback" src="svg art/paper-boat.svg" alt="A folded paper boat on cream paper" width="900" height="480">
+</div>
+
+<header class="topbar">
+  <a class="wordmark" href="../index.html"><img src="media/acm-logo-200.png" alt="" width="28" height="28"> ACM RBU</a>
+  <span class="topbar__note">Student Chapter · Nagpur</span>
+  <a class="topbar__join" href="#join">Join</a>
+</header>
+
+<main>
+  <!-- the book is the first thing on the page -->
+  <section class="hero" aria-label="The folded city">
+    <div class="hero__ui">
+      <p class="hero__kicker">A city folded on the river</p>
+      <h1>Where computing <em>is built.</em></h1>
+      <p class="hero__lead">Eight years of workshops, hackathons and late-night builds — opened one spread at a time.</p>
+      <div class="controls">
+        <button class="btn btn--ink" type="button" data-open aria-expanded="false">Open the book</button>
+        <button class="btn btn--ghost" type="button" data-prev aria-label="Previous room" disabled>←</button>
+        <button class="btn btn--ghost" type="button" data-next aria-label="Open the book">→</button>
+      </div>
+    </div>
+    <footer class="caption">
+      <span class="caption__room" data-room></span>
+      <span class="caption__hint" data-hint>click the cover to open</span>
+    </footer>
+  </section>
+
+  <!-- the boat carries the reader through the chapter -->
+  <section class="panel" id="record">
+    <div class="panel__inner">
+      <p class="eyebrow">01 · The record</p>
+      <h2>Six magnitudes from the chapter's own file.</h2>
+      <ol class="stats">
+        <li><b>1300</b><span>Participants in INNOVANZA'25, 14 May 2025.</span></li>
+        <li><b>300</b><span>Delegates at AICWiC 2020, 5 September 2020.</span></li>
+        <li><b>629</b><span>Students in one sitting, 28 November 2024.</span></li>
+        <li><b>350</b><span>In the hall for Dr. Aditya Abhyankar, 14 May 2025.</span></li>
+        <li><b>50</b><span>Selected nationally for the Winter School, December 2025.</span></li>
+        <li><b>18</b><span>Students who run the chapter right now.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="panel" id="work">
+    <div class="panel__inner">
+      <p class="eyebrow">02 · What we run</p>
+      <h2>Five programme lines, each with the last thing it actually did.</h2>
+      <ul class="lines">
+        <li><span>P1</span><h3>Workshops and bootcamps</h3><p>Fundamentals of Deep Learning with NVIDIA, March 2024.</p></li>
+        <li><span>P2</span><h3>Hackathons and contests</h3><p>Prajwalan, a DSA contest with ₹12,000 in prizes, October 2025.</p></li>
+        <li><span>P3</span><h3>Talks and guest lectures</h3><p>A principal engineer at Autodesk on MNC interviews, March 2025.</p></li>
+        <li><span>P4</span><h3>Research and paper writing</h3><p>The Winter School on Digital Twins, December 2025.</p></li>
+        <li><span>P5</span><h3>Tech for good</h3><p>ECOTHON, the sustainability hackathon with REEF RBU.</p></li>
+        <li><span>P6</span><h3>Something new</h3><p>An open slot this year's crew hasn't filled.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="events">
+    <div class="panel__inner">
+      <p class="eyebrow">03 · Recent events</p>
+      <h2>The last five things the chapter ran.</h2>
+      <ul class="events">
+        <li><time>October 2026</time><div><h3>Technical Interview Readiness Program</h3><p>HackerRank assessment with Lambence Pvt. Ltd. and the CDPC Cell.</p></div></li>
+        <li><time>2026</time><div><h3>ECOTHON — Code for a Greener Tomorrow</h3><p>A sustainability hackathon with REEF RBU.</p></div></li>
+        <li><time>15–24 December 2025</time><div><h3>ACM Winter School: Digital Twins</h3><p>Fifty students selected across the country.</p></div></li>
+        <li><time>12 October 2025</time><div><h3>Prajwalan — ignition of ideas</h3><p>The Diwali DSA contest on Unstop.</p></div></li>
+        <li><time>2025–26 session</time><div><h3>Technofrenzy 3.0</h3><p>Shadows of Hollywood, in three acts.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="crew">
+    <div class="panel__inner">
+      <p class="eyebrow">04 · The crew</p>
+      <h2>Two faculty coordinators and eighteen students who do the work.</h2>
+      <div class="crew">
+        <p><b>Dr. Devishree Naidu</b><span>Faculty coordinator</span></p>
+        <p><b>Prof. Dhanashree Junghare</b><span>Faculty coordinator</span></p>
+        <p><b>The student crew</b><span>Eighteen members run sessions, sponsorships, media and events.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel--join" id="join">
+    <div class="panel__inner">
+      <p class="eyebrow">05 · Join</p>
+      <h2>Come build with us.</h2>
+      <p>The chapter is students. Turn up to a workshop, pitch an event, or write the first line of the next thing we ship.</p>
+      <a class="mail" href="mailto:info@rbustudentchapter.acm.org">info@rbustudentchapter.acm.org</a>
+      <div class="links">
+        <a href="https://www.instagram.com/acm_rbu/" rel="noopener" target="_blank">@acm_rbu on Instagram</a>
+        <a href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener" target="_blank">The chapter on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 ACM RBU Student Chapter</span>
+  <span>A city folded on the river. Assembled by the student crew.</span>
+</footer>
+
+</body>
+</html>

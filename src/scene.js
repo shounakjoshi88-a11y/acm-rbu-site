@@ -11,10 +11,10 @@
    fades out of the page; a face under the key light resolves as saturated blue
    ink. Nothing here is a sprite — the sculpture is drawn one cell at a time.
 
-   Three forms trade places on a seven-second cycle: three stacked plates (the
-   cube), a cube frame, and the chapter's chevron. Two dim echoes of earlier
-   moments trail it. Scroll tilts the object and pushes the cycle on; the
-   pointer nudges it.
+   Three forms trade places when the reader asks for them: three stacked plates
+   (the cube), a cube frame, and the chapter's chevron. Two dim echoes of
+   earlier moments trail it. Scroll tilts the object; the pointer nudges it.
+   Nothing changes on a timer.
    ========================================================================== */
 
 const canvas = document.querySelector("[data-stage]");
@@ -32,7 +32,6 @@ const gl = canvas
   : null;
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const smooth = (x) => x * x * (3 - 2 * x);
 
 /* --------------------------------------------------------------- shaders -- */
 
@@ -228,6 +227,10 @@ uniform float uCell;
 uniform sampler2D uTex;
 uniform ivec2 uTS;
 uniform float uInk;
+uniform vec2 uPointer;
+uniform float uAmp;
+uniform float uLensPower;
+uniform float uLensRadius;
 
 out vec4 o;
 
@@ -281,6 +284,14 @@ vec3 ramp(float l) {
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+
+  /* The field is a lens around the pointer: each fragment samples from
+     further out than it sits, so the mark swells away from the cursor and
+     settles back as the pointer leaves. Localised, never global. */
+  vec2 d = px - uPointer;
+  float fall = exp(-dot(d, d) / (uLensRadius * uLensRadius));
+  px += normalize(d + 1e-5) * uLensPower * fall * uAmp;
+
   vec2 q = px / uCell, r = vec2(1.0, 1.732), hf = r * 0.5;
   vec2 a = mod(q, r) - hf, b = mod(q - hf, r) - hf;
   vec2 gv = dot(a, a) < dot(b, b) ? a : b;
@@ -323,9 +334,23 @@ if (!gl) {
 function boot(gl) {
   const CELL_CSS = 9; /* glyph size on screen, in CSS pixels */
   const CELL_CSS_NARROW = 7; /* a phone stage is small: finer cells keep the form readable */
-  const PERIOD = 7.0; /* seconds per form */
-  const TRANS = 1.8; /* seconds spent trading one form for the next */
   const POSTER_T = 3.2; /* a settled pose, for stills */
+
+  /* The marks the controls name, and the plain-language caption for each. */
+  const FORM_NOTES = [
+    "Three stacked plates — the mark lying flat.",
+    "A cube frame — the mark standing in air.",
+    "The chevron — the chapter's mark head on.",
+  ];
+
+  /* mix is the SDF's set of weights. It is eased toward the selected form, so
+     the object itself changes rather than switching to another object. */
+  const mix = [1, 0, 0];
+  let form = 0;
+  let breath = 0;
+
+  const buttons = [...document.querySelectorAll("[data-form]")];
+  const caption = document.querySelector("[data-form-caption]");
 
   function program(fs) {
     const p = gl.createProgram();
@@ -363,9 +388,11 @@ function boot(gl) {
 
   let W = 2;
   let H = 2;
+  let pxScale = 1; /* drawing-buffer pixels per CSS pixel */
   let CELL = 10;
   let S = 100;
   let anchorY = 0.7;
+  let shiftX = 0;
   let TW = 2;
   let TH = 2;
 
@@ -380,17 +407,28 @@ function boot(gl) {
 
     W = Math.max(2, Math.round(r.width * dpr));
     H = Math.max(2, Math.round(r.height * dpr));
+    pxScale = W / Math.max(1, r.width);
     if (canvas.width !== W) canvas.width = W;
     if (canvas.height !== H) canvas.height = H;
 
     CELL = Math.max(5, Math.round((W < 700 ? CELL_CSS_NARROW : CELL_CSS) * dpr));
 
-    /* A pinned, full-bleed stage gives the mark the bottom half of the viewport
-       and lets it rise. A slab stage — a phone, or reduced motion — has to hold
-       the whole mark, so it is scaled to its own height and centred in it. */
+    /* Three stages, three framings. A slab — a phone, tablet, or reduced motion
+       — holds the whole mark and centres it. A sidebar stage is a column of its
+       own, so the mark is centred in that column and scaled to it. A full-bleed
+       pinned stage gives the mark the right of the screen and lets it rise. */
     const slab = H < window.innerHeight * dpr * 0.8;
-    anchorY = slab ? 0.5 : 0.68;
-    S = slab ? Math.min(W * 0.3, H * 0.2) : Math.min(W * 0.3, H * (W / H > 1.2 ? 0.146 : 0.155));
+    const side = !slab && r.width < window.innerWidth * 0.72;
+
+    /* The mark now fills its column instead of sitting in it as a dot cluster.
+       The sidebar stage lifts it above the controls; a phone holds it centred. */
+    anchorY = slab ? 0.42 : side ? 0.44 : 0.6;
+    shiftX = slab || side ? 0 : W * 0.15;
+    S = slab
+      ? Math.min(W * 0.3, H * 0.23)
+      : side
+        ? Math.min(W * 0.25, H * 0.25)
+        : Math.min(W * 0.32, H * (W / H > 1.2 ? 0.22 : 0.24));
 
     TW = Math.ceil(W / CELL) + 2;
     TH = Math.ceil(H / (CELL * 0.866)) + 2;
@@ -419,6 +457,9 @@ function boot(gl) {
   let intro = reduced ? 1 : 0;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
+  /* the lens lives in drawing-buffer pixels, not viewport ones */
+  const lens = { x: 0, y: 0, tx: 0, ty: 0, amp: 0, target: 0 };
+
   function readProgress() {
     if (!hero) return 1;
     const r = hero.getBoundingClientRect();
@@ -431,25 +472,50 @@ function boot(gl) {
     (e) => {
       pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
       pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      const r = canvas.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        lens.tx = (e.clientX - r.left) * pxScale;
+        lens.ty = (e.clientY - r.top) * pxScale;
+        lens.target = 1;
+      }
     },
     { passive: true }
   );
 
+  window.addEventListener("pointerleave", () => (lens.target = 0), { passive: true });
+  document.addEventListener("mouseleave", () => (lens.target = 0));
+
   /* -------------------------------------------------------------- render -- */
 
-  function weights(tt) {
-    /* the cycle opens on the cube, which is the form the page is about */
-    const k = (Math.floor(tt / PERIOD) + 1) % 3;
-    const nx = (k + 1) % 3;
-    const tr = smooth(clamp((tt % PERIOD - (PERIOD - TRANS)) / TRANS, 0, 1));
-    const w = [0, 0, 0];
-    w[k] = 1 - tr;
-    w[nx] += tr;
-    return w;
+  /* The weights are eased, never snapped: the object trades one form for the
+     next, with a small breath as the new one settles. */
+  function easeMix(dt) {
+    const k = Math.min(1, dt * 3.4);
+    for (let i = 0; i < 3; i++) mix[i] += ((i === form ? 1 : 0) - mix[i]) * k;
+    breath *= Math.exp(-dt * 3.4);
+  }
+
+  function setForm(next, immediate = false) {
+    form = ((next % 3) + 3) % 3;
+    /* with stillness requested there is no loop to ease the weights, so the
+       form changes at once and the rest of the object stays composed */
+    if (immediate || reduced) {
+      for (let i = 0; i < 3; i++) mix[i] = i === form ? 1 : 0;
+      breath = 0;
+    } else {
+      breath = 1;
+    }
+
+    for (const b of buttons) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.form) === form));
+    }
+    if (caption) caption.textContent = FORM_NOTES[form];
+    render(lastTT, lastP);
   }
 
   function render(tt, p) {
-    const w = weights(tt);
+    const w = mix;
     lastTT = tt;
     lastP = p;
 
@@ -459,10 +525,14 @@ function boot(gl) {
     gl.uniform2f(P1.u.uRes, W, H);
     gl.uniform1f(P1.u.uCell, CELL);
     gl.uniform1f(P1.u.uT, tt);
-    gl.uniform1f(P1.u.uS, S * (1 + 0.1 * p));
+    gl.uniform1f(P1.u.uS, S * (1 + 0.1 * p + 0.05 * breath));
     gl.uniform1f(P1.u.uIntro, intro);
     gl.uniform1f(P1.u.uTilt, 0.06 * (1 - p));
-    gl.uniform2f(P1.u.uShift, pointer.x * S * 0.1, pointer.y * S * 0.07 - (0.68 - anchorY) * H);
+    gl.uniform2f(
+      P1.u.uShift,
+      pointer.x * S * 0.1 + shiftX,
+      pointer.y * S * 0.07 - (0.68 - anchorY) * H
+    );
     gl.uniform3f(P1.u.uW, w[0], w[1], w[2]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -476,6 +546,10 @@ function boot(gl) {
     gl.uniform1i(P2.u.uTex, 0);
     gl.uniform2i(P2.u.uTS, TW, TH);
     gl.uniform1f(P2.u.uInk, inkMode ? 1 : 0);
+    gl.uniform2f(P2.u.uPointer, lens.x, lens.y);
+    gl.uniform1f(P2.u.uAmp, lens.amp);
+    gl.uniform1f(P2.u.uLensPower, 38 * pxScale);
+    gl.uniform1f(P2.u.uLensRadius, 150 * pxScale);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     /* the halo is just the same frame at a fifth of the size, blown back up by
@@ -499,6 +573,7 @@ function boot(gl) {
     last = now;
     t += dt;
 
+    easeMix(dt);
     if (intro < 1) intro = Math.min(1, intro + dt / 2.2);
 
     progress = readProgress();
@@ -508,7 +583,12 @@ function boot(gl) {
     pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 2.6);
     pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 2.6);
 
-    /* scroll pushes the cycle on, so the mark answers the page */
+    /* the lens follows the pointer with a lag and fades out when it leaves */
+    lens.x += (lens.tx - lens.x) * Math.min(1, dt * 6);
+    lens.y += (lens.ty - lens.y) * Math.min(1, dt * 6);
+    lens.amp += (lens.target - lens.amp) * Math.min(1, dt * 3.2);
+
+    /* time only drives the sheen and the tilt; the form belongs to the reader */
     render(t + shown * 3.5, shown);
   }
 
@@ -525,7 +605,21 @@ function boot(gl) {
     raf = 0;
   }
 
+  /* Native buttons carry focus and keyboard activation. Left and right arrows
+     move between forms as well, the way a set of tabs would. */
+  buttons.forEach((b, i) => {
+    b.addEventListener("click", () => setForm(Number(b.dataset.form)));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = (i + (e.key === "ArrowRight" ? 1 : 2)) % 3;
+      buttons[next].focus();
+      setForm(next);
+    });
+  });
+
   resize();
+  setForm(0, true);
   new ResizeObserver(() => {
     resize();
     render(t + shown * 3.5, shown);
@@ -570,14 +664,24 @@ function boot(gl) {
       pointer.y = pointer.ty = 0;
       render(POSTER_T, p);
     },
-    /* a still at a chosen point in the cycle; holds the loop so QA screenshots
+    /* a still at a chosen point in time; holds the loop so QA screenshots
        are deterministic */
     setTime(tt) {
       stop();
       intro = 1;
       render(tt, shown);
     },
+    setForm(i, immediate = false) {
+      setForm(i, immediate);
+    },
     size: () => ({ w: W, h: H, cell: CELL, s: S }),
+    /* the pointer lens, placed by hand: (x, y) are 0..1 across the stage */
+    aim(x, y, amp = 1) {
+      lens.x = x * W;
+      lens.y = y * H;
+      lens.amp = amp;
+      render(lastTT, lastP);
+    },
     snap(mime = "image/png", quality = 1, scale = 1, tt = POSTER_T) {
       /* redraw first: the drawing buffer is not preserved between tasks */
       render(tt, shown);
