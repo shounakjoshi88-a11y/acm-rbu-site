@@ -42,7 +42,7 @@ export default function Journey() {
 
       const parent = wrap.parentElement;
       const sections = Array.from(parent?.querySelectorAll<HTMLElement>("section[id]") ?? []);
-      const hero = document.querySelector<HTMLElement>(".paper-storybook");
+      const hero = document.querySelector<HTMLElement>(".stage");
       const heroH = hero?.getBoundingClientRect().height ?? 0;
       startY = -heroH * 0.5;
       const w = rect.width;
@@ -96,6 +96,8 @@ export default function Journey() {
     };
 
     const render = (ms: number) => {
+      // keep the origami hero clean: thread appears only after the book
+      wrap.style.opacity = String(clamp((window.scrollY - window.innerHeight * 0.5) / (window.innerHeight * 0.35)));
       const viewportCenter = window.scrollY + window.innerHeight * 0.45;
       progress = clamp((viewportCenter - top - startY) / (height - startY));
       // The thread weaves horizontally, so path length != vertical distance.

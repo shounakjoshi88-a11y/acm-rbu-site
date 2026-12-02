@@ -35,19 +35,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Vercel Geist light tokens: quiet monochrome, one accent for state only. */
 :root {
-  --paper: #f7f3ea;
-  --paper-deep: #efe8da;
-  --ink: #171b21;
-  --ink-2: #4d5661;
-  --ink-3: #7b827c;
-  --blue: #2f6df6;
-  --line: rgba(23, 27, 33, 0.14);
-  --panel: rgba(250, 247, 240, 0.86);
-  --sans: "Archivo", "Inter", system-ui, sans-serif;
-  --mono: "Fira Mono", ui-monospace, monospace;
+  --paper: #fafafa;
+  --paper-deep: #f5f5f5;
+  --ink: #171717;
+  --ink-2: #4d4d4d;
+  --ink-3: #666666;
+  --blue: #0070f3;
+  --line: #ebebeb;
+  --panel: #ffffff;
+  --sans: var(--font-geist-sans), "Archivo", "Inter", system-ui, sans-serif;
+  --mono: var(--font-geist-mono), "Fira Mono", ui-monospace, monospace;
   --hand: "Caveat", cursive;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+  --r-sm: 6px; --r-md: 10px;
+  --dur-fast: 140ms; --dur-base: 240ms;
 }
 
 *,
@@ -122,8 +127,12 @@ img {
 /* ---- the fixed stage -------------------------------------------------- */
 
 .stage {
-  position: fixed;
-  inset: 0;
+  /* original unfold fixes this to the viewport; as one section of a longer
+     chapter page it must scroll away to reveal the chapters below */
+  position: relative;
+  inset: auto;
+  height: 100svh;
+  min-height: 560px;
   z-index: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -208,7 +217,7 @@ img {
 }
 
 .arrow {
-  position: fixed;
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
   border: 0;
@@ -317,6 +326,14 @@ img {
 }
 
 /* page-style toggle back to the classic page */
+.modes {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.modes__btn + .modes__btn { border-left: 1px solid var(--line); }
 .modes__btn {
   display: inline-flex;
   align-items: center;
@@ -360,9 +377,7 @@ img {
   padding: clamp(28px, 4vw, 56px);
   border: 1px solid var(--line);
   background: var(--panel);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 18px 44px rgba(40, 34, 24, 0.08);
+  border-radius: var(--r-md);
   pointer-events: auto;
 }
 
@@ -593,8 +608,8 @@ img {
 
 /* join */
 .chapter--join .chapter__panel {
-  border-top: 3px solid var(--blue);
-  background: rgba(239, 232, 218, 0.9);
+  border-top: 2px solid var(--blue);
+  background: var(--panel);
 }
 
 .join__mail {

@@ -31,7 +31,7 @@ export class Sketch {
   private mask: CanvasRenderingContext2D;
   private k: number;
   fontFamily = "cursive";
-  /** Named clickable areas (bounding boxes in 0..1 canvas coords). */
+  /** Named clickable areas (bounding boxes in 0..1 canvas coords), e.g. where a journal lives. */
   readonly marks: Record<string, [number, number, number, number]> = {};
 
   constructor(ink: CanvasRenderingContext2D, wash: CanvasRenderingContext2D, mask: CanvasRenderingContext2D, size: number, seed: number) {

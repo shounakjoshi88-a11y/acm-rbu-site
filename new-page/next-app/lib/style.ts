@@ -1,6 +1,4 @@
-// Colour helpers for the drawings: ink line art on warm paper with cool blue city washes.
-// The helpers stay colour-agnostic — the palette itself lives in rooms.ts (sea, stone,
-// brick, glass, lamp, leaf) and the blue ink lives in paperMaterial.ts.
+// Colour helpers for the drawings: everything is ink line art with a soft pastel wash.
 
 /** How far the pastel palette is pulled towards white, so the colour stays a hint. */
 const SOFTEN = 0.25;

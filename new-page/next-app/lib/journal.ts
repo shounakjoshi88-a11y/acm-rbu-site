@@ -3,8 +3,8 @@
 
 export type Entry = {
   id: string;
-  room: string; // spread name, e.g. "The harbour"
-  spot: string; // spot key on that spread
+  room: string; // room name, e.g. "bathroom"
+  spot: string; // where in the room, e.g. "journal"
   text: string;
   createdAt: number; // ms since epoch
 };

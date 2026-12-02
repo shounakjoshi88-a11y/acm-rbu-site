@@ -8,8 +8,7 @@ import * as THREE from "three";
 import type { Line2 } from "three-stdlib";
 import { H, L, N, dirOf, floorApex, focusAngle, focusOf, logicalOf, normalOf, pageAngles, roomOpenness, smooth } from "@/lib/fold";
 import { makePaperMaterial, INK } from "@/lib/paperMaterial";
-import { ROOMS, paperBoat } from "@/lib/rooms";
-import { bake } from "@/lib/sketch";
+import { ROOMS } from "@/lib/rooms";
 import { book } from "@/lib/store";
 import type { BookTextures } from "@/lib/textures";
 
@@ -140,17 +139,6 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
     [tex],
   );
 
-  // The paper boat that sails out of the book and down the page as the reader scrolls.
-  const boatTex = useMemo(() => bake(768, 99, "Caveat, cursive", false, (s) => paperBoat(s, 0.5, 0.5, 0.92), 7), []);
-  const boatMat = useMemo(() => {
-    const m = makePaperMaterial(boatTex, { side: THREE.DoubleSide, flat: 0.7, transparent: true, seed: 12 });
-    // a cut-out needs more presence than a wall: warmer paper and denser ink
-    m.uniforms.uPaper.value = new THREE.Color(0.94, 0.88, 0.77);
-    m.uniforms.uInkAmt.value = 1.25;
-    return m;
-  }, [boatTex]);
-  const boatGeo = useMemo(() => new THREE.PlaneGeometry(0.62, 0.62), []);
-
   const floors = useMemo(
     () =>
       Array.from({ length: N }, (_, p) => {
@@ -210,8 +198,6 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
   const floorLineRefs = useRef<(Line2 | null)[]>([]);
   const outlineRefs = useRef<(Line2 | null)[]>([]);
   const popRefs = useRef<{ outer: THREE.Group | null; hinge: THREE.Group | null }[][]>(Array.from({ length: N }, () => []));
-  const bookRootRef = useRef<THREE.Group>(null);
-  const boatRef = useRef<THREE.Mesh>(null);
   const target = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((_, dtRaw) => {
@@ -222,7 +208,6 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
 
     const f = book.f;
     const e = smooth(book.open);
-    const j = book.journey;
     const phi = pageAngles(f, book.open);
 
     // pages
@@ -296,37 +281,12 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
       });
     }
 
-    // camera: front view of the cover when shut, looking into the focused room when open.
-    // As the boat leaves, swing back to a front view so it stays in frame and reads as
-    // the thing leading the reader onward.
+    // camera: front view of the cover when shut, looking into the focused room when open
     const gF = focusAngle(phi, f);
-    const roomYaw = Math.PI / 2 + (gF - Math.PI / 2) * e;
-    const yaw = roomYaw + (Math.PI / 2 - roomYaw) * smooth(j);
-    const pitch = THREE.MathUtils.degToRad(8 + 24 * e + 10 * j);
+    const yaw = Math.PI / 2 + (gF - Math.PI / 2) * e;
+    const pitch = THREE.MathUtils.degToRad(8 + 24 * e);
     const dF = dirOf(gF);
     target.set(L / 2 + (dF[0] * 0.45 - L / 2) * e, H / 2 + (0.5 - H / 2) * e, dF[2] * 0.45 * e);
-
-    // the boat leaves the spread and the camera follows it out
-    const bx = L / 2 + Math.sin(j * Math.PI * 2.2) * 0.18;
-    const by = 0.45 + j * 0.5;
-    const bz = 0.35 + j * 1.6;
-    const boat = boatRef.current;
-    if (boat) {
-      boat.visible = e > 0.7 && j > 0.01;
-      boat.position.set(bx, by, bz);
-      boat.rotation.y = -0.14 + Math.sin(j * 5) * 0.18;
-      boat.rotation.z = Math.sin(j * 7) * 0.05;
-      boat.scale.setScalar(0.9 + j * 1.7);
-    }
-    boatMat.uniforms.uReveal.value = 1;
-    boatMat.uniforms.uOpacity.value = Math.min(1, j * 8);
-    target.x += (bx - target.x) * j;
-    target.y += (by - target.y) * j;
-    if (bookRootRef.current) {
-      bookRootRef.current.position.y = -j * 1.6;
-      bookRootRef.current.scale.setScalar(1 - j * 0.4);
-    }
-
     // moving in on a journal spot
     book.zoom += (book.zoomTarget - book.zoom) * (1 - Math.exp(-dt * 6));
     const zm = smooth(book.zoom);
@@ -336,9 +296,9 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
     camera.position.set(target.x + Math.cos(yaw) * Math.cos(pitch) * 10, target.y + Math.sin(pitch) * 10, target.z + Math.sin(yaw) * Math.cos(pitch) * 10);
     camera.lookAt(target);
     // tall enough for the folded page stacks, which rise well above the open room
-    const viewH = 1.7 + 1.0 * e + j * 0.8;
+    const viewH = 1.7 + 1.0 * e;
     const narrow = size.width < 640;
-    const viewW = (narrow ? 1.35 : 1.9) + (narrow ? 1.0 : 1.2) * e + j * 1.2;
+    const viewW = (narrow ? 1.35 : 1.9) + (narrow ? 1.0 : 1.2) * e;
     const ortho = camera as THREE.OrthographicCamera;
     ortho.zoom = Math.min(size.height / viewH, size.width / viewW) * (1 + 2.6 * zm);
     ortho.updateProjectionMatrix();
@@ -346,59 +306,56 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
 
   return (
     <group>
-      <group ref={bookRootRef}>
-        {pageMats.map((m, k) => (
-          <group key={k} ref={(el) => void (pageRefs.current[k] = el)}>
-            <mesh geometry={pageGeo.front} material={m.front} />
-            <mesh geometry={pageGeo.back} material={m.back} />
-            {hots.front[k].map(({ room, hot }) => (
-              <Hotspot key={`f${hot.spot}`} hot={hot} room={room} onPick={pick(room)} />
-            ))}
-            {hots.back[k].map(({ room, hot }) => (
-              <Hotspot key={`b${hot.spot}`} hot={hot} room={room} onPick={pick(room)} />
-            ))}
-            <Line
-              ref={(el) => void (outlineRefs.current[k] = el as unknown as Line2 | null)}
-              points={outlines[k]}
-              color={INK_HEX}
-              lineWidth={1.7}
-              transparent
-            />
-          </group>
-        ))}
-        {floors.map((fl, p) => (
-          <group key={p}>
-            <mesh geometry={fl.geo} material={fl.mat} />
-            <Line
-              ref={(el) => void (floorLineRefs.current[p] = el as unknown as Line2 | null)}
-              points={floorLinePts[p]}
-              transparent
-              color={INK_HEX}
-              lineWidth={1.5}
-            />
-          </group>
-        ))}
-        {popups.map((list, p) =>
-          list.map((pu, j) => (
+      {pageMats.map((m, k) => (
+        <group key={k} ref={(el) => void (pageRefs.current[k] = el)}>
+          <mesh geometry={pageGeo.front} material={m.front} />
+          <mesh geometry={pageGeo.back} material={m.back} />
+          {hots.front[k].map(({ room, hot }) => (
+            <Hotspot key={`f${hot.spot}`} hot={hot} room={room} onPick={pick(room)} />
+          ))}
+          {hots.back[k].map(({ room, hot }) => (
+            <Hotspot key={`b${hot.spot}`} hot={hot} room={room} onPick={pick(room)} />
+          ))}
+          <Line
+            ref={(el) => void (outlineRefs.current[k] = el as unknown as Line2 | null)}
+            points={outlines[k]}
+            color={INK_HEX}
+            lineWidth={1.7}
+            transparent
+          />
+        </group>
+      ))}
+      {floors.map((fl, p) => (
+        <group key={p}>
+          <mesh geometry={fl.geo} material={fl.mat} />
+          <Line
+            ref={(el) => void (floorLineRefs.current[p] = el as unknown as Line2 | null)}
+            points={floorLinePts[p]}
+            transparent
+            color={INK_HEX}
+            lineWidth={1.5}
+          />
+        </group>
+      ))}
+      {popups.map((list, p) =>
+        list.map((pu, j) => (
+          <group
+            key={`${p}-${j}`}
+            ref={(el) => {
+              popRefs.current[p][j] = { ...(popRefs.current[p][j] ?? { hinge: null }), outer: el };
+            }}
+          >
             <group
-              key={`${p}-${j}`}
               ref={(el) => {
-                popRefs.current[p][j] = { ...(popRefs.current[p][j] ?? { hinge: null }), outer: el };
+                popRefs.current[p][j] = { ...(popRefs.current[p][j] ?? { outer: null }), hinge: el };
               }}
             >
-              <group
-                ref={(el) => {
-                  popRefs.current[p][j] = { ...(popRefs.current[p][j] ?? { outer: null }), hinge: el };
-                }}
-              >
-                <mesh geometry={pu.geo} material={pu.mat} />
-                {hots.cards[p][j]?.map((hot) => <Hotspot key={hot.spot} hot={hot} room={p} onPick={pick(p)} />)}
-              </group>
+              <mesh geometry={pu.geo} material={pu.mat} />
+              {hots.cards[p][j]?.map((hot) => <Hotspot key={hot.spot} hot={hot} room={p} onPick={pick(p)} />)}
             </group>
-          )),
-        )}
-      </group>
-      <mesh ref={boatRef} geometry={boatGeo} material={boatMat} visible={false} />
+          </group>
+        )),
+      )}
     </group>
   );
 }

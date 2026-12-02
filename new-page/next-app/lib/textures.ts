@@ -9,7 +9,7 @@ const WALL = 1024;
 const POP = 512;
 const POP_CUTOUT = 1024;
 
-/** Draws every surface of the book. Indexed by logical spread (0 = the harbour). */
+/** Draws every surface of the book. Indexed by logical room (0 = bedroom). */
 export function buildTextures(font: string): BookTextures {
   const rooms = ROOMS.map((room, i) => ({
     left: bake(WALL, 100 + i * 10, font, true, room.left),
