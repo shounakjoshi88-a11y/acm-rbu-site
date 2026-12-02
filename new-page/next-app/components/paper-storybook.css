@@ -1,9 +1,22 @@
 /* Paper storybook engine, scoped to .paper-storybook.
    Ported from Paper_Wilderness_Storybook.html; does NOT set html/body. */
 
+.paper-storybook .modes {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.paper-storybook .modes__btn + .modes__btn { border-left: 1px solid var(--line); }
+
 .paper-storybook {
-  /* sits above .chapters (z-index:2) so the book is clickable; scroll still
-     reaches .chapters because this stage itself has pointer-events: none */
+  /* .stage is fixed in globals.css. Override it so the book is a normal
+     100vh hero and the ACM chapters below actually scroll into view. */
+  position: relative;
+  inset: auto;
+  height: 100svh;
+  min-height: 560px;
   z-index: 3;
   --S: 300px;
   --H: 288px;
