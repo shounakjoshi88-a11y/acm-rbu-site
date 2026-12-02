@@ -200,8 +200,10 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
   const popRefs = useRef<{ outer: THREE.Group | null; hinge: THREE.Group | null }[][]>(Array.from({ length: N }, () => []));
   const target = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame((_, dtRaw) => {
+  useFrame(({ clock }, dtRaw) => {
     const dt = Math.min(dtRaw, 1 / 20);
+    // redraw the source sprites (windmill blades, train wheels, gears, screens, boat)
+    tex.tick?.(clock.elapsedTime);
     if (!book.dragging) book.f += (book.target - book.f) * (1 - Math.exp(-dt * 7));
     book.open += (book.openTarget - book.open) * (1 - Math.exp(-dt * 7));
     if (Math.abs(book.openTarget - book.open) < 1e-4) book.open = book.openTarget;
@@ -266,17 +268,33 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
       const mid = (a + b) / 2;
       const dA = dirOf(a);
       const dB = dirOf(b);
+      const li = logicalOf(p);
       popups[p].forEach((pu, j) => {
         const r = popRefs.current[p][j];
         if (!r?.outer || !r.hinge) return;
         const vis = smooth((rise - j * 0.3) / (1 - j * 0.3 + 1e-3));
         r.outer.visible = vis > 0.01;
-        const [s, t] = pu.spec.at;
-        r.outer.position.set((dA[0] * s + dB[0] * t) * L, 0.001, (dA[2] * s + dB[2] * t) * L);
-        r.outer.rotation.y = Math.PI / 2 - mid;
-        // fade in one layer after another with a small lift
-        r.hinge.scale.y = 0.9 + 0.1 * vis;
-        pu.mat.uniforms.uOpacity.value = vis;
+        const path = tex.rooms[li]?.paths?.[j];
+        if (path) {
+          // source sprites with a path animate across the floor (the paper boat)
+          const o = path(clock.elapsedTime);
+          const u = o.u ?? 0.5;
+          const v = o.v ?? 0.5;
+          r.outer.position.set((dA[0] * u + dB[0] * v) * L, (o.y ?? 0) / 300, (dA[2] * u + dB[2] * v) * L);
+          r.outer.rotation.y = Math.PI / 2 - mid;
+          r.outer.rotation.z = ((o.rot ?? 0) * Math.PI) / 180;
+          r.outer.scale.setScalar(o.sc ?? 1);
+          pu.mat.uniforms.uOpacity.value = (o.op ?? 1) * vis;
+        } else {
+          const [s, t] = pu.spec.at;
+          r.outer.position.set((dA[0] * s + dB[0] * t) * L, 0.001, (dA[2] * s + dB[2] * t) * L);
+          r.outer.rotation.y = Math.PI / 2 - mid;
+          r.outer.rotation.z = 0;
+          r.outer.scale.setScalar(1);
+          // fade in one layer after another with a small lift
+          r.hinge.scale.y = 0.9 + 0.1 * vis;
+          pu.mat.uniforms.uOpacity.value = vis;
+        }
         pu.mat.uniforms.uReveal.value = fr;
       });
     }

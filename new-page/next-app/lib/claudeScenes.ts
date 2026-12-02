@@ -1,6 +1,9 @@
 // @ts-nocheck
 // Scene art copied verbatim from Paper_Wilderness_Storybook (1).html.
 // Used only to bake Canvas2D artwork into Three.js textures; no animation code.
+// The source script defined S0 for its own stage sizing; boatPath uses it for
+// pixel offsets, so keep the same default here.
+const S0 = 300;
 
 const $=s=>document.querySelector(s),cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},
 rng=a=>()=>{a|=0;a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
