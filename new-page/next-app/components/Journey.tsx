@@ -128,7 +128,8 @@ export default function Journey() {
       const t = ms / 1000;
       // sail along the thread: align the boat's axis with the path tangent
       // (the thread mostly drops, so tangent ~90deg => boat reads vertical)
-      const align = tangent - 28;
+      // thread-boat.svg already points down; tangent 90deg => zero rotation
+      const align = tangent - 90;
       const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 36;
       const orbit = reduced ? 0 : swirl * 18;
       const ox = reduced ? 0 : Math.cos(t * 4.1) * orbit;
@@ -169,7 +170,7 @@ export default function Journey() {
       </svg>
       <div className="journey__boat" ref={boatRef}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/next/paper-boat.svg" alt="" width="120" height="64" />
+        <img src="/next/thread-boat.svg" alt="" width="80" height="120" />
       </div>
     </div>
   );
