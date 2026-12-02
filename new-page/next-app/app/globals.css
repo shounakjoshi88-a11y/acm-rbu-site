@@ -1186,6 +1186,44 @@ img {
   }
 }
 
+/* ---- content added from the official chapter site ----------------------- */
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.pillars li { padding-top: 18px; }
+.pillars h3 { font-size: 1.1rem; letter-spacing: -0.02em; }
+.pillars p { margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.subhead { margin-top: 34px; font-size: 1.15rem; letter-spacing: -0.02em; }
+
+.teams { display: grid; gap: 28px; margin-top: 28px; }
+.team-group { border-top: 1px solid var(--line); padding-top: 18px; }
+.team-group h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+.team-group__note { margin-top: 4px; font-size: 13px; color: var(--ink-3); }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 22px; margin-top: 16px; }
+.people li { display: flex; align-items: center; gap: 12px; }
+.people img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; background: var(--paper-deep); }
+.people h4 { margin: 0; font-size: 0.95rem; }
+.people p { font-size: 13px; color: var(--ink-2); }
+.people__branch { color: var(--ink-3) !important; font-size: 12px !important; }
+
+.faqs { margin-top: 28px; border-top: 1px solid var(--line); }
+.faqs details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.faqs summary { cursor: pointer; font-weight: 700; letter-spacing: -0.01em; }
+.faqs details p { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.faqs details ul { margin-top: 8px; padding-left: 18px; list-style: disc; }
+.faqs details li { padding: 2px 0; font-size: 14px; color: var(--ink-2); }
+.join__contact { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.72); }
+
+@media (max-width: 900px) {
+  .pillars { grid-template-columns: 1fr; }
+  .people { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 640px) {
   /* the cover drops below the headline on a phone instead of hiding behind it */
   .stage .canvas-wrap canvas { transform: translateY(40%) scale(0.6); }

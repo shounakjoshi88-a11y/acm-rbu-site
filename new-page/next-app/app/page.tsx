@@ -1,5 +1,164 @@
 import Experience from "@/components/Experience";
 
+/* Content from the official RBU ACM site at acm-official-website-plum.vercel.app.
+   Names, roles, dates, questions and answers are kept as published there. */
+const PILLARS = [
+  {
+    title: "Innovation",
+    text: "Driving breakthrough ideas through hackathons, workshops, and collaborative projects. We encourage creative problem-solving and push the boundaries of technology.",
+  },
+  {
+    title: "Leadership",
+    text: "Developing the next generation of tech leaders through mentorship programs, speaker sessions, and hands-on experience in managing technical communities.",
+  },
+  {
+    title: "Networking",
+    text: "Building lasting connections with industry professionals, alumni, and peers. Access exclusive opportunities and expand your professional network globally.",
+  },
+];
+
+const OFFICIAL_EVENTS = [
+  { date: "28 January", title: "ACM × REEF Collaboration", text: "Industry-academia collaboration event with Reef." },
+  { date: "20 January", title: "Installation Ceremony", text: "Celebrating Student Leadership and New Beginnings." },
+  { date: "19 January", title: "Technofrenzy 3.0", text: "Flagship ACM RBU technical fest." },
+  { date: "15 December", title: "Winter School", text: "Winter training school on tech." },
+  { date: "12 November", title: "Crib Meetup", text: "Community networking meetup." },
+  { date: "25 September", title: "Robotics Workshop", text: "Hands-on robotics workshop." },
+  { date: "23 August", title: "JugNgp", text: "Java User Group community meetup." },
+  { date: "17 January", title: "Technofrenzy 2.0", text: "Flagship ACM RBU technical fest." },
+];
+
+const TEAM = [
+  {
+    group: "Lead Office Bearers",
+    note: "The core leadership driving our vision forward",
+    people: [
+      { name: "Prathamesh Ghodmare", role: "Vice President", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/prathamesh.jpeg" },
+      { name: "Anuj Parwal", role: "Secretary", branch: "AIML", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Anuj-Parwal.jpeg" },
+      { name: "Arya Shamka", role: "Joint Secretary", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Arya-Shamka.jpg" },
+      { name: "Sarthak Rathi", role: "Treasurer", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Sarthak-Rathi.jpeg" },
+      { name: "Mohammed Tailor", role: "Web Operational Lead", branch: "AIML", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Mohammed-Tailor-1-1.jpg" },
+    ],
+  },
+  {
+    group: "Technical Team",
+    note: "Driving innovation through workshops and technical projects",
+    people: [
+      { name: "Ramharsh Dandekar", role: "Technical Lead", branch: "AIML", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Ramharsh-Sanjay-Dandekar-1.jpg" },
+      { name: "Aditya Kayasth", role: "Technical Co-Lead", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Aditya_Kayasth-1.jpg" },
+    ],
+  },
+  {
+    group: "Event Management",
+    note: "Organizing memorable experiences for our community",
+    people: [
+      { name: "Priyal Khandelwal", role: "Event Lead", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Priyal_Khandelwal-scaled.jpg" },
+      { name: "Anish Hedau", role: "Joint Event Head", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Anish-Hedau-2.png" },
+    ],
+  },
+  {
+    group: "Graphics & Design",
+    note: "Creating visual identity and digital assets",
+    people: [
+      { name: "Yash Dhayal", role: "Graphic Lead", branch: "Information Technology", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Yash_Dhayal-1.jpg" },
+      { name: "Himani Goenka", role: "Digital Media Head", branch: "Information Technology", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Himani-Goenka-min.png" },
+      { name: "Om Charjan", role: "Joint Digital Media Head", branch: "Information Technology", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Om-Charjan-1-scaled.jpg" },
+    ],
+  },
+  {
+    group: "Publicity & Outreach",
+    note: "Spreading the word and building connections",
+    people: [
+      { name: "Vedant Siraskar", role: "Publicity Head", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/IMG-_20250815.jpg" },
+      { name: "Swapnil Patil", role: "Joint Publicity Head", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Swapnil-patil-1.jpg" },
+      { name: "Siddhi Gangan", role: "Joint Content Writer", branch: "Computer Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Siddhi-Gangan-1.jpg" },
+    ],
+  },
+  {
+    group: "Management",
+    note: "The student handling and management",
+    people: [
+      { name: "Aditya Pandey", role: "Executive Member", branch: "Data Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Aditya_Pandey-scaled.jpeg" },
+      { name: "Himanshu Madan", role: "Public Relation Head", branch: "Computer Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Himanshu-Madan-1-1-scaled.jpg" },
+      { name: "Nishi Singh", role: "Associate Editor", branch: "AIML", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Nishi-.webp" },
+      { name: "Bhakti Chandak", role: "Student Development Head", branch: "Computer Science", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Bhakti-chandak-1-1.jpg" },
+      { name: "Devyansh Patle", role: "Hospitality Head", branch: "Information Technology", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Devyansh.jpeg" },
+    ],
+  },
+  {
+    group: "Members",
+    note: "The wider chapter community",
+    people: [
+      { name: "Anuj Agrawal", role: "Member", branch: "AIML", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Anuj-agarwal.jpeg" },
+      { name: "Nishant Tekdiwal", role: "Member", branch: "Information Technology", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/Nishant-tekdiwal.jpeg" },
+      { name: "Prathamesh Chikkali", role: "Member", branch: "AIML", photo: "https://rbustudentchapter.acm.org/blog/wp-content/uploads/2026/01/prathamesh-chik.jpeg" },
+    ],
+  },
+];
+
+const FAQS = [
+  {
+    q: "What is ACM RBU Student Chapter?",
+    intro: "ACM RBU Student Chapter is the official student chapter of the Association for Computing Machinery at RBU University. We are a community of technology enthusiasts dedicated to advancing computing as a science and profession. Our chapter provides students with opportunities to learn, grow, and network through workshops, hackathons, seminars, and collaborative projects with industry professionals.",
+    points: [],
+  },
+  {
+    q: "How can I become a member?",
+    intro: "Campus Interviews are held. By giving this interview and qualifying successfully you can be a part of our chapter. Benefits of membership include:",
+    points: [
+      "Access to exclusive workshops and training sessions",
+      "Priority registration for events and hackathons",
+      "Networking opportunities with industry professionals",
+      "Resume building through leadership positions",
+      "Access to ACM Digital Library resources",
+    ],
+  },
+  {
+    q: "Are there any membership fees?",
+    intro: "Basic membership to ACM RBU Student Chapter is FREE for all students. However, we encourage members to also join the international ACM organization for additional benefits.",
+    points: [],
+  },
+  {
+    q: "What kind of events do you organize?",
+    intro: "We organize a diverse range of events throughout the academic year:",
+    points: [
+      "Workshops: Hands-on training on technologies like web development, AI/ML, cloud computing, etc.",
+      "Hackathons: 24-48 hour coding marathons with prizes and mentorship",
+      "Guest Lectures: Industry experts sharing insights and career guidance",
+      "Coding Competitions: Test your skills in competitive programming",
+      "Study Groups: Collaborative learning sessions on various tech topics",
+      "Networking Events: Connect with alumni and industry professionals",
+    ],
+  },
+  {
+    q: "Do I need to be a Computer Science student to join?",
+    intro: "Absolutely not! ACM RBU welcomes students from ALL majors and backgrounds. Whether you are a computer science student or a student from any branch you can be a member of our group. We believe that technology intersects with every field, and diverse perspectives make our community stronger. Many of our successful members come from non-CS backgrounds!",
+    points: [],
+  },
+  {
+    q: "How can I get involved beyond attending events?",
+    intro: "There are many ways to actively contribute to ACM RBU:",
+    points: [
+      "Join one of our teams (Technical, Events, Design, Publicity, Digital Media, Content)",
+      "Lead or mentor in workshops and study groups",
+      "Apply for leadership positions during annual elections",
+      "Contribute to chapter projects and initiatives",
+      "Help organize events and hackathons",
+      "Create content for our blog and social media",
+    ],
+  },
+  {
+    q: "How can I stay updated about upcoming events?",
+    intro: "Stay connected with us through multiple channels:",
+    points: [
+      "Follow us on Instagram and LinkedIn",
+      "Join our WhatsApp/Discord community groups",
+      "Subscribe to our newsletter for weekly updates",
+    ],
+    outro: "We announce all events at least 2 weeks in advance to give everyone time to register and prepare.",
+  },
+] as Array<{ q: string; intro: string; points: string[]; outro?: string }>;
+
 export default function Home() {
   return (
     <>
@@ -28,6 +187,51 @@ export default function Home() {
               <a className="hero__next" href="#record">
                 See the record
               </a>
+            </p>
+          </div>
+        </section>
+
+        <section className="chapter" id="mission" aria-labelledby="mission-title">
+          <div className="chapter__panel">
+            <p className="chapter__eyebrow">Our mission</p>
+            <h2 id="mission-title">Empowering Future Tech Leaders</h2>
+            <p className="chapter__note">
+              Our mission is to promote innovation, leadership, and technical excellence among
+              students in computing through practical learning and academic-industry collaboration.
+            </p>
+            <ul className="pillars">
+              {PILLARS.map((pillar) => (
+                <li key={pillar.title}>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="chapter" id="about" aria-labelledby="about-title">
+          <div className="chapter__panel">
+            <p className="chapter__eyebrow">About</p>
+            <h2 id="about-title">About RBU ACM</h2>
+            <p className="chapter__note">
+              The Association for Computing Machinery (ACM) Student Chapter at Ramdeobaba University
+              is a dynamic and vibrant community that brings together students passionate about
+              computing and technology. As an officially recognized student chapter of the global ACM
+              organization, it fosters innovation, collaboration, and leadership among its members.
+            </p>
+            <p className="chapter__note">
+              The chapter serves as a platform for learning, networking, and professional growth
+              through student driven initiatives. Its vision is to inspire and empower students to
+              become future leaders in computer science and information technology. By providing
+              exposure to cutting edge research, hands on learning experiences, and community
+              engagement, ACM RBU nurtures technical excellence.
+            </p>
+            <p className="chapter__note">
+              The chapter actively promotes interest in computer science and allied disciplines. It
+              encourages student led technical events, workshops, and hackathons to enhance practical
+              skills. Additionally, ACM RBU bridges the gap between academia and industry through
+              expert talks, panel discussions, and industry interactions.
             </p>
           </div>
         </section>
@@ -203,6 +407,24 @@ export default function Home() {
                 </div>
               </li>
             </ul>
+            <h3 className="subhead" id="official-events-title">From the chapter site</h3>
+            <p className="chapter__note">
+              Event showcase from the official RBU ACM site for the 2025-26 session.
+            </p>
+            <ul className="log" aria-labelledby="official-events-title">
+              {OFFICIAL_EVENTS.map((event) => (
+                <li key={event.title}>
+                  <time>{event.date}</time>
+                  <div>
+                    <h3>{event.title}</h3>
+                    <p>{event.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="chapter__note">
+              No upcoming events at the time of publishing. Stay tuned for updates.
+            </p>
           </div>
         </section>
 
@@ -226,10 +448,69 @@ export default function Home() {
                 <h3>The student crew</h3>
                 <p>
                   Eighteen members run sessions, sponsorships, media and the events on this page. The
-                  full roster goes up when the crew page ships.
+                  full roster from the chapter site is listed in the team section below.
                 </p>
               </li>
             </ul>
+          </div>
+        </section>
+
+        <section className="chapter" id="team" aria-labelledby="team-title">
+          <div className="chapter__panel">
+            <p className="chapter__eyebrow">The people behind ACM RBU</p>
+            <h2 id="team-title">Meet Our Team</h2>
+            <p className="chapter__note">
+              Our dedicated team of passionate individuals working together to build a thriving tech
+              community. The names and roles below come from the official chapter site.
+            </p>
+            <div className="teams">
+              {TEAM.map((group, groupIndex) => (
+                <section className="team-group" key={group.group} aria-labelledby={`team-${groupIndex}`}>
+                  <h3 id={`team-${groupIndex}`}>{group.group}</h3>
+                  <p className="team-group__note">{group.note}</p>
+                  <ul className="people">
+                    {group.people.map((person) => (
+                      <li key={person.name}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={person.photo} alt="" width="72" height="72" loading="lazy" />
+                        <div>
+                          <h4>{person.name}</h4>
+                          <p>{person.role}</p>
+                          <p className="people__branch">{person.branch}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="chapter" id="faq" aria-labelledby="faq-title">
+          <div className="chapter__panel">
+            <p className="chapter__eyebrow">Questions</p>
+            <h2 id="faq-title">Frequently Asked Questions</h2>
+            <p className="chapter__note">
+              Got questions? We have answers. Find everything you need to know about ACM RBU
+              membership and activities.
+            </p>
+            <div className="faqs">
+              {FAQS.map((faq) => (
+                <details key={faq.q}>
+                  <summary>{faq.q}</summary>
+                  <p>{faq.intro}</p>
+                  {faq.points.length > 0 && (
+                    <ul>
+                      {faq.points.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {faq.outro && <p>{faq.outro}</p>}
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -251,6 +532,13 @@ export default function Home() {
               <a href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener" target="_blank">
                 The chapter on LinkedIn
               </a>
+              <a href="https://discord.com/channels/1424409163370594446/1424409164209197170" rel="noopener" target="_blank">
+                The chapter on Discord
+              </a>
+            </p>
+            <p className="join__contact">
+              <a href="tel:+918668253437">+91 8668253437</a>
+              <span>Ramdeobaba University, Nagpur</span>
             </p>
           </div>
         </section>
@@ -268,10 +556,14 @@ export default function Home() {
             </p>
           </div>
           <nav className="foot__col" aria-label="Sections">
+            <a href="#mission">Mission</a>
+            <a href="#about">About</a>
             <a href="#record">Record</a>
             <a href="#work">What we run</a>
             <a href="#events">Events</a>
             <a href="#crew">Crew</a>
+            <a href="#team">Team</a>
+            <a href="#faq">FAQ</a>
             <a href="#join">Join</a>
           </nav>
           <nav className="foot__col" aria-label="Elsewhere">
@@ -287,10 +579,11 @@ export default function Home() {
             </a>
           </nav>
           <div className="foot__col foot__col--soon">
-            <p>Still being wired up</p>
-            <span>Events archive</span>
-            <span>Gallery</span>
-            <span>Crew page</span>
+            <p>Chapter channels</p>
+            <a href="https://www.instagram.com/acm_rbu/" rel="noopener" target="_blank">Instagram</a>
+            <a href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener" target="_blank">LinkedIn</a>
+            <a href="https://discord.com/channels/1424409163370594446/1424409164209197170" rel="noopener" target="_blank">Discord</a>
+            <a href="tel:+918668253437">+91 8668253437</a>
           </div>
         </div>
         <div className="foot__legal">
