@@ -1,6 +1,22 @@
-# ACM RBU Student Chapter website
+<p align="center">
+  <img src="src/media/acm-logo-200.png" width="72" height="72" alt="ACM RBU logo">
+</p>
 
-The website for the ACM Student Chapter at Ramdeobaba University, Nagpur. It is one site with one build and one deployment.
+<h1 align="center">ACM RBU Student Chapter website</h1>
+
+<p align="center">A one-site, one-build, one-deployment site for the ACM Student Chapter at Ramdeobaba University, Nagpur.</p>
+
+<p align="center">
+  <img src="docs/badges/nodejs.svg" height="20" alt="Node.js 22 or newer">
+  <img src="docs/badges/nextjs.svg" height="20" alt="Built with Next.js">
+  <img src="docs/badges/threejs.svg" height="20" alt="Uses three.js">
+  <img src="docs/badges/vercel.svg" height="20" alt="Deploys on Vercel">
+  <img src="docs/badges/license-mit.svg" height="20" alt="MIT license">
+</p>
+
+<p align="center">
+  <img src="new-page/svg%20art/paper-boat.svg" width="420" alt="A hand-drawn cream paper origami boat">
+</p>
 
 ## What is here
 
@@ -9,7 +25,7 @@ The website for the ACM Student Chapter at Ramdeobaba University, Nagpur. It is 
 * **Toggle.** The classic page has a "City fold" switch that opens `/next/`, and the city page has a "Classic page" switch that goes back to `/`.
 * **No network page.** The old dark "network" world was removed. `/net.html` and `/net` redirect to `/`. (An unrelated `aw/` experiment is left in the repo but is not part of the built site.)
 
-## Run it
+## <img src="docs/icons/build.svg" width="18" height="18" alt=""> Run it
 
 You need Node.js 22 or newer and npm.
 
@@ -24,7 +40,7 @@ Then serve `dist/` with any static server. The site outputs plain HTML, CSS and 
 
 To work on the classic page only, run `node build.mjs` and serve `dist/`. To work on the city page only, see `new-page/next-app/README.md`.
 
-## Build
+## <img src="docs/icons/build.svg" width="18" height="18" alt=""> Build
 
 `node build.mjs` does all of this into one `dist/` folder:
 
@@ -34,7 +50,7 @@ To work on the classic page only, run `node build.mjs` and serve `dist/`. To wor
 
 A `package.json` at the root makes `npm run build` work.
 
-## Deploy (Vercel)
+## <img src="docs/icons/deploy.svg" width="18" height="18" alt=""> Deploy (Vercel)
 
 * Build command: `node build.mjs`
 * Output directory: `dist`
@@ -43,7 +59,7 @@ A `package.json` at the root makes `npm run build` work.
 
 `vercel.json` already sets build command, output, install command, clean URLs, cache headers and the network redirects.
 
-## Folder map
+## <img src="docs/icons/city.svg" width="18" height="18" alt=""> Folder map
 
 | Path | What it holds |
 | --- | --- |
@@ -59,7 +75,7 @@ A `package.json` at the root makes `npm run build` work.
 | `research/` | Notes and scraped source material. Not part of the build. |
 | `aw/` | An old separate experiment. Not built or shipped. |
 
-## The real content
+## <img src="docs/icons/content.svg" width="18" height="18" alt=""> The real content
 
 Do not invent copy. Names, numbers, dates, events, roles and FAQs come from the chapter itself, including the official site at acm-official-website-plum.vercel.app. Real chapter details such as `info@rbustudentchapter.acm.org`, `+91 8668253437`, Instagram `@acm_rbu`, LinkedIn and Discord are used as published.
 
@@ -71,7 +87,7 @@ Key facts used across the site:
 * Address: Ramdeobaba University, Nagpur.
 * Ask about the current roster or an event before changing it.
 
-## Working in this repo
+## <img src="docs/icons/team.svg" width="18" height="18" alt=""> Working in this repo
 
 * Keep the structure, naming and style of the surrounding code.
 * Confirm scope before a large refactor or deleting anything. Treat unfamiliar files as someone else's work.
@@ -79,7 +95,7 @@ Key facts used across the site:
 * Do not commit `node_modules`, `dist`, `out`, `.next`, screenshots or secrets. `.gitignore` covers the common cases.
 * Installing untrusted third-party code or running risky commands should happen in a sandbox on this machine. The team notes in `new-page/next-app/SHARED_NOTES.md` say more.
 
-## The city page, in one paragraph
+## <img src="docs/icons/city.svg" width="18" height="18" alt=""> The city page, in one paragraph
 
 The city page is a Next.js app. The fold mechanism and paper shader are ported from Dksie09/unfold (MIT, see `new-page/next-app/LICENSE`). Four spreads are drawn in code with a small hand-drawn renderer, no image assets. A paper boat on the cover is drawn with the same renderer. Scrolling sets a `journey` value that lifts the boat out of the book and carries it through the chapter sections. Everything is a static export.
 

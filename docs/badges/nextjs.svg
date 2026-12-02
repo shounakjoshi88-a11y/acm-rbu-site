@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="118" height="20" viewBox="0 0 118 20" role="img" aria-label="Built with Next.js">
+  <rect width="118" height="20" rx="3" fill="#171b21"/>
+  <path d="M10 5l6 10M16 5l-6 10" stroke="#ffffff" stroke-width="1.6" fill="none"/>
+  <text x="24" y="14" font-family="ui-monospace, monospace" font-size="11" fill="#ffffff">Next.js</text>
+</svg>
