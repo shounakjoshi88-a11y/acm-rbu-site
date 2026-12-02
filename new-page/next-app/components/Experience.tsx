@@ -224,6 +224,52 @@ export default function Experience() {
       x.putImageData(d, 0, 0);
       return c;
     }
+    // a small paper boat that sails on the waterfall pond inside the book
+    function boatCard(): DeerCanvas {
+      const c = cv(64, 44) as DeerCanvas,
+        x = c.getContext("2d")!;
+      c.draw = (t) => {
+        const bob = Math.sin(t * 2.1) * 1.6,
+          drift = Math.sin(t * 0.7) * 3;
+        x.clearRect(0, 0, 64, 44);
+        x.save();
+        x.translate(drift, bob);
+        x.fillStyle = "#fdfaf3";
+        x.beginPath();
+        x.moveTo(6, 27);
+        x.lineTo(58, 27);
+        x.lineTo(47, 38);
+        x.lineTo(17, 38);
+        x.closePath();
+        x.fill();
+        x.fillStyle = "#e9dfcd";
+        x.beginPath();
+        x.moveTo(32, 8);
+        x.lineTo(17, 27);
+        x.lineTo(32, 27);
+        x.closePath();
+        x.fill();
+        x.fillStyle = "#f6f0e3";
+        x.beginPath();
+        x.moveTo(32, 8);
+        x.lineTo(47, 27);
+        x.lineTo(32, 27);
+        x.closePath();
+        x.fill();
+        x.strokeStyle = "rgba(47,109,246,.55)";
+        x.lineWidth = 1;
+        x.beginPath();
+        x.moveTo(6, 27);
+        x.lineTo(58, 27);
+        x.moveTo(32, 8);
+        x.lineTo(32, 38);
+        x.stroke();
+        x.restore();
+        return { pos: 0, dir: 1 };
+      };
+      return c;
+    }
+
     // source deer(): a tiny animated pixel deer that walks in on the scene
     type DeerCanvas = HTMLCanvasElement & { draw?: (t: number) => { pos: number; dir: number } };
     function deer(): DeerCanvas {
@@ -324,7 +370,7 @@ export default function Experience() {
       b: HTMLCanvasElement;
       f: HTMLCanvasElement;
       fx: () => (HTMLCanvasElement | HTMLElement)[];
-      tr?: { c: DeerCanvas; u: number; v: number; w: number }[];
+      tr?: { c: DeerCanvas; u: number; v: number; w: number; flat?: boolean }[];
       bg: number;
       ink: string;
       paper: string;
@@ -535,7 +581,7 @@ export default function Experience() {
         g.lineWidth = 3;
         g.strokeStyle = "rgba(210,250,245,.6)";
         g.stroke();
-        return { t: "青崖飞瀑", e: "Cliff & Waterfall", l, b, f, fx: () => [spark(2, "rgba(255,255,255,.9)", 80, FS * 0.4, 0, FS * 0.6, FS * 0.6), spark(3, "rgba(220,255,250,.8)", 60, FS * 0.4, 0, FS * 0.6, FS * 0.6)], rings: 1, tr: [{ c: tree(31, 88, 136, FP), u: 0.76, v: 0.14, w: 0.42 }], bg: 2, ink: "#3c4a46", paper: "#bccac0" };
+        return { t: "青崖飞瀑", e: "Cliff & Waterfall", l, b, f, fx: () => [spark(2, "rgba(255,255,255,.9)", 80, FS * 0.4, 0, FS * 0.6, FS * 0.6), spark(3, "rgba(220,255,250,.8)", 60, FS * 0.4, 0, FS * 0.6, FS * 0.6)], rings: 1, tr: [{ c: tree(31, 88, 136, FP), u: 0.76, v: 0.14, w: 0.42 }, { c: boatCard(), u: 0.62, v: 0.7, w: 0.34, flat: true }], bg: 2, ink: "#3c4a46", paper: "#bccac0" };
       },
       () => {
         const P = cv(PW * 2, PH),
@@ -653,7 +699,7 @@ export default function Experience() {
 
     const ORDS = ORD.map((i) => SC[i]());
     const pages: HTMLElement[] = [];
-    const rooms: { s: Scene; t1: HTMLElement; t2: HTMLElement; cards: { c: DeerCanvas; u: number; v: number; w: number; wrap: HTMLElement; st: HTMLElement; sd: HTMLElement }[] }[] = [];
+    const rooms: { s: Scene; t1: HTMLElement; t2: HTMLElement; cards: { c: DeerCanvas; u: number; v: number; w: number; flat?: boolean; wrap: HTMLElement; st: HTMLElement; sd: HTMLElement }[] }[] = [];
 
     function mkPage(s: Scene, right: boolean) {
       const pg = mkd("pg", book),
@@ -823,9 +869,13 @@ export default function Experience() {
           const px = S0 * (t.u * u[0] + vv * v[0]),
             pz = S0 * (t.u * u[2] + vv * v[2]);
           t.wrap.style.display = k > 0.01 ? "" : "none";
-          t.wrap.style.transform = `translate3d(${px}px,0,${pz}px)`;
-          t.st.style.transform = `rotateX(${tilt * k + 90 * (1 - k)}deg) scale(${0.001 + back(k)})`;
-          t.sd.style.opacity = String(k * cl(1 - Math.abs(r - pos) * 2));
+          const leave = cl(window.scrollY / Math.max(1, window.innerHeight));
+          t.wrap.style.transform = `translate3d(${px}px,${t.flat ? leave * 90 : 0}px,${pz}px)`;
+          t.wrap.style.opacity = t.flat ? String(1 - cl(leave * 1.3)) : "1";
+          t.st.style.transform = t.flat
+            ? `rotateX(${tilt - 35}deg) scale(${0.001 + back(k)})`
+            : `rotateX(${tilt * k + 90 * (1 - k)}deg) scale(${0.001 + back(k)})`;
+          t.sd.style.opacity = String(t.flat ? 0 : k * cl(1 - Math.abs(r - pos) * 2));
         });
       });
       sh.style.opacity = String((0.12 + 0.8 * (1 - kA)) * cl(e * 4) * cl(1 - Math.abs(pos - rn)));
