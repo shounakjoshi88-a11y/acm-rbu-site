@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execSync } from "node:child_process";
 
 const SITE = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(SITE, "src");
@@ -48,6 +49,17 @@ for (const d of DIRS) {
   }
   fs.cpSync(from, path.join(DIST, d), { recursive: true });
   log("copy", d + "/");
+}
+
+/* The city-fold Next.js page ships inside the same deployment, served at
+   /next/. It is a static export copied in; the page toggle switches to it.
+   Its node_modules are installed at install time, not committed. */
+const NEXT = path.join(SITE, "new-page", "next-app");
+if (fs.existsSync(NEXT)) {
+  log("build next-app");
+  execSync("npm run build", { cwd: NEXT, stdio: "inherit" });
+  fs.cpSync(path.join(NEXT, "out"), path.join(DIST, "next"), { recursive: true });
+  log("copy next-app -> next/");
 }
 
 let bytes = 0;

@@ -303,6 +303,35 @@ a:hover {
   border-bottom-color: var(--line);
 }
 
+/* page-style toggle: one page, two ways of reading it */
+.modes {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.modes__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--fg-3);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.modes__btn + .modes__btn { border-left: 1px solid var(--line); }
+.modes__btn:hover { color: var(--fg); background: var(--nav-hover-bg); }
+.modes__btn[aria-current="page"] { background: var(--fg); color: var(--bg); }
+
+@media (max-width: 720px) {
+  .modes__btn { padding: 0 9px; font-size: 11.5px; }
+}
+
 /* --------------------------------------------------------------- buttons -- */
 
 .btn {

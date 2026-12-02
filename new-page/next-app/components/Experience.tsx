@@ -119,6 +119,8 @@ export default function Experience() {
           ACM RBU
           <HandUnderline />
         </div>
+        <a className="modes__btn" href="/" aria-label="Back to the classic page">Classic page</a>
+        <span className="modes__btn modes__btn--on" aria-current="page">City fold</span>
       </header>
 
       <div className="canvas-wrap" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onDoubleClick={() => setBookOpen(!open)}>

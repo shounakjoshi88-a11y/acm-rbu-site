@@ -2,7 +2,7 @@
 
 This is the new website for the ACM Student Chapter at Ramdeobaba University, Nagpur. It is a Next.js app. The first thing a visitor sees is a pop up book. The book opens and a small city folds out of it. The city has a harbour, a river, a skyline and an estuary. A paper boat sits on the cover. When the visitor scrolls, the boat leaves the book and leads them down through the rest of the page. The rest of the page tells the chapter's real story: the record, what we run, recent events, the crew and how to join.
 
-The live site in the project root is still the old static site. This app is the next version. Nothing here replaces the live site until the group decides to publish it.
+This app is not a separate deployment. The main build script in the project root (`node build.mjs`) builds the classic page and then builds this app and copies its output into `dist/next`. The classic page has a toggle called "City fold" that opens this page at `/next/`, and this page has a toggle called "Classic page" that goes back to `/`. The network page has been removed.
 
 ## Who should read this
 
@@ -50,21 +50,28 @@ The four rooms are:
 3. The skyline, with towers and an elevated road.
 4. The estuary, where the river opens into the sea.
 
-## Build a version you can host anywhere
+## Build
+
+In a normal checkout you do not build this app on its own. The project root has one script that builds everything into one folder for a single deployment:
 
 ```bash
-npm run build
+# from the project root
+node build.mjs
 ```
 
-The build writes a folder called `out`. This is a static export. It contains plain HTML, CSS and JavaScript. You can put `out` on any static host. You do not need a Node server for it.
+That copies the classic page into `dist`, then runs `npm run build` here and copies this app's `out` into `dist/next`. The result is one static folder you can host anywhere. You do not need a Node server.
 
-To check the export on your own machine:
+On Vercel the build command is `node build.mjs`, the output directory is `dist`, and `installCommand` runs `npm install --prefix new-page/next-app`. The page toggle is a plain link, so it works in the static export.
+
+If you only want to build this app on its own for a quick check:
 
 ```bash
+# in this folder
+npm run build
 node tools/serve-out.mjs 4181
 ```
 
-Then open http://localhost:4181.
+A standalone check serves `out` at http://localhost:4181, but fonts and assets are written for the `/next` base path, so checking inside the root build at `/next/` is the most faithful test.
 
 ## Where things live
 
