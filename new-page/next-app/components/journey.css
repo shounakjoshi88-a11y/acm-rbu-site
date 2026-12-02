@@ -48,10 +48,10 @@
   position: fixed;
   left: 0;
   top: 0;
-  width: 80px;
-  height: 120px;
-  margin-left: -40px;
-  margin-top: -60px;
+  width: 110px;
+  height: 60px;
+  margin-left: -55px;
+  margin-top: -30px;
   z-index: 8;
   pointer-events: none;
   opacity: 0;
@@ -62,7 +62,7 @@
 .journey__boat img { display: block; width: 100%; height: auto; }
 
 @media (max-width: 700px) {
-  .journey__boat { width: 56px; height: 84px; margin-left: -28px; margin-top: -42px; }
+  .journey__boat { width: 78px; height: 44px; margin-left: -39px; margin-top: -22px; }
   .journey__line { stroke-width: 2; }
 }
 

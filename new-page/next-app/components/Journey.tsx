@@ -30,7 +30,8 @@ export default function Journey() {
     let length = 0;
     let anchors: number[] = [];
     let top = 0,
-      height = 1;
+      height = 1,
+      startY = 0;
     let progress = 0;
 
     const measure = () => {
@@ -41,6 +42,9 @@ export default function Journey() {
 
       const parent = wrap.parentElement;
       const sections = Array.from(parent?.querySelectorAll<HTMLElement>("section[id]") ?? []);
+      const hero = document.querySelector<HTMLElement>(".paper-storybook");
+      const heroH = hero?.getBoundingClientRect().height ?? 0;
+      startY = -heroH * 0.5;
       const w = rect.width;
       const panel = parent?.querySelector<HTMLElement>(".chapter__panel");
       const panelRight = panel ? panel.getBoundingClientRect().right - rect.left : w * 0.6;
@@ -56,9 +60,9 @@ export default function Journey() {
       });
       if (pts.length < 2) return;
 
-      // one smooth continuous curve through all section points
-      let d = `M ${laneA} ${Math.max(0, pts[0].y - height * 0.08)}`;
-      d += ` C ${laneA} ${pts[0].y * 0.5}, ${pts[0].x} ${pts[0].y * 0.55}, ${pts[0].x} ${pts[0].y}`;
+      // one continuous curve: begins in the book, then weaves the chapters
+      let d = `M ${w * 0.5} ${startY}`;
+      d += ` C ${w * 0.5} ${startY + (pts[0].y - startY) * 0.4}, ${laneA} ${pts[0].y - height * 0.06}, ${laneA} ${pts[0].y}`;
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1],
           b = pts[i],
@@ -93,10 +97,10 @@ export default function Journey() {
 
     const render = (ms: number) => {
       const viewportCenter = window.scrollY + window.innerHeight * 0.45;
-      progress = clamp((viewportCenter - top) / height);
+      progress = clamp((viewportCenter - top - startY) / (height - startY));
       // The thread weaves horizontally, so path length != vertical distance.
       // Find the length whose point sits at the viewport's document Y.
-      const targetY = progress * height;
+      const targetY = startY + progress * (height - startY);
       let lo = 0,
         hi = length;
       for (let i = 0; i < 18; i++) {
@@ -128,16 +132,17 @@ export default function Journey() {
       const t = ms / 1000;
       // sail along the thread: align the boat's axis with the path tangent
       // (the thread mostly drops, so tangent ~90deg => boat reads vertical)
-      // thread-boat.svg already points down; tangent 90deg => zero rotation
-      const align = tangent - 90;
-      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 22;
+      // a gentle sail tilt keeps the front-view paper boat readable
+      const align = clamp(tangent - 90, -24, 24);
+      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 26;
+      const scale = 0.42 + 0.58 * clamp(window.scrollY / Math.max(1, window.innerHeight * 0.9));
       // stay centred on the thread: swirl is a spin, not a drift
       const ox = 0;
       const oy = 0;
 
       const screenY = p.y + top - window.scrollY;
       boat.style.opacity = screenY > -120 && screenY < window.innerHeight + 120 ? "1" : "0";
-      boat.style.transform = `translate3d(${p.x + ox}px, ${screenY + oy}px, 0) rotate(${align + spin}deg)`;
+      boat.style.transform = `translate3d(${p.x + ox}px, ${screenY + oy}px, 0) rotate(${align + spin}deg) scale(${scale})`;
 
       wrap.querySelectorAll<SVGCircleElement>(".journey__node").forEach((n, i) => {
         n.classList.toggle("is-active", i === nearest && nearestD < 0.04);
@@ -170,7 +175,7 @@ export default function Journey() {
       </svg>
       <div className="journey__boat" ref={boatRef}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/next/thread-boat.svg" alt="" width="80" height="120" />
+        <img src="/next/paper-boat.svg" alt="" width="110" height="60" />
       </div>
     </div>
   );
