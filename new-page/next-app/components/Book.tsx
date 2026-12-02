@@ -287,7 +287,12 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
           pu.mat.uniforms.uOpacity.value = (o.op ?? 1) * vis;
         } else {
           const [s, t] = pu.spec.at;
-          r.outer.position.set((dA[0] * s + dB[0] * t) * L, 0.001, (dA[2] * s + dB[2] * t) * L);
+          // sprite motion (train wheels/steam) nudges the cut-out along the
+          // wall, but never lets it run off the page
+          const m = tex.rooms[li]?.motions?.[j] ?? 0;
+          const sv = Math.min(0.92, Math.max(0.08, s + m * 0.18));
+          const tv = Math.min(0.92, Math.max(0.08, t));
+          r.outer.position.set((dA[0] * sv + dB[0] * tv) * L, 0.001, (dA[2] * sv + dB[2] * tv) * L);
           r.outer.rotation.y = Math.PI / 2 - mid;
           r.outer.rotation.z = 0;
           r.outer.scale.setScalar(1);

@@ -10,6 +10,7 @@ type RoomTextures = {
   floor: THREE.Texture;
   popups: THREE.Texture[];
   paths?: (PathFn | undefined)[];
+  motions?: number[];
 };
 export type BookTextures = { rooms: RoomTextures[]; front: THREE.Texture; back: THREE.Texture; tick?: (t: number) => void };
 
@@ -59,11 +60,12 @@ function fromCanvas(canvas: HTMLCanvasElement, size: number, opaque: boolean) {
 type Sprite = HTMLCanvasElement & { draw?: (t: number) => unknown };
 
 /** A sprite that redraws itself; returns its texture and per-frame updater. */
-function animatedSprite(canvas: Sprite) {
+function animatedSprite(canvas: Sprite, motion: { value: number }) {
   const size = Math.max(canvas.width, canvas.height);
   const tex = makeTexture(new Uint8Array(size * size * 4), size);
   const update = (t: number) => {
-    canvas.draw?.(t);
+    const o = canvas.draw?.(t) as { pos?: number } | undefined;
+    if (o && typeof o.pos === "number") motion.value = o.pos;
     const data = tex.image.data as Uint8Array;
     data.set(encode(canvas, size, false));
     tex.needsUpdate = true;
@@ -78,13 +80,27 @@ export function buildTextures(font: string): BookTextures {
   const scenes = sceneOrder.map((i) => SCENES[i]());
   const ticks: ((t: number) => void)[] = [];
 
+  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
   const rooms = scenes.map((scene) => {
     const paths: (PathFn | undefined)[] = [];
-    const popups = (scene.tr ?? []).map((t: { c: Sprite; path?: PathFn }) => {
-      paths.push(t.path);
+    const motions: number[] = [];
+    const popups = (scene.tr ?? []).map((t: { c: Sprite; path?: PathFn }, j: number) => {
+      // keep path sprites on the page: loop the source motion inside the floor
+      paths.push(t.path ? (time) => {
+        const o = t.path!(time % 18);
+        return {
+          ...o,
+          u: clamp(o.u, 0.12, 0.88),
+          v: clamp(o.v, 0.12, 0.88),
+          y: clamp(o.y ?? 0, -20, 55),
+          op: Math.max(0.35, o.op ?? 1),
+        };
+      } : undefined);
+      const motion = { value: 0 };
+      motions.push(motion.value);
       if (t.c.draw) {
-        const a = animatedSprite(t.c);
-        ticks.push(a.update);
+        const a = animatedSprite(t.c, motion);
+        ticks.push((time) => { a.update(time); motions[j] = motion.value; });
         return a.tex;
       }
       return fromCanvas(t.c, POP, false);
@@ -95,6 +111,7 @@ export function buildTextures(font: string): BookTextures {
       floor: fromCanvas(scene.f, WALL, true),
       popups,
       paths,
+      motions,
     };
   });
 
