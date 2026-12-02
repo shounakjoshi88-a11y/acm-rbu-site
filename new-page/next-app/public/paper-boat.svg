@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">Origami paper boat</title>
+  <desc id="desc">A cream paper boat seen from the front: two long sloping walls meeting in a central valley, a small peak standing in that valley, and a nearly flat bottom.</desc>
+
+  <defs>
+    <linearGradient id="hullPaper" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#fcf8ef"/>
+      <stop offset="1" stop-color="#f4ecdd"/>
+    </linearGradient>
+    <linearGradient id="leftWall" x1="0.1" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fdfaf3"/>
+      <stop offset="0.7" stop-color="#f8f2e6"/>
+      <stop offset="1" stop-color="#eae1d1"/>
+    </linearGradient>
+    <linearGradient id="rightWall" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fefbf5"/>
+      <stop offset="0.6" stop-color="#faf5ea"/>
+      <stop offset="1" stop-color="#efe7d8"/>
+    </linearGradient>
+    <linearGradient id="peakLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fefbf4"/>
+      <stop offset="1" stop-color="#f5efe2"/>
+    </linearGradient>
+    <linearGradient id="peakRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8f2e6"/>
+      <stop offset="1" stop-color="#e9e0cf"/>
+    </linearGradient>
+
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="0.85" fill="#2f6df6"/>
+    </pattern>
+    <linearGradient id="dotFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0.4" stop-color="#444444"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <mask id="dotMask" maskUnits="userSpaceOnUse" x="30" y="100" width="840" height="370">
+      <rect x="30" y="100" width="840" height="370" fill="url(#dotFade)"/>
+    </mask>
+    <!-- Paper tooth: fine noise for the grain, stretched noise for the fibres.
+         Both are lifted toward white before blending so they read as the
+         surface of the sheet, not as dirt on top of it. -->
+    <filter id="fineGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" seed="7" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="grey"/>
+      <feComponentTransfer in="grey" result="soft">
+        <feFuncR type="linear" slope="0.5" intercept="0.5"/>
+        <feFuncG type="linear" slope="0.5" intercept="0.5"/>
+        <feFuncB type="linear" slope="0.5" intercept="0.5"/>
+      </feComponentTransfer>
+      <feComposite in="soft" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="paperFibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.28" numOctaves="2" seed="19" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="grey"/>
+      <feComponentTransfer in="grey" result="soft">
+        <feFuncR type="linear" slope="0.38" intercept="0.62"/>
+        <feFuncG type="linear" slope="0.38" intercept="0.62"/>
+        <feFuncB type="linear" slope="0.38" intercept="0.62"/>
+      </feComponentTransfer>
+      <feComposite in="soft" in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <clipPath id="boatClip">
+      <path d="M42 129 L350 371 L434 106 L525 371 L854 116 L693 445 Q440 458 179 441 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- the paper, before any fold: the whole silhouette -->
+  <path d="M42 129 L350 371 L434 106 L525 371 L854 116 L693 445 Q440 458 179 441 Z" fill="url(#hullPaper)"/>
+
+  <!-- the lower front face under the valley -->
+  <path d="M350 371 L525 371 L440 447 Z" fill="#e9dfce" opacity="0.7"/>
+
+  <!-- the left wall: a long slope from the left tip down into the valley -->
+  <path d="M42 129 L350 371 L440 447 L179 441 Z" fill="url(#leftWall)"/>
+  <!-- the underside of the fold, a soft wedge that widens toward the valley -->
+  <path d="M42 129 L350 371 L320 371 L70 150 Z" fill="#d4ccbc" opacity="0.32"/>
+  <!-- the folded edge of that wall -->
+  <path d="M42 129 L350 371 L343 381 L49 141 Z" fill="#d1c9b9" opacity="0.55"/>
+  <path d="M42 129 L350 371" fill="none" stroke="#fffdf7" stroke-opacity="0.85" stroke-width="2"/>
+
+  <!-- the right wall: a broad flap rising to the right tip -->
+  <path d="M525 371 L854 116 L693 445 L440 447 Z" fill="url(#rightWall)"/>
+  <path d="M525 371 L854 116 L848 128 L532 381 Z" fill="#f1e9da" opacity="0.8"/>
+  <path d="M525 371 L854 116" fill="none" stroke="#fffdf7" stroke-opacity="0.95" stroke-width="2.2"/>
+  <path d="M854 116 L520 425" fill="none" stroke="#c2b8a7" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <!-- the small fold standing in the valley -->
+  <path d="M434 106 L350 371 L434 371 Z" fill="url(#peakLeft)"/>
+  <path d="M434 106 L525 371 L434 371 Z" fill="url(#peakRight)"/>
+  <path d="M434 106 L434 371" fill="none" stroke="#8b8072" stroke-opacity="0.55" stroke-width="1.4"/>
+  <path d="M434 106 L350 371" fill="none" stroke="#fffdf7" stroke-opacity="0.9" stroke-width="1.8"/>
+
+  <!-- the fold running from the valley down to the flat bottom -->
+  <path d="M440 371 L440 447" fill="none" stroke="#948a7b" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M402 447 L440 404 L478 447 Z" fill="#f0e8d9" opacity="0.55"/>
+  <path d="M402 447 L440 404" fill="none" stroke="#fffdf7" stroke-opacity="0.7" stroke-width="1.2"/>
+
+  <!-- the tooth of the sheet: two noise layers, then a trace of the chapter's
+       ink field kept faint underneath them -->
+  <g clip-path="url(#boatClip)">
+    <rect x="30" y="100" width="840" height="370" fill="url(#dots)" mask="url(#dotMask)" opacity="0.05"/>
+    <rect x="30" y="100" width="840" height="370" fill="#ffffff" filter="url(#paperFibres)" opacity="0.2" style="mix-blend-mode:multiply"/>
+    <rect x="30" y="100" width="840" height="370" fill="#ffffff" filter="url(#fineGrain)" opacity="0.26" style="mix-blend-mode:multiply"/>
+  </g>
+</svg>

@@ -122,7 +122,7 @@
   overflow: hidden;
 }
 .paper-storybook .tl { clip-path: polygon(0 0, 0 100%, 100% 100%); }
-.paper-storybook .tr { clip-path: polygon(0 100%, 100% 0, 100% 100%); }
+.paper-storybook .tr { clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .paper-storybook .tri canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
 .paper-storybook .cd {
@@ -274,6 +274,7 @@
   animation: ps-rg 3s ease-out infinite;
 }
 
+.paper-storybook .ps-ttl.c { font-size: 14px; letter-spacing: 0.2em; }
 .paper-storybook .ps-ttl {
   position: absolute;
   left: 0;
@@ -312,13 +313,15 @@
   position: absolute;
   left: 50%;
   bottom: 12%;
-  margin-left: -42px;
+  width: 150px;
+  margin-left: -75px;
   z-index: 7;
   pointer-events: none;
   opacity: 0;
   filter: drop-shadow(0 6px 8px rgba(60, 35, 30, 0.28));
   will-change: transform;
 }
+.paper-storybook .ps-boat img { display: block; width: 100%; height: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .paper-storybook .sp,

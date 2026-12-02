@@ -224,6 +224,76 @@ export default function Experience() {
       x.putImageData(d, 0, 0);
       return c;
     }
+    // source deer(): a tiny animated pixel deer that walks in on the scene
+    type DeerCanvas = HTMLCanvasElement & { draw?: (t: number) => { pos: number; dir: number } };
+    function deer(): DeerCanvas {
+      const c = cv(40, 30) as DeerCanvas,
+        x = c.getContext("2d")!;
+      c.draw = (t) => {
+        const T = t % 20,
+          sm = (a: number) => a * a * (3 - 2 * a),
+          sg = (p: number, q: number) => cl((T - p) / (q - p));
+        let g = 0,
+          pos = 0,
+          dir = 1,
+          walk = 0;
+        if (T < 3) g = 1;
+        else if (T < 4) g = 1 - sm(sg(3, 4));
+        else if (T < 8.5) {
+          walk = T >= 5 ? 1 : 0;
+          pos = sm(sg(5, 8.5));
+        } else if (T < 9.5) {
+          pos = 1;
+          g = sm(sg(8.5, 9.5));
+        } else if (T < 13) {
+          pos = 1;
+          g = 1;
+        } else if (T < 14) {
+          pos = 1;
+          g = 1 - sm(sg(13, 14));
+        } else if (T < 15) pos = 1;
+        else if (T < 18.5) {
+          walk = 1;
+          pos = 1 - sm(sg(15, 18.5));
+        } else if (T >= 19.5) g = sm(sg(19.5, 20));
+        if (T >= 14.5 && T < 19.5) dir = -1;
+        if (T < 3) pos = 0;
+        if (T >= 8.5 && T < 15) pos = 1;
+        x.clearRect(0, 0, 40, 30);
+        const f = (col: string, a: number, b: number, w: number, h: number) => {
+          x.fillStyle = col;
+          x.fillRect(a, b, w, h);
+        };
+        const ph = t * 9,
+          s1 = walk ? Math.round(Math.sin(ph) * 2) : 0,
+          s2 = -s1;
+        f("#7a4e30", 9 + s2, 22, 2, 7);
+        f("#7a4e30", 23 + s2, 22, 2, 7);
+        f("#8a5a38", 13 + s1, 22, 2, 7);
+        f("#8a5a38", 27 + s1, 22, 2, 7);
+        f("#c0804e", 8, 12, 20, 10);
+        f("#d49a64", 10, 12, 16, 3);
+        f("#f1dcc0", 11, 19, 13, 3);
+        f("#f1dcc0", 5, 12 + (Math.sin(t * 6) > 0.6 ? 1 : 0), 3, 3);
+        const hx = Math.round(29 + 3 * g),
+          hy = Math.round(8 + 13 * g) + (g > 0.9 ? Math.round(Math.sin(t * 10)) : 0);
+        for (let i = 0; i <= 4; i++) {
+          const q = i / 4;
+          f("#c0804e", Math.round(24 + (hx - 26) * q), Math.round(10 + (hy - 9) * q), 5, 5);
+        }
+        f("#c0804e", hx - 3, hy - 2, 7, 5);
+        f("#2b1d16", hx + 3, hy, 2, 2);
+        f("#2b1d16", hx, hy - 1, 1, 1);
+        const ea = T % 3.2 < 0.25 ? 1 : 0;
+        f("#e8d9bd", hx - 4, hy - 4 + ea, 2, 3);
+        f("#e8d9bd", hx - 1, hy - 5, 2, 4);
+        x.fillStyle = "#f3e5c8";
+        [[13, 14], [17, 15], [21, 14], [15, 17]].forEach(([a, b]) => x.fillRect(a, b, 1, 1));
+        return { pos, dir };
+      };
+      return c;
+    }
+
     function grass(g: CanvasRenderingContext2D, seed: number, x0: number, y0: number, w: number, h: number, cols: string[], n: number) {
       const r = rng(seed);
       for (let i = 0; i < n; i++) {
@@ -254,7 +324,7 @@ export default function Experience() {
       b: HTMLCanvasElement;
       f: HTMLCanvasElement;
       fx: () => (HTMLCanvasElement | HTMLElement)[];
-      tr?: { c: HTMLCanvasElement; u: number; v: number; w: number }[];
+      tr?: { c: DeerCanvas; u: number; v: number; w: number }[];
       bg: number;
       ink: string;
       paper: string;
@@ -399,7 +469,7 @@ export default function Experience() {
           h.arc(q() * FS, q() * FS, 2, 0, 7);
           h.fill();
         }
-        return { t: "晨雾杉林", e: "Misty Fir Forest", l, b, f, fx: () => [], mx: 1, tr: [{ c: tree(21, 88, 136, FP), u: 0.8, v: 0.16, w: 0.52 }], bg: 1, ink: "#4b4a3c", paper: "#c8c9b8" };
+        return { t: "晨雾杉林", e: "Misty Fir Forest", l, b, f, fx: () => [], mx: 1, tr: [{ c: tree(21, 88, 136, FP), u: 0.8, v: 0.16, w: 0.52 }, { c: deer(), u: 0.4, v: 0.3, w: 0.26 }], bg: 1, ink: "#4b4a3c", paper: "#c8c9b8" };
       },
       () => {
         const P = cv(PW * 2, PH),
@@ -583,7 +653,7 @@ export default function Experience() {
 
     const ORDS = ORD.map((i) => SC[i]());
     const pages: HTMLElement[] = [];
-    const rooms: { s: Scene; t1: HTMLElement; t2: HTMLElement; cards: { c: HTMLCanvasElement; u: number; v: number; w: number; wrap: HTMLElement; st: HTMLElement; sd: HTMLElement }[] }[] = [];
+    const rooms: { s: Scene; t1: HTMLElement; t2: HTMLElement; cards: { c: DeerCanvas; u: number; v: number; w: number; wrap: HTMLElement; st: HTMLElement; sd: HTMLElement }[] }[] = [];
 
     function mkPage(s: Scene, right: boolean) {
       const pg = mkd("pg", book),
@@ -654,6 +724,15 @@ export default function Experience() {
       pages.push(Lp.pg, Rp.pg);
     });
 
+    // source cover page inside the book (separate from the clickable .ps-cv)
+    const coverPg = mkd("pg", book),
+      cfa = mkd("fa", coverPg),
+      cfb = mkd("fb pp", coverPg);
+    cfb.setAttribute("aria-hidden", "true");
+    coverPg.style.setProperty("--pc", "#e4dcc4");
+    coverPg.style.setProperty("--ink", "#3c4a46");
+    cfa.innerHTML = '<div class="cvc">ACM RBU<svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path d="M3 0h1v1H3zM2 1h3v1H2zM1 2h5v1H1zM2 3h3v1H2zM1 4h5v1H1zM0 5h7v1H0zM3 6h1v3H3z"/></svg></div>';
+
     /* ---------------- state + frame loop ---------------- */
     let pos = 0,
       vel = 0,
@@ -706,8 +785,10 @@ export default function Experience() {
         pages[k].style.transform = `translateZ(${-(k + 1) * 0.8 * (1 - Ek)}px) rotateY(${f}deg)`;
         pages[k].style.setProperty("--vl", (0.9 * cl(Math.abs((k >> 1) - pos) * 1.15)).toFixed(3));
       }
-      // cover open + fade (source) — in this scoped port we always run "opened";
-      // cover itself is a separate `.ps-cv`, handled on click. Keep original page fan.
+      // source: the in-book cover swings open and fades as e grows
+      coverPg.style.transform = `translateZ(2px) rotateY(${-172 * ease(cl(e * 2.1))}deg)`;
+      coverPg.style.opacity = String(1 - cl((e - 0.5) / 0.25));
+      coverPg.style.display = e > 0.8 ? "none" : "";
       let kA = 0;
       const tt = ms / 1000;
       rooms.forEach((rm_, r) => {
@@ -733,7 +814,12 @@ export default function Experience() {
           k = cl((deg - 76) / 14);
         if (r === rn) kA = k;
         rm_.cards.forEach((t) => {
-          const vv = t.v;
+          let vv = t.v;
+          if (t.c.draw) {
+            const o = t.c.draw(tt);
+            vv += o.pos * 0.28;
+            t.c.style.transform = `translateX(-50%) scaleX(${o.dir})`;
+          }
           const px = S0 * (t.u * u[0] + vv * v[0]),
             pz = S0 * (t.u * u[2] + vv * v[2]);
           t.wrap.style.display = k > 0.01 ? "" : "none";
@@ -749,12 +835,14 @@ export default function Experience() {
       ops[2] += wc;
       rooms.forEach((r_, i) => (ops[r_.s.bg] += (1 - wc) * cl(1 - Math.abs(pos - i))));
       bgs.forEach((b_, i) => (b_.style.opacity = String(cl(ops[i]))));
-      const want = rooms[rn].s.t;
+      const s = rooms[rn].s;
+      const want = `${s.e} · ${s.t}`;
       if (want !== tmode) {
         tmode = want;
         ttl.textContent = want;
       }
-      const so = e < 0.4 ? 1 - cl(e / 0.2) : cl((e - 0.4) / 0.3);
+      ttl.className = opened ? "ps-ttl" : "ps-ttl c";
+      const so = opened ? (e < 0.4 ? 1 - cl(e / 0.2) : cl((e - 0.4) / 0.3)) : 1;
       ttl.style.opacity = String(so * (1 - cl(d * 3.2)));
       if (rn !== shown) {
         shown = rn;
@@ -766,7 +854,7 @@ export default function Experience() {
       nx.style.opacity = opened && target >= 3 ? "0.14" : "";
       // paper boat rides with scroll journey
       if (boat) {
-        boat.style.transform = `translate3d(0,${(1 - journey) * 8}px,0) rotate(${(journey - 0.5) * 6}deg)`;
+        boat.style.transform = `translate3d(${(journey - 0.5) * 160}px,${(1 - journey) * 18}px,0) rotate(${(journey - 0.5) * 7}deg)`;
         boat.style.opacity = String(cl(e * 4));
       }
       raf = requestAnimationFrame(frame);
@@ -907,15 +995,9 @@ export default function Experience() {
           </div>
         </div>
 
-        {/* paper boat (kept; sails with scroll) */}
-        <div className="ps-boat" aria-hidden="true">
-          <svg viewBox="0 0 120 80" width="84" height="56">
-            <path d="M12 52h96L86 70H34z" fill="#f6f1e6" stroke="#4a3b3b" strokeWidth="2" />
-            <path d="M60 14v44" stroke="#4a3b3b" strokeWidth="2" />
-            <path d="M60 18 60 50 30 50z" fill="#efe7d8" stroke="#4a3b3b" strokeWidth="2" />
-            <path d="M60 18 60 50 92 50z" fill="#fbf7ef" stroke="#4a3b3b" strokeWidth="2" />
-          </svg>
-        </div>
+        {/* paper boat: the approved chapter artwork; sails out with scroll */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <div className="ps-boat" aria-hidden="true"><img src="/next/paper-boat.svg" alt="" width="150" height="80" /></div>
 
         <button className="ar ps-pv" aria-label="Previous page"><svg viewBox="0 0 46 18"><path d="M44 9H3M10 2 3 9l7 7" /></svg></button>
         <button className="ar ps-nx" aria-label="Next page"><svg viewBox="0 0 46 18"><path d="M2 9h41M36 2l7 7-7 7" /></svg></button>
