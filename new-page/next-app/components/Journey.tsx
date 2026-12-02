@@ -126,16 +126,17 @@ export default function Journey() {
         }
       });
       const t = ms / 1000;
-      // keep the boat readable: gentle bank, not full tangent rotation
-      const bank = clamp((tangent - 90) / 90, -1, 1) * 26;
-      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 46;
+      // sail along the thread: align the boat's axis with the path tangent
+      // (the thread mostly drops, so tangent ~90deg => boat reads vertical)
+      const align = tangent - 28;
+      const spin = reduced ? 0 : swirl * Math.sin(t * 5.2) * 36;
       const orbit = reduced ? 0 : swirl * 18;
       const ox = reduced ? 0 : Math.cos(t * 4.1) * orbit;
       const oy = reduced ? 0 : Math.sin(t * 4.1) * orbit * 0.6;
 
       const screenY = p.y + top - window.scrollY;
       boat.style.opacity = screenY > -120 && screenY < window.innerHeight + 120 ? "1" : "0";
-      boat.style.transform = `translate3d(${p.x + ox}px, ${screenY + oy}px, 0) rotate(${bank + spin}deg)`;
+      boat.style.transform = `translate3d(${p.x + ox}px, ${screenY + oy}px, 0) rotate(${align + spin}deg)`;
 
       wrap.querySelectorAll<SVGCircleElement>(".journey__node").forEach((n, i) => {
         n.classList.toggle("is-active", i === nearest && nearestD < 0.04);
