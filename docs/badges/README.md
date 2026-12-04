@@ -4,9 +4,10 @@ Small SVG badges used at the top of the root README. They are local files, so no
 
 | File | Meaning |
 | --- | --- |
-| `nodejs.svg` | Node.js 22 or newer, the only tool needed for the root build. |
-| `vercel.svg` | The site deploys on Vercel. |
-| `license-mit.svg` | MIT licensed material retained from the original fold engine. |
+| `static-html.svg` | The live site is plain static HTML, CSS and JavaScript. Used in the root README. |
+| `nodejs.svg` | Node.js 22 or newer, the local build tool only. Used in the root README. |
+| `vercel.svg` | The site deploys on Vercel. Used in the root README. |
+| `license-mit.svg` | MIT licensed material retained from the original fold engine. Used in the root README. |
 | `nextjs.svg` | Historical badge for the archived Next.js engine. Not used in the root README. |
 | `threejs.svg` | Historical badge for the archived Three.js engine. Not used in the root README. |
 

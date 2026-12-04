@@ -5,12 +5,15 @@
 <h1 align="center">ACM RBU Student Chapter website</h1>
 
 <p align="center">
-  <img src="docs/badges/nodejs.svg" height="20" alt="Node.js 22 or newer">
+  <img src="docs/badges/static-html.svg" height="20" alt="Static HTML, CSS and JavaScript">
+  <img src="docs/badges/nodejs.svg" height="20" alt="Node.js 22 build tool">
   <img src="docs/badges/vercel.svg" height="20" alt="Deploys on Vercel">
   <img src="docs/badges/license-mit.svg" height="20" alt="MIT license">
 </p>
 
 <p align="center">One site, one build, one deployment. Plain static HTML, CSS and JavaScript.</p>
+
+<p align="center">Node.js is only the local build tool. The old Next.js engine is kept in <code>archive/next-app/</code> and is not deployed.</p>
 
 ![Repository map](docs/assets/site-map.svg)
 
