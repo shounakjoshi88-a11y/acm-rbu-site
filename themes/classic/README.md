@@ -53,4 +53,5 @@ npm run build
 # assets are copied to dist/site.css, dist/media/ and so on
 ```
 
-The Next.js app injects this theme's own scripts after the HTML is on the page, so the WebGL mark behaves the same as it did in the standalone files. Theme registration lives in [`../site.config.mjs`](../site.config.mjs). General rules are in the [root README](../../README.md).
+`components/classic/ClassicPage.tsx` is a hand-written React version of this page. `useThemeScripts` runs the original `scene.js` and `site.js` after React has rendered, so the WebGL mark behaves the same as it did in the standalone files. Theme registration lives in [`../site.config.mjs`](../site.config.mjs). General rules are in the [root README](../../README.md).
+

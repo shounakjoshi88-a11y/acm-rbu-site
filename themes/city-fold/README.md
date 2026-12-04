@@ -10,7 +10,7 @@
 
 ## One file, on purpose
 
-`index.html` is the whole page. HTML, CSS and JavaScript all live in that one file. The build extracts its body, styles and scripts into a React module and `app/next/page.tsx` renders it at `/next/`, so the animation and the copy cannot drift apart. A contributor can still open one file to understand the page.
+`index.html` is still the source of truth for the page data, styles and engine script. `components/city/CityPage.tsx` is a React shell with the same ids and classes, and `useThemeScripts` runs the original script so the animation and copy cannot drift apart. A contributor can still open the one HTML file to understand the page.
 
 The script works in stages:
 
@@ -62,3 +62,4 @@ This theme expects WebGL. If a browser blocks WebGL entirely, the book area will
 - The build copies the theme's assets into `public/next/`, so new files added here ship automatically. No registry change is needed for assets inside this theme.
 
 Theme registration lives in [`../site.config.mjs`](../site.config.mjs). General rules are in the [root README](../../README.md).
+
