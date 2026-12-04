@@ -12,6 +12,7 @@ Small SVG badges used at the top of the root README. They are local files, so no
 
 ## Add a badge
 
-Keep it simple: `118x20` viewBox, a flat fill, one small glyph and one short label. Use hex colours, no external fonts, and match the flat style of the existing files. Link it from a README with `<img src="badges/name.svg" height="20" alt="...">`, adjusting the relative path.
+Keep it simple: `118x20` viewBox, a flat fill, one small glyph and one short label. Use hex colours, no external fonts, and match the flat style of the existing files. Link it from a README with `<img src="nextjs.svg" height="20" alt="...">`, adjusting the relative path.
 
 Badges should state something true and useful. Do not add one just to decorate a page.
+

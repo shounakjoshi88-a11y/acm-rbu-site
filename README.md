@@ -54,7 +54,7 @@ Archived engines have their own dependencies, but they are not built or deployed
 
 ## CI and pull requests
 
-Every pull request runs the GitHub Actions workflow in `.github/workflows/ci.yml`. It installs dependencies, runs `npm run check`, builds the site, then runs `npm run verify`. A red check blocks merge.
+Every pull request runs five checks through `.github/workflows/ci.yml`: **Source**, **Docs**, **Security**, **Build** and **Accessibility**. They validate the registry and README links, audit dependencies, build and verify the exported site, and check basic accessibility. A red check blocks merge.
 
 Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Branch names should be short and descriptive. One idea per PR. Do not push directly to `main`.
 

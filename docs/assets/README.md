@@ -18,6 +18,7 @@ The real ACM logo is not stored here. It lives in `themes/classic/media/acm-logo
 2. Use `Arial` or `Helvetica` for text and keep labels short.
 3. Keep the palette: cream `#faf6ec`, ink `#111a2e`, blue `#2457ff`, soft blue `#e2ebfd`, muted `#5d6272`.
 4. Validate it as XML before committing.
-5. Link it with `![description](assets/name.svg)` from a README in this folder, or with the right relative path from elsewhere.
+5. Link it with `![description](site-map.svg)` from a README in this folder, or with the right relative path from elsewhere.
 
 Diagrams should explain structure or motion, not repeat paragraphs of text.
+

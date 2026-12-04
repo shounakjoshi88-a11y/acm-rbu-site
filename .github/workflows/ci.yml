@@ -14,32 +14,59 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-check:
-    name: Source checks, build and output checks
+  source:
+    name: Source
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - run: npm ci
+      - run: npm run check
 
-      - name: Install dependencies
-        run: npm ci
+  docs:
+    name: Docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run docs:check
 
-      - name: Source checks
-        run: npm run check
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=high
 
-      - name: Build Next.js site
-        run: npm run build
-
-      - name: Output checks
-        run: npm run verify
-
+  build:
+    name: Build
+    needs: [source, docs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run verify
       - name: Upload build artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -47,3 +74,21 @@ jobs:
           name: dist
           path: dist/
           if-no-files-found: warn
+
+  a11y:
+    name: Accessibility
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: npm ci
+      - run: npm run a11y
