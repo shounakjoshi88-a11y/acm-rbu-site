@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../docs/assets/logo.svg" width="56" height="56" alt="ACM RBU site logo">
+  <img src="../classic/media/acm-logo-200.png" width="56" height="56" alt="ACM RBU site logo">
 </p>
 
 <h1 align="center">Theme template</h1>
@@ -26,3 +26,4 @@ Then:
 5. Run `npm run build` and check `dist/my-theme/index.html`.
 
 The build fails on purpose if a folder under `themes/` is not registered. That keeps the site predictable. Full notes are in [`themes/README.md`](../README.md).
+

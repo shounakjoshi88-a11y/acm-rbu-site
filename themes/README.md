@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../docs/assets/logo.svg" width="64" height="64" alt="ACM RBU site logo">
+  <img src="classic/media/acm-logo-200.png" width="64" height="64" alt="ACM RBU site logo">
 </p>
 
 <h1 align="center">Themes</h1>
@@ -44,3 +44,4 @@ Any folder under `themes/` that is not registered makes the build fail with a cl
 ## City fold theme
 
 `city-fold/index.html` is a self-contained landing page. `faculty/` holds the two coordinator photos. The folder is copied to `dist/next/`, so `/next/` serves `index.html`. The Classic / City fold switch in the header links back to `/`.
+

@@ -1,35 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Repository folder map">
-  <rect width="900" height="330" rx="16" fill="#faf6ec"/>
-  <g font-family="Arial, sans-serif" font-size="15" fill="#111a2e">
-    <rect x="24" y="24" width="852" height="282" rx="12" fill="none" stroke="#c9c2b2" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Detailed repository folder map">
+  <rect width="1100" height="640" rx="18" fill="#faf6ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111a2e">
+    <!-- header -->
+    <path d="M40 44 70 92 100 44z" fill="#2457ff"/>
+    <path d="M55 74h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <text x="124" y="68" font-size="28" font-weight="bold">ACM RBU site, folder map</text>
+    <text x="124" y="94" font-size="15" fill="#5d6272">Live themes are blue. Archived work is grey. Config files are green.</text>
 
-    <rect x="48" y="58" width="150" height="52" rx="10" fill="#2457ff"/>
-    <text x="123" y="89" text-anchor="middle" fill="#fff" font-weight="bold">acm-rbu</text>
+    <!-- root frame -->
+    <rect x="32" y="120" width="1036" height="488" rx="14" fill="none" stroke="#c9c2b2" stroke-width="2"/>
+    <text x="56" y="150" font-size="16" font-weight="bold">repository root</text>
 
-    <rect x="252" y="42" width="180" height="212" rx="12" fill="#fff" stroke="#2457ff" stroke-width="2"/>
-    <text x="342" y="70" text-anchor="middle" font-weight="bold">themes/</text>
-    <rect x="270" y="88" width="144" height="44" rx="8" fill="#e2ebfd"/>
-    <text x="342" y="116" text-anchor="middle">classic /</text>
-    <rect x="270" y="146" width="144" height="44" rx="8" fill="#e2ebfd"/>
-    <text x="342" y="174" text-anchor="middle">city-fold /</text>
-    <rect x="270" y="204" width="144" height="34" rx="8" fill="#f4efe2" stroke="#c9c2b2"/>
-    <text x="342" y="226" text-anchor="middle">_template /</text>
+    <!-- themes -->
+    <rect x="56" y="170" width="360" height="408" rx="12" fill="#fff" stroke="#2457ff" stroke-width="3"/>
+    <text x="80" y="202" font-size="20" font-weight="bold" fill="#2457ff">themes/</text>
+    <text x="80" y="224" font-size="13" fill="#5d6272">one master folder for every live page</text>
 
-    <rect x="476" y="42" width="180" height="212" rx="12" fill="#fff" stroke="#8b93a6" stroke-width="2"/>
-    <text x="566" y="70" text-anchor="middle" font-weight="bold">archive/</text>
-    <rect x="494" y="88" width="144" height="44" rx="8" fill="#eef0f5"/>
-    <text x="566" y="116" text-anchor="middle">next-app /</text>
-    <rect x="494" y="146" width="144" height="44" rx="8" fill="#eef0f5"/>
-    <text x="566" y="174" text-anchor="middle">new-page /</text>
-    <text x="566" y="225" text-anchor="middle" font-size="12" fill="#5d6272">not built</text>
+    <rect x="76" y="244" width="320" height="118" rx="10" fill="#e2ebfd"/>
+    <text x="94" y="270" font-size="16" font-weight="bold">classic/</text>
+    <text x="94" y="294" font-size="13">served at /</text>
+    <text x="94" y="316" font-size="12" fill="#4d5661">index.html, site.css, ink.css</text>
+    <text x="94" y="336" font-size="12" fill="#4d5661">fonts.css, scene.js, site.js</text>
+    <text x="94" y="356" font-size="12" fill="#4d5661">media/, sitemap.xml</text>
 
-    <rect x="700" y="42" width="148" height="212" rx="12" fill="#fff" stroke="#c9c2b2" stroke-width="2"/>
-    <text x="774" y="70" text-anchor="middle" font-weight="bold">root files</text>
-    <text x="774" y="104" text-anchor="middle" font-size="13">build.mjs</text>
-    <text x="774" y="134" text-anchor="middle" font-size="13">site.config.mjs</text>
-    <text x="774" y="164" text-anchor="middle" font-size="13">vercel.json</text>
-    <text x="774" y="194" text-anchor="middle" font-size="13">README.md</text>
+    <rect x="76" y="376" width="320" height="118" rx="10" fill="#e2ebfd"/>
+    <text x="94" y="402" font-size="16" font-weight="bold">city-fold/</text>
+    <text x="94" y="426" font-size="13">served at /next/</text>
+    <text x="94" y="448" font-size="12" fill="#4d5661">index.html, self contained</text>
+    <text x="94" y="468" font-size="12" fill="#4d5661">faculty/ coordinator photos</text>
+    <text x="94" y="488" font-size="12" fill="#4d5661">Classic / City fold switch</text>
 
-    <path d="M198 84 H246 M432 148 H470 M656 148 H694" fill="none" stroke="#2457ff" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="76" y="508" width="320" height="52" rx="10" fill="#f4efe2" stroke="#c9c2b2"/>
+    <text x="94" y="539" font-size="14" font-weight="bold">_template/, ignored by build</text>
+
+    <!-- archive -->
+    <rect x="440" y="170" width="300" height="408" rx="12" fill="#fff" stroke="#8b93a6" stroke-width="3"/>
+    <text x="464" y="202" font-size="20" font-weight="bold" fill="#5d6272">archive/</text>
+    <text x="464" y="224" font-size="13" fill="#8b93a6">old work, never deployed</text>
+
+    <rect x="460" y="244" width="260" height="118" rx="10" fill="#eef0f5"/>
+    <text x="478" y="270" font-size="16" font-weight="bold">next-app/</text>
+    <text x="478" y="294" font-size="12" fill="#4d5661">old Next.js and Three.js engine</text>
+    <text x="478" y="316" font-size="12" fill="#4d5661">components/, lib/, app/</text>
+    <text x="478" y="338" font-size="12" fill="#4d5661">kept for reference only</text>
+
+    <rect x="460" y="376" width="260" height="118" rx="10" fill="#eef0f5"/>
+    <text x="478" y="402" font-size="16" font-weight="bold">new-page/</text>
+    <text x="478" y="426" font-size="12" fill="#4d5661">early design experiments</text>
+    <text x="478" y="448" font-size="12" fill="#4d5661">svg art/paper-boat.svg</text>
+    <text x="478" y="470" font-size="12" fill="#4d5661">reference/, js/, media/</text>
+
+    <rect x="460" y="508" width="260" height="52" rx="10" fill="#f8f9fb" stroke="#c9c2b2"/>
+    <text x="478" y="539" font-size="13">archive/README.md</text>
+
+    <!-- config + docs -->
+    <rect x="764" y="170" width="276" height="408" rx="12" fill="#fff" stroke="#2f8f5b" stroke-width="3"/>
+    <text x="788" y="202" font-size="20" font-weight="bold" fill="#2f8f5b">config and docs</text>
+
+    <text x="788" y="242" font-size="14" font-weight="bold">site.config.mjs</text>
+    <text x="788" y="262" font-size="12" fill="#4d5661">PAGES, NAV, REDIRECTS</text>
+
+    <text x="788" y="300" font-size="14" font-weight="bold">build.mjs</text>
+    <text x="788" y="320" font-size="12" fill="#4d5661">reads registry, copies themes</text>
+
+    <text x="788" y="358" font-size="14" font-weight="bold">vercel.json</text>
+    <text x="788" y="378" font-size="12" fill="#4d5661">build command and redirects</text>
+
+    <text x="788" y="416" font-size="14" font-weight="bold">package.json</text>
+    <text x="788" y="436" font-size="12" fill="#4d5661">npm run build, npm run serve</text>
+
+    <text x="788" y="474" font-size="14" font-weight="bold">docs/</text>
+    <text x="788" y="494" font-size="12" fill="#4d5661">logos, badges, diagrams</text>
+    <text x="788" y="516" font-size="12" fill="#4d5661">superpowers specs and plans</text>
+
+    <text x="788" y="556" font-size="14" font-weight="bold">README.md</text>
+
+    <!-- connectors -->
+    <path d="M416 374 H436 M740 374 H758" fill="none" stroke="#2f8f5b" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="548" y="610" font-size="13" fill="#5d6272">Add a theme: copy _template, edit it, add a PAGES entry, run npm run build.</text>
   </g>
 </svg>

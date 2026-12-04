@@ -1,23 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="180" viewBox="0 0 920 180" role="img" aria-label="Build pipeline">
-  <rect width="920" height="180" rx="14" fill="#faf6ec"/>
-  <g font-family="Arial, sans-serif" font-size="14" fill="#111a2e">
-    <rect x="28" y="52" width="150" height="64" rx="10" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
-    <text x="103" y="90" text-anchor="middle" font-weight="bold">themes/*</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340" role="img" aria-label="Detailed build and deploy pipeline">
+  <rect width="1120" height="340" rx="18" fill="#faf6ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111a2e">
+    <path d="M34 36 58 74 82 36z" fill="#2457ff"/>
+    <text x="104" y="60" font-size="24" font-weight="bold">Build and deploy, step by step</text>
+    <text x="104" y="84" font-size="14" fill="#5d6272">One command, six predictable steps, no server at runtime.</text>
 
-    <rect x="222" y="52" width="170" height="64" rx="10" fill="#fff" stroke="#2457ff" stroke-width="2"/>
-    <text x="307" y="82" text-anchor="middle" font-weight="bold">site.config.mjs</text>
-    <text x="307" y="103" text-anchor="middle" font-size="12">registry + nav</text>
+    <!-- step boxes -->
+    <rect x="32" y="120" width="158" height="128" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="111" y="148" text-anchor="middle" font-size="15" font-weight="bold">1. Sources</text>
+    <text x="111" y="174" text-anchor="middle" font-size="12">themes/classic/</text>
+    <text x="111" y="194" text-anchor="middle" font-size="12">themes/city-fold/</text>
+    <text x="111" y="222" text-anchor="middle" font-size="11" fill="#4d5661">all page files live here</text>
 
-    <rect x="436" y="52" width="150" height="64" rx="10" fill="#fff" stroke="#2457ff" stroke-width="2"/>
-    <text x="511" y="90" text-anchor="middle" font-weight="bold">build.mjs</text>
+    <rect x="222" y="120" width="162" height="128" rx="12" fill="#fff" stroke="#2f8f5b" stroke-width="2"/>
+    <text x="303" y="148" text-anchor="middle" font-size="15" font-weight="bold">2. Registry</text>
+    <text x="303" y="174" text-anchor="middle" font-size="12">site.config.mjs</text>
+    <text x="303" y="196" text-anchor="middle" font-size="11" fill="#4d5661">PAGES decides each URL</text>
+    <text x="303" y="216" text-anchor="middle" font-size="11" fill="#4d5661">NAV decides header links</text>
+    <text x="303" y="236" text-anchor="middle" font-size="11" fill="#4d5661">REDIRECTS kept in sync</text>
 
-    <rect x="630" y="52" width="130" height="64" rx="10" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
-    <text x="695" y="90" text-anchor="middle" font-weight="bold">dist/</text>
+    <rect x="416" y="120" width="162" height="128" rx="12" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="497" y="148" text-anchor="middle" font-size="15" font-weight="bold">3. build.mjs</text>
+    <text x="497" y="174" text-anchor="middle" font-size="11" fill="#4d5661">empties dist/</text>
+    <text x="497" y="194" text-anchor="middle" font-size="11" fill="#4d5661">copies files or folders</text>
+    <text x="497" y="214" text-anchor="middle" font-size="11" fill="#4d5661">checks unregistered themes</text>
+    <text x="497" y="234" text-anchor="middle" font-size="11" fill="#4d5661">reports total size</text>
 
-    <rect x="804" y="52" width="90" height="64" rx="10" fill="#2457ff"/>
-    <text x="849" y="90" text-anchor="middle" fill="#fff" font-weight="bold">Vercel</text>
+    <rect x="610" y="120" width="158" height="128" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="689" y="148" text-anchor="middle" font-size="15" font-weight="bold">4. dist/</text>
+    <text x="689" y="174" text-anchor="middle" font-size="12">index.html</text>
+    <text x="689" y="194" text-anchor="middle" font-size="12">site.css, media/</text>
+    <text x="689" y="214" text-anchor="middle" font-size="12">next/index.html</text>
+    <text x="689" y="234" text-anchor="middle" font-size="12">next/faculty/</text>
 
-    <path d="M178 84 H216 M392 84 H430 M586 84 H624 M760 84 H798" fill="none" stroke="#2457ff" stroke-width="2" stroke-linecap="round"/>
-    <path d="m172 80 6 4-6 4 M386 80l6 4-6 4 M580 80l6 4-6 4 M754 80l6 4-6 4" fill="none" stroke="#2457ff" stroke-width="2"/>
+    <rect x="800" y="120" width="130" height="128" rx="12" fill="#fff" stroke="#f2a93b" stroke-width="2"/>
+    <text x="865" y="148" text-anchor="middle" font-size="15" font-weight="bold">5. Preview</text>
+    <text x="865" y="176" text-anchor="middle" font-size="11" fill="#4d5661">npm run serve</text>
+    <text x="865" y="200" text-anchor="middle" font-size="11" fill="#4d5661">localhost:4174</text>
+    <text x="865" y="226" text-anchor="middle" font-size="11" fill="#4d5661">check before push</text>
+
+    <rect x="962" y="120" width="126" height="128" rx="12" fill="#2457ff"/>
+    <text x="1025" y="148" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">6. Vercel</text>
+    <text x="1025" y="176" text-anchor="middle" fill="#fff" font-size="11">push to main</text>
+    <text x="1025" y="198" text-anchor="middle" fill="#fff" font-size="11">auto build</text>
+    <text x="1025" y="220" text-anchor="middle" fill="#fff" font-size="11">production alias</text>
+
+    <path d="M190 184 H216 M384 184 H410 M578 184 H604 M768 184 H794 M930 184 H956" fill="none" stroke="#2457ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="m184 180 6 4-6 4 M378 180l6 4-6 4 M572 180l6 4-6 4 M762 180l6 4-6 4 M924 180l6 4-6 4" fill="none" stroke="#2457ff" stroke-width="2"/>
+
+    <rect x="32" y="278" width="1056" height="40" rx="10" fill="#fff" stroke="#c9c2b2"/>
+    <text x="52" y="303" font-size="13" fill="#4d5661">Rule: if a folder under themes/ is not in site.config.mjs, the build stops with an error. That is intentional.</text>
   </g>
 </svg>

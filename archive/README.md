@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../docs/assets/logo.svg" width="56" height="56" alt="ACM RBU site logo">
+  <img src="../themes/classic/media/acm-logo-200.png" width="56" height="56" alt="ACM RBU site logo">
 </p>
 
 <h1 align="center">Archive</h1>
@@ -14,3 +14,4 @@
 | `new-page/` | Early design experiments and the approved `svg art/paper-boat.svg`. |
 
 If you want to bring the Three.js engine back, ask first. It needs its own install and build step, and `site.config.mjs` would need a new build type. Live themes belong in [`../themes/`](../themes/README.md).
+

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="88" height="88" alt="ACM RBU site logo">
+  <img src="themes/classic/media/acm-logo-200.png" width="88" height="88" alt="ACM RBU site logo">
 </p>
 
 <h1 align="center">ACM RBU Student Chapter website</h1>
@@ -108,3 +108,4 @@ Before changing a number, name or date, check the source with the chapter.
 ## Credits
 
 The chapter words belong to ACM RBU Student Chapter, Ramdeobaba University, Nagpur. The City fold page was hand-authored and is kept as one self-contained HTML file. The old fold mechanism came from Dksie09/unfold, MIT license, kept in `archive/next-app/LICENSE`.
+
