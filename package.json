@@ -8,7 +8,12 @@
     "dev": "npm run generate && next dev",
     "build": "node build.mjs",
     "next:build": "npm run generate && next build",
+    "check": "node tools/ci-check.mjs",
+    "verify": "node tools/ci-verify.mjs",
     "serve": "node serve.mjs 4174"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
     "next": "^16.4.6",

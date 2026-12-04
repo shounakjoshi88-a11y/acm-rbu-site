@@ -52,6 +52,12 @@ npm run serve        # serves dist/ at http://127.0.0.1:4174
 
 Archived engines have their own dependencies, but they are not built or deployed.
 
+## CI and pull requests
+
+Every pull request runs the GitHub Actions workflow in `.github/workflows/ci.yml`. It installs dependencies, runs `npm run check`, builds the site, then runs `npm run verify`. A red check blocks merge.
+
+Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Branch names should be short and descriptive. One idea per PR. Do not push directly to `main`.
+
 ## Folder map
 
 | Path | Purpose |
@@ -72,6 +78,8 @@ Archived engines have their own dependencies, but they are not built or deployed
 | `build.mjs` | Copies assets, generates pages, runs Next.js and publishes `dist/`. |
 | `vercel.json` | Deploy settings, redirects and cache headers. |
 | `serve.mjs` | Local preview server. |
+| `.github/` | CI workflow and PR template. |
+| `CONTRIBUTING.md` | Branch, PR, review and content rules. |
 | `archive/` | Old engines and design files, not built. [Guide](archive/README.md) |
 | `docs/` | Logos, badges, diagrams and design notes. [Guide](docs/README.md) |
 
