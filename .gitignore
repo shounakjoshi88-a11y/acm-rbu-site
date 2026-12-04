@@ -1,5 +1,9 @@
-# build output — Vercel runs `node build.mjs`
+# build output - Vercel runs `node build.mjs`
 dist/
+.next/
+out/
+public/
+generated/
 
 # local QA screenshots
 shots/

@@ -47,8 +47,10 @@ Below the hero, the page is plain semantic HTML: record numbers, programme lines
 From the repo root:
 
 ```bash
+npm install
 npm run build
-# this theme is copied to dist/index.html, dist/site.css, dist/media/ and so on
+# app/page.tsx renders this theme at dist/index.html
+# assets are copied to dist/site.css, dist/media/ and so on
 ```
 
-Theme registration lives in [`../site.config.mjs`](../site.config.mjs). General rules are in the [root README](../../README.md).
+The Next.js app injects this theme's own scripts after the HTML is on the page, so the WebGL mark behaves the same as it did in the standalone files. Theme registration lives in [`../site.config.mjs`](../site.config.mjs). General rules are in the [root README](../../README.md).

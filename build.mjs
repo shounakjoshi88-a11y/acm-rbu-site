@@ -1,65 +1,47 @@
 #!/usr/bin/env node
 /**
- * Assemble the ACM RBU site into dist/.
+ * Build the ACM RBU site as a Next.js static export.
  *
- * Every page is declared in site.config.mjs. This script only copies files,
- * so the output is plain static HTML, CSS and JavaScript with no server.
+ * The visual source of truth stays in themes/. This script:
+ *   1. copies theme assets into public/
+ *   2. generates React page modules from each theme's HTML
+ *   3. runs `next build`
+ *   4. copies the static export into dist/
  */
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execSync } from "node:child_process";
 import { PAGES } from "./site.config.mjs";
 
 const SITE = path.dirname(fileURLToPath(import.meta.url));
+const PUBLIC = path.join(SITE, "public");
+const OUT = path.join(SITE, "out");
 const DIST = path.join(SITE, "dist");
 const log = (...a) => console.log(...a);
 
-fs.rmSync(DIST, { recursive: true, force: true });
-fs.mkdirSync(DIST, { recursive: true });
-
-function copyFilePage(page, dest) {
-  for (const name of page.files) {
-    const from = path.join(SITE, page.source, name);
-    if (!fs.existsSync(from)) throw new Error(`missing ${from} (declared in site.config.mjs)`);
-    fs.copyFileSync(from, path.join(dest, name));
-    log("  file", `${page.source}/${name}`);
-  }
-  for (const name of page.dirs ?? []) {
-    const from = path.join(SITE, page.source, name);
-    if (!fs.existsSync(from)) throw new Error(`missing ${from}/ (declared in site.config.mjs)`);
-    fs.cpSync(from, path.join(dest, name), { recursive: true });
-    log("  dir ", `${page.source}/${name}/`);
-  }
-}
-
-function copyFolderPage(page, dest) {
-  const from = path.join(SITE, page.source);
-  if (!fs.existsSync(from)) throw new Error(`missing ${from}/ (declared in site.config.mjs)`);
-  fs.cpSync(from, dest, { recursive: true });
-  log("  dir ", `${page.source}/ -> ${page.slug || "root"}/`);
-}
+// 1. assets from each theme
+fs.rmSync(PUBLIC, { recursive: true, force: true });
+fs.mkdirSync(PUBLIC, { recursive: true });
 
 for (const page of PAGES) {
-  const dest = page.slug ? path.join(DIST, page.slug) : DIST;
-  fs.mkdirSync(dest, { recursive: true });
-  log(`page: ${page.label} -> /${page.slug}/`);
-  if (page.type === "files") copyFilePage(page, dest);
-  else if (page.type === "folder") copyFolderPage(page, dest);
-  else throw new Error(`unknown page type "${page.type}" for ${page.slug}`);
+  const from = path.join(SITE, page.source);
+  const to = page.slug ? path.join(PUBLIC, page.slug) : PUBLIC;
+  fs.mkdirSync(to, { recursive: true });
+  for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+    if (entry.name === "index.html" || entry.name === "README.md") continue;
+    fs.cpSync(path.join(from, entry.name), path.join(to, entry.name), { recursive: true });
+  }
+  log(`assets: ${page.source} -> ${page.slug || "root"}/`);
 }
 
-// Catch a folder someone added but forgot to register.
-const themesRoot = path.join(SITE, "themes");
-if (fs.existsSync(themesRoot)) {
-  const registered = new Set(PAGES.map((p) => path.basename(p.source)));
-  for (const entry of fs.readdirSync(themesRoot, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
-    if (!registered.has(entry.name)) {
-      throw new Error(`themes/${entry.name}/ is not in site.config.mjs. Add a PAGES entry.`);
-    }
-  }
-}
+// 2 + 3. generate page modules and run Next.js
+execSync("npm run next:build", { cwd: SITE, stdio: "inherit" });
+
+// 4. publish the static export
+fs.rmSync(DIST, { recursive: true, force: true });
+fs.cpSync(OUT, DIST, { recursive: true });
 
 let bytes = 0;
 const walk = (dir) => {

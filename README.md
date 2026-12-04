@@ -5,15 +5,15 @@
 <h1 align="center">ACM RBU Student Chapter website</h1>
 
 <p align="center">
-  <img src="docs/badges/static-html.svg" height="20" alt="Static HTML, CSS and JavaScript">
+  <img src="docs/badges/nextjs.svg" height="20" alt="Built with Next.js">
   <img src="docs/badges/nodejs.svg" height="20" alt="Node.js 22 build tool">
   <img src="docs/badges/vercel.svg" height="20" alt="Deploys on Vercel">
   <img src="docs/badges/license-mit.svg" height="20" alt="MIT license">
 </p>
 
-<p align="center">One site, one build, one deployment. Plain static HTML, CSS and JavaScript.</p>
+<p align="center">One site, one build, one deployment. A Next.js static export.</p>
 
-<p align="center">Node.js is only the local build tool. The old Next.js engine is kept in <code>archive/next-app/</code> and is not deployed.</p>
+<p align="center"><code>themes/</code> is the visual source of truth. The root Next.js app renders those themes at <code>/</code> and <code>/next/</code> without changing how they look.</p>
 
 ![Repository map](docs/assets/site-map.svg)
 
@@ -42,11 +42,13 @@ You need Node.js 22 or newer.
 
 ```bash
 # from this folder
+npm install          # installs Next.js and React
+npm run dev          # local development after generating pages
 npm run build        # writes dist/
 npm run serve        # serves dist/ at http://127.0.0.1:4174
 ```
 
-There is no install step for the site itself. Archived engines have their own dependencies, but they are not built or deployed.
+Archived engines have their own dependencies, but they are not built or deployed.
 
 ## Folder map
 
@@ -56,8 +58,13 @@ There is no install step for the site itself. Archived engines have their own de
 | `themes/classic/` | Classic page source. Sitemap lives here. [Guide](themes/classic/README.md) |
 | `themes/city-fold/` | City fold page and faculty photos. [Guide](themes/city-fold/README.md) |
 | `themes/_template/` | Copy this to start a new theme. Ignored by the build. [Guide](themes/_template/README.md) |
+| `app/` | Next.js routes. `page.tsx` is `/`, `app/next/page.tsx` is `/next/`. |
+| `components/ThemeHtml.tsx` | Renders a theme's exact HTML and runs its scripts. |
+| `generated/` | React page modules generated from `themes/`. Do not edit by hand. |
+| `tools/generate-pages.mjs` | Extracts HTML, styles and scripts into `generated/`. |
+| `public/` | Theme assets copied at build time. Do not edit by hand. |
 | `site.config.mjs` | Theme registry and navigation. Connect new pages here. |
-| `build.mjs` | Copies every registered theme into `dist/`. |
+| `build.mjs` | Copies assets, generates pages, runs Next.js and publishes `dist/`. |
 | `vercel.json` | Deploy settings, redirects and cache headers. |
 | `serve.mjs` | Local preview server. |
 | `archive/` | Old engines and design files, not built. [Guide](archive/README.md) |
@@ -84,7 +91,8 @@ There is no install step for the site itself. Archived engines have their own de
    - Add a `<url>` entry to `themes/classic/sitemap.xml`.
    - Add a link inside the page back to `/`.
 
-5. Build and check `dist/my-theme/index.html`.
+5. Add a route file `app/my-theme/page.tsx` that imports `@/generated/my-theme` and renders `<ThemeHtml>`. Copy `app/next/page.tsx` as a starting point.
+6. Build and check `dist/my-theme/index.html`. The generator creates `generated/my-theme.ts` from your HTML on every build.
 
 The build fails on purpose if a folder under `themes/` is not registered. Folders whose names start with `_` are ignored.
 
@@ -98,10 +106,10 @@ Full contributor notes are in [`themes/README.md`](themes/README.md).
 
 `npm run build` runs `build.mjs`:
 
-1. It empties `dist/`.
-2. It reads `site.config.mjs`.
-3. It copies each registered theme to `dist/<slug>/`. The Classic theme with `slug: ""` goes to the root of `dist/`.
-4. It reports the total size.
+1. It copies assets from every registered theme into `public/`. Classic assets go to the root, city fold assets go to `public/next/`.
+2. It runs `tools/generate-pages.mjs`, which turns each theme's HTML into a React module under `generated/`.
+3. It runs `next build`, producing a static export in `out/`.
+4. It copies `out/` to `dist/` and reports the total size.
 
 Vercel uses the same script:
 

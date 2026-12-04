@@ -23,7 +23,7 @@
 - `source` points at the folder under `themes/`.
 - `type` says how to copy it. `files` copies a named list plus named folders. `folder` copies everything.
 
-`build.mjs` reads that registry, empties `dist/`, copies each theme, then checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
+The root build copies each theme's assets into `public/`, then `tools/generate-pages.mjs` turns each theme's HTML into a React module in `generated/`. The Next.js app renders those modules at the registered routes and exports them to `dist/`. `build.mjs` also checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
 
 ## Add a theme
 
@@ -42,7 +42,8 @@ Then:
    ```
 3. Add a link to `NAV` in `../site.config.mjs` and a `<url>` entry to `classic/sitemap.xml` if the page is public.
 4. Add a link inside the page back to `/`.
-5. From the repo root, run `npm run build`. Check `dist/my-theme/index.html`.
+5. Add `app/my-theme/page.tsx`, copying `app/next/page.tsx` and importing `@/generated/my-theme`.
+6. From the repo root, run `npm run build`. Check `dist/my-theme/index.html`.
 
 ## Working on an existing theme
 
