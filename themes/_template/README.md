@@ -1,9 +1,9 @@
 # Page template
 
-Copy this whole folder to `pages/<your-page-slug>`.
+Copy this whole folder to `themes/<your-theme-slug>`.
 
 ```bash
-cp -r pages/_template pages/my-page
+cp -r themes/_template themes/my-theme
 ```
 
 Then:
@@ -13,10 +13,10 @@ Then:
 3. Add an entry to `site.config.mjs`:
 
 ```js
-{ slug: "my-page", label: "My page", source: "pages/my-page", type: "folder" }
+{ slug: "my-theme", label: "My theme", source: "themes/my-theme", type: "folder" }
 ```
 
-4. Add a link to `NAV` in `site.config.mjs` and a `<url>` entry in `src/sitemap.xml` if the page is public.
-5. Run `npm run build` and check `dist/my-page/index.html`.
+4. Add a link to `NAV` in `site.config.mjs` and a `<url>` entry in `themes/classic/sitemap.xml` if the page is public.
+5. Run `npm run build` and check `dist/my-theme/index.html`.
 
-The build fails on purpose if a folder under `pages/` is not registered. That keeps the site predictable.
+The build fails on purpose if a folder under `themes/` is not registered. That keeps the site predictable.

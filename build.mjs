@@ -50,13 +50,13 @@ for (const page of PAGES) {
 }
 
 // Catch a folder someone added but forgot to register.
-const pagesRoot = path.join(SITE, "pages");
-if (fs.existsSync(pagesRoot)) {
+const themesRoot = path.join(SITE, "themes");
+if (fs.existsSync(themesRoot)) {
   const registered = new Set(PAGES.map((p) => path.basename(p.source)));
-  for (const entry of fs.readdirSync(pagesRoot, { withFileTypes: true })) {
+  for (const entry of fs.readdirSync(themesRoot, { withFileTypes: true })) {
     if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
     if (!registered.has(entry.name)) {
-      throw new Error(`pages/${entry.name}/ is not in site.config.mjs. Add a PAGES entry.`);
+      throw new Error(`themes/${entry.name}/ is not in site.config.mjs. Add a PAGES entry.`);
     }
   }
 }

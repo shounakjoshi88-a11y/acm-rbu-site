@@ -2,9 +2,9 @@
  * Single source of truth for the pages in this site.
  *
  * To add a page:
- *   1. Copy pages/_template to pages/<your-page> and build it there.
+ *   1. Copy themes/_template to themes/<your-page> and build it there.
  *   2. Add one entry to PAGES below.
- *   3. Add a link to NAV and an entry to src/sitemap.xml if it is public.
+ *   3. Add a link to NAV and an entry to themes/classic/sitemap.xml if it is public.
  *
  * `slug: ""` means the site root. Every other slug becomes dist/<slug>/.
  */
@@ -13,7 +13,7 @@ export const PAGES = [
   {
     slug: "",
     label: "Classic page",
-    source: "src",
+    source: "themes/classic",
     type: "files",
     files: [
       "index.html",
@@ -30,7 +30,7 @@ export const PAGES = [
   {
     slug: "next",
     label: "City fold",
-    source: "pages/city-fold",
+    source: "themes/city-fold",
     type: "folder",
   },
 ];
