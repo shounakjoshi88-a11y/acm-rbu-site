@@ -80,21 +80,29 @@ export function buildTextures(font: string): BookTextures {
   const scenes = sceneOrder.map((i) => SCENES[i]());
   const ticks: ((t: number) => void)[] = [];
 
-  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const rooms = scenes.map((scene) => {
     const paths: (PathFn | undefined)[] = [];
     const motions: number[] = [];
     const popups = (scene.tr ?? []).map((t: { c: Sprite; path?: PathFn }, j: number) => {
       // keep path sprites on the page: loop the source motion inside the floor
       paths.push(t.path ? (time) => {
-        const o = t.path!(time % 18);
-        return {
-          ...o,
-          u: clamp(o.u, 0.12, 0.88),
-          v: clamp(o.v, 0.12, 0.88),
-          y: clamp(o.y ?? 0, -20, 55),
-          op: Math.max(0.35, o.op ?? 1),
-        };
+        const T = time % 18;
+        if (T < 10) {
+          // follow the painted river: riverXY(s) = (s - off, s + off)
+          const q = clamp((T - 1) / 9);
+          const s = 0.02 + 0.96 * (0.7 * q + 0.3 * q * q * (3 - 2 * q));
+          const off = 0.1 * Math.sin(4 * Math.PI * s);
+          return {
+            u: clamp(s - off, 0.08, 0.92),
+            v: clamp(s + off, 0.08, 0.92),
+            y: 0,
+            rot: Math.cos(4 * Math.PI * s) * 5 + Math.sin(time * 2) * 2,
+            op: 1,
+          };
+        }
+        const q = clamp((T - 10) / 1.6);
+        return { u: 0.9, v: clamp(0.9 + q * 0.05, 0.9, 0.95), y: q * 45, rot: 30 * q, op: 1 };
       } : undefined);
       const motion = { value: 0 };
       motions.push(motion.value);

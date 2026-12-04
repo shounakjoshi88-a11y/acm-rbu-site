@@ -6,9 +6,9 @@ import "@fontsource/caveat/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ACM RBU — a city folded on the river",
+  title: "ACM RBU Student Chapter — Ramdeobaba University, Nagpur",
   description:
-    "The ACM student chapter at Ramdeobaba University, Nagpur. Workshops, hackathons, mentorship and projects — assembled by students since 18 October 2018.",
+    "The ACM student chapter at Ramdeobaba University, Nagpur. Workshops, hackathons, mentorship and projects, run by students since 18 October 2018.",
 };
 
 export const viewport: Viewport = {

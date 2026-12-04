@@ -13,7 +13,7 @@
 
 import type { Pt, Sketch } from "./sketch";
 
-export type PopUp = { size: number; at: [number, number]; draw: (s: Sketch) => void; halo?: number };
+export type PopUp = { size: number; at: [number, number]; draw: (s: Sketch) => void; halo?: number; track?: boolean };
 export type Room = {
   name: string;
   mood: string;
@@ -300,7 +300,7 @@ const villageSpread: Room = { ...village, popups: [
   { size: 0.26, at: [0.42, 0.74], draw: windmill },
 ] };
 const steamSpread: Room = { ...steam, popups: [
-  { size: 0.5, at: [0.55, 0.04], draw: train },
+  { size: 0.5, at: [0.55, 0.04], draw: train, track: true },
   { size: 0.17, at: [0.82, 0.72], draw: gear },
   { size: 0.12, at: [0.7, 0.86], draw: gear },
 ] };

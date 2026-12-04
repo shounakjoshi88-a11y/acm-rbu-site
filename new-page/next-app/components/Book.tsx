@@ -290,8 +290,9 @@ export default function Book({ tex, onSpot }: { tex: BookTextures; onSpot: (room
           // sprite motion (train wheels/steam) nudges the cut-out along the
           // wall, but never lets it run off the page
           const m = tex.rooms[li]?.motions?.[j] ?? 0;
-          const sv = Math.min(0.92, Math.max(0.08, s + m * 0.18));
-          const tv = Math.min(0.92, Math.max(0.08, t));
+          // the train follows the rails painted at v = 0.55 across the floor
+          const sv = pu.spec.track ? Math.min(0.92, Math.max(0.08, s)) : Math.min(0.92, Math.max(0.08, s + m * 0.08));
+          const tv = pu.spec.track ? Math.min(0.88, Math.max(0.04, t + m * 0.82)) : Math.min(0.92, Math.max(0.08, t));
           r.outer.position.set((dA[0] * sv + dB[0] * tv) * L, 0.001, (dA[2] * sv + dB[2] * tv) * L);
           r.outer.rotation.y = Math.PI / 2 - mid;
           r.outer.rotation.z = 0;
