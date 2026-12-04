@@ -40,7 +40,7 @@ The city fold page is one self-contained HTML file. Its data object holds the co
 
 ## Quick start
 
-You need Node.js 22 or newer.
+This is a **Next.js 16** app. Next.js needs Node.js 22 or newer to build it locally.
 
 ```bash
 # from this folder
