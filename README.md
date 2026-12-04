@@ -58,6 +58,8 @@ Every pull request runs the GitHub Actions workflow in `.github/workflows/ci.yml
 
 Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Branch names should be short and descriptive. One idea per PR. Do not push directly to `main`.
 
+The **Protect main** ruleset enforces this: one approval, resolved review threads, a green CI check, no deletion and no force pushes. It has no bypass actors.
+
 ## Folder map
 
 | Path | Purpose |
