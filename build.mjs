@@ -2,72 +2,62 @@
 /**
  * Assemble the ACM RBU site into dist/.
  *
- * Pure static output: the page, its styles, the 3D scene, and the media folder
- * (logo, photos, self-hosted fonts). Nothing is generated for the visitor and
- * nothing needs a server.
+ * Every page is declared in site.config.mjs. This script only copies files,
+ * so the output is plain static HTML, CSS and JavaScript with no server.
  */
+
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { execSync } from "node:child_process";
+import { PAGES } from "./site.config.mjs";
 
 const SITE = path.dirname(fileURLToPath(import.meta.url));
-const SRC = path.join(SITE, "src");
 const DIST = path.join(SITE, "dist");
-
 const log = (...a) => console.log(...a);
-const FILES = [
-  "index.html",
-  "site.css",
-  "ink.css",
-  "fonts.css",
-  "scene.js",
-  "site.js",
-  "robots.txt",
-  "sitemap.xml",
-];
-const DIRS = ["media"];
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 
-for (const f of FILES) {
-  const from = path.join(SRC, f);
-  if (!fs.existsSync(from)) {
-    console.error(`missing ${from}`);
-    process.exit(1);
+function copyFilePage(page, dest) {
+  for (const name of page.files) {
+    const from = path.join(SITE, page.source, name);
+    if (!fs.existsSync(from)) throw new Error(`missing ${from} (declared in site.config.mjs)`);
+    fs.copyFileSync(from, path.join(dest, name));
+    log("  file", `${page.source}/${name}`);
   }
-  fs.copyFileSync(from, path.join(DIST, f));
-  log("copy", f);
+  for (const name of page.dirs ?? []) {
+    const from = path.join(SITE, page.source, name);
+    if (!fs.existsSync(from)) throw new Error(`missing ${from}/ (declared in site.config.mjs)`);
+    fs.cpSync(from, path.join(dest, name), { recursive: true });
+    log("  dir ", `${page.source}/${name}/`);
+  }
 }
 
-for (const d of DIRS) {
-  const from = path.join(SRC, d);
-  if (!fs.existsSync(from)) {
-    console.error(`missing ${from}`);
-    process.exit(1);
-  }
-  fs.cpSync(from, path.join(DIST, d), { recursive: true });
-  log("copy", d + "/");
+function copyFolderPage(page, dest) {
+  const from = path.join(SITE, page.source);
+  if (!fs.existsSync(from)) throw new Error(`missing ${from}/ (declared in site.config.mjs)`);
+  fs.cpSync(from, dest, { recursive: true });
+  log("  dir ", `${page.source}/ -> ${page.slug || "root"}/`);
 }
 
-/* The city-fold Next.js page ships inside the same deployment, served at
-   /next/. It is a static export copied in; the page toggle switches to it.
-   Its node_modules are installed at install time, not committed. */
-const NEXT = path.join(SITE, "new-page", "next-app");
-if (fs.existsSync(NEXT)) {
-  log("build next-app");
-  execSync("npm run build", { cwd: NEXT, stdio: "inherit" });
-  fs.cpSync(path.join(NEXT, "out"), path.join(DIST, "next"), { recursive: true });
-  log("copy next-app -> next/");
+for (const page of PAGES) {
+  const dest = page.slug ? path.join(DIST, page.slug) : DIST;
+  fs.mkdirSync(dest, { recursive: true });
+  log(`page: ${page.label} -> /${page.slug}/`);
+  if (page.type === "files") copyFilePage(page, dest);
+  else if (page.type === "folder") copyFolderPage(page, dest);
+  else throw new Error(`unknown page type "${page.type}" for ${page.slug}`);
+}
 
-  // The landing page is a self-contained, hand-authored HTML file. Serve it
-  // directly at /next/ instead of loading it through a client-side fetch:
-  // no 1MB runtime parse, no Next/React chunks on this route.
-  const LANDING = path.join(NEXT, "public", "landing.html");
-  if (fs.existsSync(LANDING)) {
-    fs.copyFileSync(LANDING, path.join(DIST, "next", "index.html"));
-    log("use landing.html as next/index.html");
+// Catch a folder someone added but forgot to register.
+const pagesRoot = path.join(SITE, "pages");
+if (fs.existsSync(pagesRoot)) {
+  const registered = new Set(PAGES.map((p) => path.basename(p.source)));
+  for (const entry of fs.readdirSync(pagesRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith("_")) continue;
+    if (!registered.has(entry.name)) {
+      throw new Error(`pages/${entry.name}/ is not in site.config.mjs. Add a PAGES entry.`);
+    }
   }
 }
 

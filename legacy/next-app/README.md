@@ -1,5 +1,7 @@
 # ACM RBU city fold page
 
+> **Legacy engine.** This folder is kept for reference only. The root build no longer builds it, and `/next/` is now served from `pages/city-fold/index.html`. The notes below describe the old Three.js version. Ask before reviving it.
+
 This is the new website for the ACM Student Chapter at Ramdeobaba University, Nagpur. It is a Next.js app. The first thing a visitor sees is a pop up book. The book opens and a small city folds out of it. The city has a harbour, a river, a skyline and an estuary. A paper boat sits on the cover. When the visitor scrolls, the boat leaves the book and leads them down through the rest of the page. The rest of the page tells the chapter's real story: the record, what we run, recent events, the crew and how to join.
 
 This app is not a separate deployment. The main build script in the project root (`node build.mjs`) builds the classic page and then builds this app and copies its output into `dist/next`. The classic page has a toggle called "City fold" that opens this page at `/next/`, and this page has a toggle called "Classic page" that goes back to `/`. The network page has been removed.

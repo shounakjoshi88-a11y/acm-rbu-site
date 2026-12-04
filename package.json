@@ -1,5 +1,9 @@
 {
   "name": "acm-rbu-site",
   "private": true,
-  "scripts": { "build": "node build.mjs" }
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs 4174"
+  }
 }

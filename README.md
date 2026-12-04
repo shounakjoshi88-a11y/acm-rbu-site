@@ -1,104 +1,136 @@
-<p align="center">
-  <img src="src/media/acm-logo-200.png" width="72" height="72" alt="ACM RBU logo">
-</p>
+# ACM RBU Student Chapter website
 
-<h1 align="center">ACM RBU Student Chapter website</h1>
+One site, one build, one deployment. The output is plain static HTML, CSS and JavaScript. No server is needed to visit it.
 
-<p align="center">A one-site, one-build, one-deployment site for the ACM Student Chapter at Ramdeobaba University, Nagpur.</p>
+The site has two live pages today:
 
-<p align="center">
-  <img src="docs/badges/nodejs.svg" height="20" alt="Node.js 22 or newer">
-  <img src="docs/badges/nextjs.svg" height="20" alt="Built with Next.js">
-  <img src="docs/badges/threejs.svg" height="20" alt="Uses three.js">
-  <img src="docs/badges/vercel.svg" height="20" alt="Deploys on Vercel">
-  <img src="docs/badges/license-mit.svg" height="20" alt="MIT license">
-</p>
+- **Classic page** at `/`: the paper and ink page with the chapter record, programmes and crew. Its source is `src/`.
+- **City fold** at `/next/`: the animated pop-up storybook landing page. Its source is `pages/city-fold/`.
 
-<p align="center">
-  <img src="new-page/svg%20art/paper-boat.svg" width="420" alt="A hand-drawn cream paper origami boat">
-</p>
+The **Classic / City fold** switch in either page header moves between them.
 
-## What is here
+## Quick start
 
-* **Classic page** at `/`. A static, paper and ink page set like a printed programme. It has a morphing paper mark and the chapter's real record, programme, events, crew and join details.
-* **City fold page** at `/next/`. A Next.js pop up book of an insane city (harbour, river, skyline, estuary) with a paper boat that sails out on scroll. Lives in `new-page/next-app/`. See its own `README.md` inside that folder.
-* **Toggle.** The classic page has a "City fold" switch that opens `/next/`, and the city page has a "Classic page" switch that goes back to `/`.
-* **No network page.** The old dark "network" world was removed. `/net.html` and `/net` redirect to `/`. (An unrelated `aw/` experiment is left in the repo but is not part of the built site.)
-
-## <img src="docs/icons/build.svg" width="18" height="18" alt=""> Run it
-
-You need Node.js 22 or newer and npm.
+You need Node.js 22 or newer.
 
 ```bash
-# inside this folder
-npm install
-npm install --prefix new-page/next-app
-npm run build      # or: node build.mjs
+# from this folder
+npm run build        # writes dist/
+npm run serve        # serves dist/ at http://127.0.0.1:4174
 ```
 
-Then serve `dist/` with any static server. The site outputs plain HTML, CSS and JavaScript. You do not need a server to run it once built.
+There is no install step for the site itself. The legacy Next.js engine has its own dependencies, but it is not built or deployed.
 
-To work on the classic page only, run `node build.mjs` and serve `dist/`. To work on the city page only, see `new-page/next-app/README.md`.
+## Folder tree
 
-## <img src="docs/icons/build.svg" width="18" height="18" alt=""> Build
+```
+acm-rbu/
+  README.md              this guide
+  site.config.mjs        page registry and nav, the place to connect new pages
+  build.mjs              copies every registered page into dist/
+  package.json           build and serve scripts
+  vercel.json            deploy settings, redirects and cache headers
+  serve.mjs              local preview server
 
-`node build.mjs` does all of this into one `dist/` folder:
+  src/                   Classic page source, kept at its original path
+    index.html
+    site.css
+    ink.css
+    fonts.css
+    scene.js
+    site.js
+    sitemap.xml          add new public URLs here
+    robots.txt
+    media/               logo, photos, fonts
 
-1. Copies the classic page, styles, scripts, media and fonts from `src/` to `dist/`.
-2. Builds the Next.js app in `new-page/next-app` (static export) and copies its `out/` to `dist/next/`.
-3. Keeps the redirects from `/net.html` and `/net` to `/`.
+  pages/                 every extra page lives here
+    README.md            short guide for contributors
+    _template/           copy this to start a new page, ignored by the build
+    city-fold/           the City fold page, served at /next/
+      index.html
+      faculty/           coordinator photos
 
-A `package.json` at the root makes `npm run build` work.
+  legacy/
+    next-app/            old Next.js Three.js engine, not built or deployed
 
-## <img src="docs/icons/deploy.svg" width="18" height="18" alt=""> Deploy (Vercel)
+  new-page/              design experiments and the approved boat artwork
+  docs/                  specs, plans and README badges
+  aw/                    unrelated old experiment, not built
+```
 
-* Build command: `node build.mjs`
-* Output directory: `dist`
-* Framework: `Other` / `null`
-* Install command: `npm install --prefix new-page/next-app`
+Do not rename `src/`. It is the classic page source and older notes refer to it.
 
-`vercel.json` already sets build command, output, install command, clean URLs, cache headers and the network redirects.
+## Add a new page
 
-## <img src="docs/icons/city.svg" width="18" height="18" alt=""> Folder map
+The build is driven by `site.config.mjs`. One entry means one URL.
 
-| Path | What it holds |
-| --- | --- |
-| `src/` | The classic page. `index.html`, `site.css`, `scene.js`, `site.js`, `fonts.css`, `ink.css`, `media/`, `vendor/`. |
-| `build.mjs` | The single build script. Copies `src/`, then builds and copies `new-page/next-app`. |
-| `serve.mjs` | A tiny local static server for `dist/`. `node serve.mjs 4174`. |
-| `vercel.json` | Vercel settings, redirects and cache headers. |
-| `new-page/next-app/` | The Next.js city-fold page. Full guide in its own `README.md`. |
-| `new-page/svg art/paper-boat.svg` | The hand-drawn paper boat art. |
-| `new-page/next-app/SHARED_NOTES.md` | Shared notes for everyone working on the city page. Append, do not rewrite. |
-| `docs/superpowers/` | Design notes and implementation plans. |
-| `compare photo/` | Local reference images. Not part of the build. |
-| `research/` | Notes and scraped source material. Not part of the build. |
-| `aw/` | An old separate experiment. Not built or shipped. |
+1. Copy the template:
 
-## <img src="docs/icons/content.svg" width="18" height="18" alt=""> The real content
+   ```bash
+   cp -r pages/_template pages/my-page
+   ```
 
-Do not invent copy. Names, numbers, dates, events, roles and FAQs come from the chapter itself, including the official site at acm-official-website-plum.vercel.app. Real chapter details such as `info@rbustudentchapter.acm.org`, `+91 8668253437`, Instagram `@acm_rbu`, LinkedIn and Discord are used as published.
+2. Put your page in `pages/my-page/index.html`. Add `style.css`, `script.js` and an `assets/` folder there if you need them. Use relative links such as `assets/photo.jpg`, because the whole folder is copied to `dist/my-page/`.
 
-Key facts used across the site:
+3. Register it in `site.config.mjs`:
 
-* Chapter: ACM RBU Student Chapter, Association for Computing Machinery, Ramdeobaba University, Nagpur.
-* Established 18 October 2018. Session 2026-27.
-* Faculty coordinators: Dr. Devishree Naidu and Prof. Dhanashree Junghare. Eighteen student members.
-* Address: Ramdeobaba University, Nagpur.
-* Ask about the current roster or an event before changing it.
+   ```js
+   { slug: "my-page", label: "My page", source: "pages/my-page", type: "folder" }
+   ```
 
-## <img src="docs/icons/team.svg" width="18" height="18" alt=""> Working in this repo
+   `slug` becomes the URL path. `source` is the folder path. `type: "folder"` copies everything in that folder.
 
-* Keep the structure, naming and style of the surrounding code.
-* Confirm scope before a large refactor or deleting anything. Treat unfamiliar files as someone else's work.
-* Prefer small, hand-written changes over generated bulk edits. No invented copy.
-* Do not commit `node_modules`, `dist`, `out`, `.next`, screenshots or secrets. `.gitignore` covers the common cases.
-* Installing untrusted third-party code or running risky commands should happen in a sandbox on this machine. The team notes in `new-page/next-app/SHARED_NOTES.md` say more.
+4. Connect it to the rest of the site:
+   - Add a link to `NAV` in `site.config.mjs` if it belongs in page headers.
+   - Add a `<url>` entry to `src/sitemap.xml` if it is public.
+   - Add a link inside the page itself back to `/` so visitors can return.
 
-## <img src="docs/icons/city.svg" width="18" height="18" alt=""> The city page, in one paragraph
+5. Build and check:
 
-The city page is a Next.js app. The fold mechanism and paper shader are ported from Dksie09/unfold (MIT, see `new-page/next-app/LICENSE`). Four spreads are drawn in code with a small hand-drawn renderer, no image assets. A paper boat on the cover is drawn with the same renderer. Scrolling sets a `journey` value that lifts the boat out of the book and carries it through the chapter sections. Everything is a static export.
+   ```bash
+   npm run build
+   # look at dist/my-page/index.html
+   ```
+
+The build stops with a clear error if you add a folder under `pages/` but forget to register it. Folders whose names start with `_` are ignored.
+
+### Classic page files
+
+The classic page is registered with `type: "files"` because it copies a fixed list. If you add a new CSS or JS file there, add its name to the `files` array in `site.config.mjs`. Add new folders to `dirs`.
+
+## Build and deploy
+
+`npm run build` runs `build.mjs`:
+
+1. It empties `dist/`.
+2. It reads `site.config.mjs`.
+3. It copies each registered page to `dist/<slug>/`. The classic page with `slug: ""` goes to the root of `dist/`.
+4. It reports the total size.
+
+Vercel uses the same script:
+
+- Build command: `node build.mjs`
+- Output directory: `dist`
+- Framework: Other / `null`
+- No install command is required
+
+`vercel.json` also holds the permanent redirects from `/net.html` and `/net` to `/`, plus cache headers for classic assets. Every push to `main` builds and deploys automatically.
+
+## Content rules
+
+Do not invent facts. Names, roles, dates, events, questions and answers come from the chapter and its official site. The coordinator photos come from the RBU faculty site. The student photo URLs point at the chapter blog, which has been unreliable, so the page falls back to initials if a photo is missing.
+
+Before changing a number, name or date, check the source with the chapter.
+
+## Legacy and experiments
+
+- `legacy/next-app/` is the earlier Three.js origami engine. It is kept for reference and possible reuse. It is not part of the site build.
+- `new-page/` holds design work such as `svg art/paper-boat.svg` and the unfolded reference. It is not built.
+- `aw/` is an old separate experiment. It is not built.
+- `docs/superpowers/` holds design notes and implementation plans.
+
+If you want to bring the Three.js engine back, ask first. It needs its own install and build step, and `site.config.mjs` would need a new page type for it.
 
 ## Credits
 
-The folding book mechanism and paper shader come from Dksie09/unfold (MIT). The chapter words, roster, events and FAQs come from ACM RBU and its official site. The paper boat, the city art and this repo's build are for the ACM RBU Student Chapter.
+The classic page and chapter words belong to ACM RBU Student Chapter, Ramdeobaba University, Nagpur. The City fold page was hand-authored and is kept as one self-contained HTML file. The old fold mechanism came from Dksie09/unfold, MIT license, kept in `legacy/next-app/LICENSE`.

@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node build.mjs",
-  "installCommand": "npm install --prefix new-page/next-app",
   "outputDirectory": "dist",
   "framework": null,
   "cleanUrls": true,

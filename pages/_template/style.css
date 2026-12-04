@@ -1,0 +1,27 @@
+/* Start from the shared tokens in the root README. Keep it simple. */
+:root {
+  --paper: #f4efe2;
+  --panel: #faf6ec;
+  --ink: #111a2e;
+  --muted: #5d6272;
+  --rule: rgba(27, 33, 48, 0.15);
+  --accent: #2457ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.6 system-ui, sans-serif;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px max(22px, 4vw);
+  border-bottom: 1px solid var(--rule);
+}
+main { max-width: 72ch; margin: 64px auto; padding: 0 22px; }
+h1 { line-height: 1.1; letter-spacing: -0.03em; }
