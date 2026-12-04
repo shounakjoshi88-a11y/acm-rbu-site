@@ -26,6 +26,8 @@
 
 The **Classic / City fold** switch in either page header moves between them.
 
+Both pages are written as React components under `components/`. The classic page is completely hand-written React. The city fold page is a React shell whose own script still renders the chapter sections and runs the book, so the original animation code stays intact.
+
 ## How the two pages work
 
 ![Classic ink mark](docs/assets/classic-mark.svg)
@@ -58,10 +60,13 @@ Archived engines have their own dependencies, but they are not built or deployed
 | `themes/classic/` | Classic page source. Sitemap lives here. [Guide](themes/classic/README.md) |
 | `themes/city-fold/` | City fold page and faculty photos. [Guide](themes/city-fold/README.md) |
 | `themes/_template/` | Copy this to start a new theme. Ignored by the build. [Guide](themes/_template/README.md) |
-| `app/` | Next.js routes. `page.tsx` is `/`, `app/next/page.tsx` is `/next/`. |
-| `components/ThemeHtml.tsx` | Renders a theme's exact HTML and runs its scripts. |
-| `generated/` | React page modules generated from `themes/`. Do not edit by hand. |
-| `tools/generate-pages.mjs` | Extracts HTML, styles and scripts into `generated/`. |
+| `app/(classic)/` | React route for `/`. Layout imports the classic CSS. |
+| `app/(city)/next/` | React route for `/next/`. |
+| `components/classic/` | Hand-written React components for the classic page. |
+| `components/city/` | React shell for the city fold page. |
+| `components/useThemeScripts.ts` | Runs the source theme scripts after React renders. |
+| `generated/` | Scripts and styles extracted from `themes/`. Do not edit by hand. |
+| `tools/generate-pages.mjs` | Extracts theme scripts, styles and metadata into `generated/`. |
 | `public/` | Theme assets copied at build time. Do not edit by hand. |
 | `site.config.mjs` | Theme registry and navigation. Connect new pages here. |
 | `build.mjs` | Copies assets, generates pages, runs Next.js and publishes `dist/`. |
@@ -91,8 +96,8 @@ Archived engines have their own dependencies, but they are not built or deployed
    - Add a `<url>` entry to `themes/classic/sitemap.xml`.
    - Add a link inside the page back to `/`.
 
-5. Add a route file `app/my-theme/page.tsx` that imports `@/generated/my-theme` and renders `<ThemeHtml>`. Copy `app/next/page.tsx` as a starting point.
-6. Build and check `dist/my-theme/index.html`. The generator creates `generated/my-theme.ts` from your HTML on every build.
+5. Add `components/my-theme/MyThemePage.tsx` with real React components. Use `useThemeScripts` if the original page has scripts. Add a route `app/my-theme/page.tsx` that renders it, plus a layout that imports your CSS.
+6. Build and check `dist/my-theme/index.html`. The generator creates `generated/my-theme.ts` for any scripts, styles and metadata your HTML still needs.
 
 The build fails on purpose if a folder under `themes/` is not registered. Folders whose names start with `_` are ignored.
 
@@ -107,7 +112,7 @@ Full contributor notes are in [`themes/README.md`](themes/README.md).
 `npm run build` runs `build.mjs`:
 
 1. It copies assets from every registered theme into `public/`. Classic assets go to the root, city fold assets go to `public/next/`.
-2. It runs `tools/generate-pages.mjs`, which turns each theme's HTML into a React module under `generated/`.
+2. It runs `tools/generate-pages.mjs`, which extracts each theme's scripts, styles and metadata into `generated/`. The React components in `components/` do the actual rendering.
 3. It runs `next build`, producing a static export in `out/`.
 4. It copies `out/` to `dist/` and reports the total size.
 
@@ -129,3 +134,4 @@ Before changing a number, name or date, check the source with the chapter.
 ## Credits
 
 The chapter words belong to ACM RBU Student Chapter, Ramdeobaba University, Nagpur. The City fold page was hand-authored and is kept as one self-contained HTML file. The old fold mechanism came from Dksie09/unfold, MIT license, kept in `archive/next-app/LICENSE`.
+
