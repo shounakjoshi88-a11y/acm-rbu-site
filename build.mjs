@@ -60,6 +60,15 @@ if (fs.existsSync(NEXT)) {
   execSync("npm run build", { cwd: NEXT, stdio: "inherit" });
   fs.cpSync(path.join(NEXT, "out"), path.join(DIST, "next"), { recursive: true });
   log("copy next-app -> next/");
+
+  // The landing page is a self-contained, hand-authored HTML file. Serve it
+  // directly at /next/ instead of loading it through a client-side fetch:
+  // no 1MB runtime parse, no Next/React chunks on this route.
+  const LANDING = path.join(NEXT, "public", "landing.html");
+  if (fs.existsSync(LANDING)) {
+    fs.copyFileSync(LANDING, path.join(DIST, "next", "index.html"));
+    log("use landing.html as next/index.html");
+  }
 }
 
 let bytes = 0;
