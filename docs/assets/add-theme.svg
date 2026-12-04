@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="170" viewBox="0 0 920 170" role="img" aria-label="How to add a theme">
+  <rect width="920" height="170" rx="14" fill="#faf6ec"/>
+  <g font-family="Arial, sans-serif" font-size="13" fill="#111a2e" text-anchor="middle">
+    <rect x="24" y="48" width="180" height="70" rx="10" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="114" y="78" font-weight="bold" font-size="15">1. Copy template</text>
+    <text x="114" y="102">themes/_template</text>
+
+    <rect x="248" y="48" width="180" height="70" rx="10" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="338" y="78" font-weight="bold" font-size="15">2. Build page</text>
+    <text x="338" y="102">themes/my-theme</text>
+
+    <rect x="472" y="48" width="180" height="70" rx="10" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="562" y="78" font-weight="bold" font-size="15">3. Register</text>
+    <text x="562" y="102">site.config.mjs</text>
+
+    <rect x="696" y="48" width="200" height="70" rx="10" fill="#2457ff"/>
+    <text x="796" y="78" fill="#fff" font-weight="bold" font-size="15">4. Build</text>
+    <text x="796" y="102" fill="#fff">dist/my-theme/</text>
+
+    <path d="M204 83 H242 M428 83 H466 M652 83 H690" fill="none" stroke="#2457ff" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Repository folder map">
+  <rect width="900" height="330" rx="16" fill="#faf6ec"/>
+  <g font-family="Arial, sans-serif" font-size="15" fill="#111a2e">
+    <rect x="24" y="24" width="852" height="282" rx="12" fill="none" stroke="#c9c2b2" stroke-width="2"/>
+
+    <rect x="48" y="58" width="150" height="52" rx="10" fill="#2457ff"/>
+    <text x="123" y="89" text-anchor="middle" fill="#fff" font-weight="bold">acm-rbu</text>
+
+    <rect x="252" y="42" width="180" height="212" rx="12" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="342" y="70" text-anchor="middle" font-weight="bold">themes/</text>
+    <rect x="270" y="88" width="144" height="44" rx="8" fill="#e2ebfd"/>
+    <text x="342" y="116" text-anchor="middle">classic /</text>
+    <rect x="270" y="146" width="144" height="44" rx="8" fill="#e2ebfd"/>
+    <text x="342" y="174" text-anchor="middle">city-fold /</text>
+    <rect x="270" y="204" width="144" height="34" rx="8" fill="#f4efe2" stroke="#c9c2b2"/>
+    <text x="342" y="226" text-anchor="middle">_template /</text>
+
+    <rect x="476" y="42" width="180" height="212" rx="12" fill="#fff" stroke="#8b93a6" stroke-width="2"/>
+    <text x="566" y="70" text-anchor="middle" font-weight="bold">archive/</text>
+    <rect x="494" y="88" width="144" height="44" rx="8" fill="#eef0f5"/>
+    <text x="566" y="116" text-anchor="middle">next-app /</text>
+    <rect x="494" y="146" width="144" height="44" rx="8" fill="#eef0f5"/>
+    <text x="566" y="174" text-anchor="middle">new-page /</text>
+    <text x="566" y="225" text-anchor="middle" font-size="12" fill="#5d6272">not built</text>
+
+    <rect x="700" y="42" width="148" height="212" rx="12" fill="#fff" stroke="#c9c2b2" stroke-width="2"/>
+    <text x="774" y="70" text-anchor="middle" font-weight="bold">root files</text>
+    <text x="774" y="104" text-anchor="middle" font-size="13">build.mjs</text>
+    <text x="774" y="134" text-anchor="middle" font-size="13">site.config.mjs</text>
+    <text x="774" y="164" text-anchor="middle" font-size="13">vercel.json</text>
+    <text x="774" y="194" text-anchor="middle" font-size="13">README.md</text>
+
+    <path d="M198 84 H246 M432 148 H470 M656 148 H694" fill="none" stroke="#2457ff" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+</svg>

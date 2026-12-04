@@ -1,11 +1,25 @@
-# ACM RBU Student Chapter website
+<p align="center">
+  <img src="docs/assets/logo.svg" width="88" height="88" alt="ACM RBU site logo">
+</p>
 
-One site, one build, one deployment. The output is plain static HTML, CSS and JavaScript. No server is needed to visit it.
+<h1 align="center">ACM RBU Student Chapter website</h1>
 
-The site has two live themes today:
+<p align="center">
+  <img src="docs/badges/nodejs.svg" height="20" alt="Node.js 22 or newer">
+  <img src="docs/badges/vercel.svg" height="20" alt="Deploys on Vercel">
+  <img src="docs/badges/license-mit.svg" height="20" alt="MIT license">
+</p>
 
-- **Classic** at `/`: the paper and ink page with the chapter record, programmes and crew.
-- **City fold** at `/next/`: the animated pop-up storybook landing page.
+<p align="center">One site, one build, one deployment. Plain static HTML, CSS and JavaScript.</p>
+
+![Repository map](docs/assets/site-map.svg)
+
+## Live themes
+
+| Theme | URL | Source | What it is |
+| --- | --- | --- | --- |
+| Classic | `/` | `themes/classic/` | Paper and ink page with the chapter record |
+| City fold | `/next/` | `themes/city-fold/` | Animated pop-up storybook landing page |
 
 The **Classic / City fold** switch in either page header moves between them.
 
@@ -19,91 +33,61 @@ npm run build        # writes dist/
 npm run serve        # serves dist/ at http://127.0.0.1:4174
 ```
 
-There is no install step for the site itself. The legacy Next.js engine has its own dependencies, but it is not built or deployed.
+There is no install step for the site itself. The archived engine has its own dependencies, but it is not built or deployed.
 
-## Folder tree
+## Folder map
 
-```
-acm-rbu/
-  README.md              this guide
-  site.config.mjs        theme registry and nav, the place to connect new themes
-  build.mjs              copies every registered theme into dist/
-  package.json           build and serve scripts
-  vercel.json            deploy settings, redirects and cache headers
-  serve.mjs              local preview server
-
-  themes/                every theme lives in this one master folder
-    README.md            short guide for contributors
-    _template/           copy this to start a new theme, ignored by the build
-    classic/             the paper and ink page, served at /
-      index.html
-      site.css
-      ink.css
-      fonts.css
-      scene.js
-      site.js
-      sitemap.xml        add new public URLs here
-      robots.txt
-      media/             logo, photos, fonts
-    city-fold/           the animated storybook, served at /next/
-      index.html
-      faculty/           coordinator photos
-
-  legacy/
-    next-app/            old Next.js Three.js engine, not built or deployed
-
-  new-page/              design experiments and the approved boat artwork
-  docs/                  specs, plans and README badges
-  aw/                    unrelated old experiment, not built
-```
-
-The old `src/` path is gone. Everything that used to be in `src/` is now in `themes/classic/`.
+| Path | Purpose |
+| --- | --- |
+| `themes/` | Master folder. Every live theme lives here. |
+| `themes/classic/` | Classic page source. Sitemap lives here. |
+| `themes/city-fold/` | City fold page and its faculty photos. |
+| `themes/_template/` | Copy this to start a new theme. Ignored by the build. |
+| `site.config.mjs` | Theme registry and navigation. Connect new pages here. |
+| `build.mjs` | Copies every registered theme into `dist/`. |
+| `vercel.json` | Deploy settings, redirects and cache headers. |
+| `serve.mjs` | Local preview server. |
+| `archive/` | Old engines and design files, not built. See `archive/README.md`. |
+| `docs/` | Diagrams, badges and design notes. |
 
 ## Add a theme
 
-The build is driven by `site.config.mjs`. One entry means one URL.
+![How to add a theme](docs/assets/add-theme.svg)
 
 1. Copy the template:
-
    ```bash
    cp -r themes/_template themes/my-theme
    ```
 
-2. Put your page in `themes/my-theme/index.html`. Add `style.css`, `script.js` and an `assets/` folder there if you need them. Use relative links such as `assets/photo.jpg`, because the whole folder is copied to `dist/my-theme/`.
+2. Put your page in `themes/my-theme/index.html`. Add `style.css`, `script.js` and `assets/` inside that folder. Use relative links such as `assets/photo.jpg`, because the whole folder is copied to `dist/my-theme/`.
 
 3. Register it in `site.config.mjs`:
-
    ```js
    { slug: "my-theme", label: "My theme", source: "themes/my-theme", type: "folder" }
    ```
 
-   `slug` becomes the URL path. `source` is the folder path. `type: "folder"` copies everything in that folder.
+4. Connect it to the site:
+   - Add a link to `NAV` in `site.config.mjs`.
+   - Add a `<url>` entry to `themes/classic/sitemap.xml`.
+   - Add a link inside the page back to `/`.
 
-4. Connect it to the rest of the site:
-   - Add a link to `NAV` in `site.config.mjs` if it belongs in page headers.
-   - Add a `<url>` entry to `themes/classic/sitemap.xml` if it is public.
-   - Add a link inside the page back to `/` so visitors can return.
+5. Build and check `dist/my-theme/index.html`.
 
-5. Build and check:
+The build fails on purpose if a folder under `themes/` is not registered. Folders whose names start with `_` are ignored.
 
-   ```bash
-   npm run build
-   # look at dist/my-theme/index.html
-   ```
+The Classic theme uses `type: "files"` because it copies a fixed list. If you add a new CSS or JS file there, add its name to the `files` array in `site.config.mjs`. Add new folders to `dirs`.
 
-The build stops with a clear error if you add a folder under `themes/` but forget to register it. Folders whose names start with `_` are ignored.
-
-### Classic theme files
-
-The classic theme is registered with `type: "files"` because it copies a fixed list. If you add a new CSS or JS file there, add its name to the `files` array in `site.config.mjs`. Add new folders to `dirs`.
+Full contributor notes are in [`themes/README.md`](themes/README.md).
 
 ## Build and deploy
+
+![Build pipeline](docs/assets/build-flow.svg)
 
 `npm run build` runs `build.mjs`:
 
 1. It empties `dist/`.
 2. It reads `site.config.mjs`.
-3. It copies each registered theme to `dist/<slug>/`. The classic theme with `slug: ""` goes to the root of `dist/`.
+3. It copies each registered theme to `dist/<slug>/`. The Classic theme with `slug: ""` goes to the root of `dist/`.
 4. It reports the total size.
 
 Vercel uses the same script:
@@ -113,7 +97,7 @@ Vercel uses the same script:
 - Framework: Other / `null`
 - No install command is required
 
-`vercel.json` also holds the permanent redirects from `/net.html` and `/net` to `/`, plus cache headers for classic assets. Every push to `main` builds and deploys automatically.
+`vercel.json` also holds the permanent redirects from `/net.html` and `/net` to `/`. Every push to `main` builds and deploys automatically.
 
 ## Content rules
 
@@ -121,15 +105,6 @@ Do not invent facts. Names, roles, dates, events, questions and answers come fro
 
 Before changing a number, name or date, check the source with the chapter.
 
-## Legacy and experiments
-
-- `legacy/next-app/` is the earlier Three.js origami engine. It is kept for reference and possible reuse. It is not part of the site build.
-- `new-page/` holds design work such as `svg art/paper-boat.svg` and the unfolded reference. It is not built.
-- `aw/` is an old separate experiment. It is not built.
-- `docs/superpowers/` holds design notes and implementation plans.
-
-If you want to bring the Three.js engine back, ask first. It needs its own install and build step, and `site.config.mjs` would need a new page type for it.
-
 ## Credits
 
-The classic page and chapter words belong to ACM RBU Student Chapter, Ramdeobaba University, Nagpur. The City fold page was hand-authored and is kept as one self-contained HTML file. The old fold mechanism came from Dksie09/unfold, MIT license, kept in `legacy/next-app/LICENSE`.
+The chapter words belong to ACM RBU Student Chapter, Ramdeobaba University, Nagpur. The City fold page was hand-authored and is kept as one self-contained HTML file. The old fold mechanism came from Dksie09/unfold, MIT license, kept in `archive/next-app/LICENSE`.
