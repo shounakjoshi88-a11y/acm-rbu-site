@@ -45,7 +45,7 @@ html.ink {
   --btn-inverse-fg: #06080d;
   --btn-inverse-hover: #ffffff;
 
-  --hero-wash: radial-gradient(70% 50% at 50% 74%, rgba(47, 109, 246, 0.17), rgba(6, 8, 13, 0) 70%);
+  --hero-wash: radial-gradient(56% 50% at 72% 52%, rgba(47, 109, 246, 0.19), rgba(6, 8, 13, 0) 70%);
   --glow-opacity: 0.72;
 
   --stats-a: #eaf1fd;
