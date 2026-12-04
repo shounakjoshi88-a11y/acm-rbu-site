@@ -1,23 +1,35 @@
-# new-page
+<p align="center">
+  <img src="../../themes/classic/media/acm-logo-200.png" width="56" height="56" alt="ACM logo">
+</p>
 
-Isolated workspace for the next, full rebuild of the ACM RBU chapter page.
+<h1 align="center">Early design workspace</h1>
 
-Nothing in here ships yet. The live site is still the static build in `../src/`
-(`../build.mjs` → `../dist/`), served at `/` and deployed through `../vercel.json`.
-Work in this folder must not change that build until the new page is ready to replace it.
+<p align="center">Isolated experiments from before the theme registry. Not built and not deployed.</p>
+
+![Repository map](../../docs/assets/site-map.svg)
+
+## What lives here
+
+| Path | What it is |
+| --- | --- |
+| `index.html`, `style.css`, `main.js` | An early static prototype of a rebuilt chapter page. |
+| `js/` | Old fold, sketch, paper material and city scene modules. |
+| `media/` | Local fonts and the logo used by those prototypes. |
+| `svg art/paper-boat.svg` | The approved cream paper boat artwork. |
+| `reference/` | Cloned reference projects and local comparison photos. Not committed. |
+| `vendor/` | A local copy of Three.js used by the prototype. |
+
+## Why it is archived
+
+These files predate the current `themes/` registry. The root build never reads this folder. It is kept because it contains design attempts and one approved asset that are still useful.
+
+The paper boat SVG is the piece most likely to be reused. It is a cream, textured, hand-drawn boat matched against the chapter's reference photo. If a future theme needs the boat, copy the SVG into that theme's assets rather than redrawing it.
 
 ## Ground rules
 
-- Keep the real chapter content: the record, programme lines, events, crew and
-  join details in `../src/index.html`. No invented copy.
-- This is a fresh start, not the abandoned React stub in `../aw/`. Do not reuse
-  or extend `aw/`.
-- A different theme is coming later. Keep presentation separate from content so
-  the theme can be swapped without touching the chapter's facts.
-- No dependencies are chosen yet. Decide the stack when the design is agreed.
+- Do not treat this folder as current source. Live pages belong in `themes/`.
+- Keep the real chapter content: record, programmes, events, crew and join details. No invented copy.
+- Do not reuse the old `aw/` experiment in the repo root. It was a separate prototype.
+- Design decisions should end up as a spec in `docs/superpowers/` once they are settled.
 
-## Notes
-
-- The current single-page site and its hand-controlled morphing mark are the
-  baseline. The new page should exceed it, not merely restyle it.
-- Design intent and decisions go in `../docs/superpowers/` when they are settled.
+General rules are in the [root README](../../README.md) and the [archive guide](../README.md).

@@ -1,4 +1,24 @@
-# ACM RBU city fold page
+<p align="center">
+  <img src="../../themes/classic/media/acm-logo-200.png" width="56" height="56" alt="ACM logo">
+</p>
+
+<h1 align="center">Archived origami engine</h1>
+
+<p align="center">Next.js and Three.js, kept for reference. This folder is not built or deployed.</p>
+
+![City fold journey](../../docs/assets/city-fold.svg)
+
+> **Status:** archived. The live `/next/` page is `themes/city-fold/index.html`. The notes below describe the old engine.
+
+## What still matters here
+
+- `components/Book.tsx` and `lib/fold.ts` hold the fold model: page angles around a spine, floor creases and camera focus.
+- `lib/paperMaterial.ts` is the paper shader. It separates ink, wash and mask so pages colour in as they turn.
+- `lib/rooms.ts` and `lib/sketch.ts` draw the spreads and pop-ups with a hand-drawn renderer.
+- `lib/claudeScenes.ts` holds the Canvas2D scene functions copied from the storybook reference.
+- `components/Experience.tsx` is the React host with the canvas, controls and scroll journey.
+
+To reuse this work, copy the pieces you need into a new theme under `../../themes/`. Do not build from this folder directly.
 
 > **Legacy engine.** This folder is kept for reference only. The root build no longer builds it, and `/next/` is now served from `pages/city-fold/index.html`. The notes below describe the old Three.js version. Ask before reviving it.
 

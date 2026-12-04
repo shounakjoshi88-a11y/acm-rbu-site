@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="280" viewBox="0 0 1100 280" role="img" aria-label="How the city fold page works">
+  <rect width="1100" height="280" rx="16" fill="#faf6ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111a2e" text-anchor="middle">
+    <text x="550" y="36" font-size="22" font-weight="bold">City fold, from cover to chapter</text>
+    <text x="550" y="60" font-size="13" fill="#5d6272">One HTML file builds the page, folds the book, paints the scenes and sails the boat.</text>
+
+    <rect x="24" y="90" width="170" height="108" rx="12" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="109" y="120" font-size="15" font-weight="bold">Cover</text>
+    <text x="109" y="146" font-size="11" fill="#4d5661">click or press Enter</text>
+    <text x="109" y="168" font-size="11" fill="#4d5661">opens the book</text>
+
+    <rect x="226" y="90" width="190" height="108" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="321" y="120" font-size="15" font-weight="bold">Fold math</text>
+    <text x="321" y="146" font-size="11" fill="#4d5661">fan() sets page angles</text>
+    <text x="321" y="168" font-size="11" fill="#4d5661">matrix3d places walls</text>
+
+    <rect x="448" y="90" width="200" height="108" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="548" y="120" font-size="15" font-weight="bold">Five spreads</text>
+    <text x="548" y="146" font-size="11" fill="#4d5661">village, steam, dawn</text>
+    <text x="548" y="168" font-size="11" fill="#4d5661">compute, boat journey</text>
+
+    <rect x="680" y="90" width="180" height="108" rx="12" fill="#fff" stroke="#f2a93b" stroke-width="2"/>
+    <text x="770" y="120" font-size="15" font-weight="bold">Paper boat</text>
+    <text x="770" y="146" font-size="11" fill="#4d5661">rides the painted river</text>
+    <text x="770" y="168" font-size="11" fill="#4d5661">then leaves the book</text>
+
+    <rect x="892" y="90" width="184" height="108" rx="12" fill="#2457ff"/>
+    <text x="984" y="120" fill="#fff" font-size="15" font-weight="bold">Chapters</text>
+    <text x="984" y="146" fill="#fff" font-size="11">mission, record, team</text>
+    <text x="984" y="168" fill="#fff" font-size="11">events, FAQ, join</text>
+
+    <path d="M194 144 H220 M416 144 H442 M648 144 H674 M860 144 H886" fill="none" stroke="#2457ff" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="24" y="222" width="1052" height="38" rx="10" fill="#fff" stroke="#c9c2b2"/>
+    <text x="40" y="246" font-size="12" fill="#4d5661">Controls: cover click, left and right arrows, arrow keys, swipe, Ctrl K jump. Team chips filter by branch. FAQ uses details.</text>
+  </g>
+</svg>

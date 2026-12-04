@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="classic/media/acm-logo-200.png" width="64" height="64" alt="ACM RBU site logo">
+  <img src="../themes/classic/media/acm-logo-200.png" width="64" height="64" alt="ACM logo">
 </p>
 
 <h1 align="center">Themes</h1>
@@ -8,11 +8,22 @@
 
 ![Theme folder map](../docs/assets/site-map.svg)
 
-| Folder | URL | Build type |
-| --- | --- | --- |
-| `classic/` | `/` | `files`, a fixed list plus `media/` |
-| `city-fold/` | `/next/` | `folder`, the whole folder is copied |
-| `_template/` | none | Ignored, starting point |
+| Folder | URL | Build type | Guide |
+| --- | --- | --- | --- |
+| `classic/` | `/` | `files`, fixed list plus `media/` | [README](classic/README.md) |
+| `city-fold/` | `/next/` | `folder`, whole folder copied | [README](city-fold/README.md) |
+| `_template/` | none | ignored, starting point | [README](_template/README.md) |
+
+## How registration works
+
+`site.config.mjs` at the repo root is the only place that knows which themes exist. Each entry has four jobs:
+
+- `slug` sets the URL path. Empty means the site root.
+- `label` is a human label used in build logs.
+- `source` points at the folder under `themes/`.
+- `type` says how to copy it. `files` copies a named list plus named folders. `folder` copies everything.
+
+`build.mjs` reads that registry, empties `dist/`, copies each theme, then checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
 
 ## Add a theme
 
@@ -26,22 +37,20 @@ Then:
 
 1. Edit `my-theme/index.html`. Add `style.css`, `script.js` and `assets/` inside your folder. Use relative links such as `assets/photo.jpg`.
 2. Add an entry to `../site.config.mjs`:
-
    ```js
    { slug: "my-theme", label: "My theme", source: "themes/my-theme", type: "folder" }
    ```
-
 3. Add a link to `NAV` in `../site.config.mjs` and a `<url>` entry to `classic/sitemap.xml` if the page is public.
 4. Add a link inside the page back to `/`.
 5. From the repo root, run `npm run build`. Check `dist/my-theme/index.html`.
 
-Any folder under `themes/` that is not registered makes the build fail with a clear message. Folders starting with `_` are ignored.
+## Working on an existing theme
 
-## Classic theme
+Read its own README before editing. The two active themes work very differently:
 
-`classic/` is the original paper and ink page. It uses `type: "files"` because the build copies a fixed list. If you add a new CSS or JS file there, add its name to the `files` array in `../site.config.mjs`. Add new folders to `dirs`. The public sitemap lives at `classic/sitemap.xml`.
+- **Classic** is a set of small source files. Its hero is a WebGL canvas that draws a morphing ink mark from code. The page content is plain HTML.
+- **City fold** is a single HTML file. Its script holds the content data and builds every section, including the 3D book, the painted spreads and the sailing boat.
 
-## City fold theme
+Keep the page self-contained unless you have a reason to split it. The build copies the whole folder, so new assets inside it ship automatically.
 
-`city-fold/index.html` is a self-contained landing page. `faculty/` holds the two coordinator photos. The folder is copied to `dist/next/`, so `/next/` serves `index.html`. The Classic / City fold switch in the header links back to `/`.
-
+Folders starting with `_` are ignored. Old work belongs in `archive/`, not here.

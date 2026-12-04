@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" role="img" aria-label="How the classic ink mark morphs">
+  <rect width="1000" height="250" rx="16" fill="#faf6ec"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#111a2e" text-anchor="middle">
+    <text x="500" y="36" font-size="22" font-weight="bold">The classic hero mark, one sculpture in three forms</text>
+    <text x="500" y="60" font-size="13" fill="#5d6272">WebGL draws hex cells one pass at a time. The stepper only changes which form is in front.</text>
+
+    <rect x="40" y="90" width="250" height="120" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="165" y="122" font-size="16" font-weight="bold">01 Plates</text>
+    <path d="M95 160h100l30-14-100-14z" fill="#fff" stroke="#2457ff" stroke-width="2"/>
+    <text x="165" y="196" font-size="12" fill="#4d5661">three stacked plates</text>
+
+    <rect x="375" y="90" width="250" height="120" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="500" y="122" font-size="16" font-weight="bold">02 Frame</text>
+    <path d="M450 170v-44h100v44z M470 170v-30h60v30" fill="none" stroke="#2457ff" stroke-width="3"/>
+    <text x="500" y="196" font-size="12" fill="#4d5661">cube frame</text>
+
+    <rect x="710" y="90" width="250" height="120" rx="12" fill="#e2ebfd" stroke="#2457ff" stroke-width="2"/>
+    <text x="835" y="122" font-size="16" font-weight="bold">03 Chevron</text>
+    <path d="M790 170l45-50 45 50-45-22z" fill="#2457ff"/>
+    <text x="835" y="196" font-size="12" fill="#4d5661">the chapter chevron</text>
+
+    <path d="M290 150 H369 M625 150 H704" fill="none" stroke="#2457ff" stroke-width="2"/>
+    <text x="500" y="238" font-size="12" fill="#5d6272">Pass 1: ray-march surface light. Pass 2: stamp one SDF glyph per hex cell.</text>
+  </g>
+</svg>
