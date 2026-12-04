@@ -316,6 +316,7 @@ body::after{mix-blend-mode:normal;opacity:.05}
 .modes .on{background:var(--ink0);color:var(--paper)}
 #glfallback{z-index:1}
 #hero:has(#stage canvas) #glfallback{opacity:.35}
+@media(min-width:901px){.mmodes{display:none!important}}
 @media(max-width:900px){#top nav.modes{display:inline-flex}#viz{height:380px;height:clamp(380px,56vh,560px);height:clamp(380px,56svh,560px)}#glfallback{width:min(86vw,440px)}.modes a,.modes span{padding:7px 9px;font-size:12.5px}.mmodes{margin-top:12px;border-top:1px solid var(--rule);padding-top:10px}}
 </style><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -324,7 +325,7 @@ body::after{mix-blend-mode:normal;opacity:.05}
 <main id="main" tabindex="-1">
 <section id="hero" aria-labelledby="hero-title"><div class="bg" style="background:radial-gradient(ellipse at 50% 40%,#f7deb4,#dcb687 85%)"></div><div class="bg" style="background:radial-gradient(ellipse at 50% 40%,#ddd0bb,#a49685 85%)"></div><div class="bg" style="background:radial-gradient(ellipse at 50% 40%,#5e4d8c,#221b48 85%)"></div><div class="bg" style="background:radial-gradient(ellipse at 50% 40%,#1d2366,#060920 85%)"></div><div class="bg" style="background:radial-gradient(ellipse at 50% 40%,#f6d7ba,#97c0c8 85%)"></div><div class="bg" style="background:radial-gradient(ellipse at 50% 40%,#bdd4c6,#8fb1a3 85%)"></div>
 <div id="copy"></div>
-<button class="ar" id="pv" aria-label="Previous chapter"></button><button class="ar" id="nx" aria-label="Next chapter"></button><div id="ttl" class="c" aria-live="polite"></div><button id="hctl" hidden></button></div>
+<div id="viz"><div id="glfallback" aria-hidden="true"><svg viewBox="0 0 640 420" role="img" aria-label="An open pop-up book with hills, a river and a paper boat"><g fill="none" stroke="#2b1fd6" stroke-width="2" stroke-linejoin="round"><path d="M320 96 96 132 76 340l244-34z" fill="#fbf6ea"/><path d="M320 96 544 132l20 208-244-34z" fill="#fffdf7"/><path d="M320 96v210"/><path d="M120 250q70-80 140-10t100-8" opacity=".55"/><path d="M340 232q80-80 140-10t70-8" opacity=".55"/><path d="M126 314q96-40 194 12 76 36 194-16" stroke="#2b1fd6" stroke-width="3" opacity=".7"/><path d="M300 322h40l24 24h-88z" fill="#fffdf7"/><path d="M320 300v22m0-22-30 22h30zm0 0 30 22h-30z" fill="#f4ecdd"/><circle cx="430" cy="150" r="18" fill="#f7d9a0" opacity=".7"/></g></svg><p>the book opens here</p></div><div id="stage"></div><button class="ar" id="pv" aria-label="Previous chapter"></button><button class="ar" id="nx" aria-label="Next chapter"></button><div id="ttl" class="c" aria-live="polite"></div><button id="hctl" hidden></button></div>
 <div class="cue" aria-hidden="true"></div></section>
 <div class="chapters" id="chapters"></div>
 </main>
