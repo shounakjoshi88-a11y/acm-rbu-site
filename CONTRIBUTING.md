@@ -48,6 +48,8 @@ Required before merge:
 4. No unresolved review threads.
 5. The branch is up to date with `main`.
 
+These are enforced by the **Protect main** repository ruleset. It targets the default branch, requires the `Source checks, build and output checks` status check, requires one approving review, dismisses stale reviews on new pushes, requires review threads to be resolved, and blocks deletion and force pushes. There are no bypass actors.
+
 Squash or merge as the reviewer prefers. Do not merge a red build.
 
 ## What CI checks
