@@ -81,6 +81,32 @@ section[id]{scroll-margin-top:96px}
 .section-head p{max-width:52ch;font-size:15px;color:var(--muted)}
 .section-head--inverse{border-color:rgba(255,255,255,.3)}
 .section-head--inverse p{color:rgba(255,255,255,.75)}
+.section-head--center{flex-direction:column;align-items:center;text-align:center;gap:12px}
+.section-head--center h2::before{margin-inline:auto}
+
+.mission{padding:96px 0}
+.mission__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start}
+.about h3{margin-bottom:16px;font-size:1.25rem;font-weight:600}
+.about p{max-width:70ch;color:var(--muted);margin-bottom:14px}
+.about p:last-child{margin-bottom:0}
+.pillars{list-style:none;margin:0;padding:0}
+.pillars li{border-top:2px solid var(--ink);padding:20px 0 22px}
+.pillars h3{font-size:1.15rem;font-weight:600;margin-bottom:8px}
+.pillars p{font-size:15px;color:var(--muted)}
+
+.faq{background:var(--paper);padding:96px 0}
+.faq__list{border-top:1px solid var(--line)}
+.faq__item{border-bottom:1px solid var(--line)}
+.faq__item summary{position:relative;list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-family:'Archivo',Arial,sans-serif;font-size:1.05rem;font-weight:600}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary:hover{color:var(--blue)}
+.faq__mark{position:absolute;right:4px;top:27px;width:16px;height:2px;background:var(--blue)}
+.faq__mark::after{content:"";position:absolute;left:7px;top:-7px;width:2px;height:16px;background:var(--blue)}
+.faq__item[open] .faq__mark::after{display:none}
+.faq__answer{padding:0 44px 24px 0;max-width:78ch}
+.faq__answer p{color:var(--muted);margin-bottom:10px}
+.faq__answer ul{margin:0 0 10px;padding-left:20px;color:var(--muted)}
+.faq__answer li{margin-bottom:6px}
 
 /* Record: solid black band with hairline dividers. */
 .record{background:var(--ink);color:var(--white);padding:88px 0}
@@ -140,6 +166,7 @@ section[id]{scroll-margin-top:96px}
   .nav{margin-left:0;order:3;width:100%;flex-wrap:wrap;gap:18px}
   .styles{order:2;margin-left:auto;padding-left:18px}
   .hero__grid{grid-template-columns:1fr;gap:40px}
+  .mission__grid{grid-template-columns:1fr;gap:32px}
   .file{max-width:560px}
   .figures{grid-template-columns:repeat(2,1fr)}
   .timeline li{grid-template-columns:120px 1fr;gap:12px 24px}
@@ -175,7 +202,7 @@ section[id]{scroll-margin-top:96px}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .utility,.topbar,.skip,.styles,.hero__actions,.join__links .button,.footer nav{display:none}
-  .hero,.record,.join,.footer{background:var(--white);color:var(--ink)}
+  .hero,.record,.mission,.faq,.join,.footer{background:var(--white);color:var(--ink)}
   .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.join p,.join__links a:not(.button),.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
   .hero__grid,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
   .figures,.figures li,.section-head--inverse{border-color:var(--line)}

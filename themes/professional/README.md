@@ -17,12 +17,16 @@ The page is a single column of clear sections:
 | Section | Colour | What it carries |
 | --- | --- | --- |
 | Hero | White with a blue fact card | Chapter name, founding date, join actions and a fact panel |
+| Mission | White | Chapter mission, about text and the three pillars |
 | Record | Black | Six verified numbers from the chapter file |
 | Programmes | White | Five programme lines with their latest outing |
 | Events | Light grey | A dated timeline with photos from chapter posts |
 | Crew | White | Faculty coordinators and the student crew note |
-| Join | ACM blue | Contact links and a white email button |
+| FAQ | Light grey | Seven verified questions using native `details` panels |
+| Join | ACM blue | Email, social, Discord and phone contact links |
 | Footer | Black | Section links, outside links and the legal line |
+
+The mission, pillars, FAQ and contact details come from the chapter's own content already used in the city fold theme. Nothing is invented. The FAQ uses native `details` and `summary`, so it works with the keyboard without JavaScript.
 
 Event photos are cropped to the display ratio and served as WebP at 320w and 640w with `srcset`. The browser picks one width instead of downloading a full size JPEG. All five images reserve their space before they load.
 
