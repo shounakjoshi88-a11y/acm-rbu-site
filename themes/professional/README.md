@@ -27,7 +27,7 @@ The page is a single column of clear sections:
 | `pages/team.html` | `/professional/team/` | 23 members with roles, portraits and LinkedIn profiles |
 | `pages/contact.html` | `/professional/contact/` | Every contact channel and the joining questions |
 
-The event reports, installation roles and office bearer list come from the PDFs in `resources/` at the repo root. Portraits come from the chapter's shared image folder and are resized to WebP. Where no portrait exists, the member shows initials. LinkedIn profiles are linked by URL only. No profile data is scraped.
+The event reports, installation roles and office bearer list come from the PDFs in `resources/` at the repo root. Portraits come from the chapter's shared image folder and are resized to WebP. Where no portrait exists, the member shows initials. Profile links use one inline LinkedIn icon from a single SVG symbol, each with the member's name in its accessible label. Only the posts we have from the installation report and the chapter leads are shown; no roles are invented and no profile data is scraped.
 
 The mission, pillars, FAQ and contact details come from the chapter's own content already used in the city fold theme. Nothing is invented. The FAQ uses native `details` and `summary`, so it works with the keyboard without JavaScript.
 
