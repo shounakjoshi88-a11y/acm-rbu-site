@@ -20,8 +20,11 @@ The page is a single column of clear sections:
 | Record | Black | Six verified numbers from the chapter file |
 | Programmes | White | Five programme lines with their latest outing |
 | Events | Light grey | A dated timeline with photos from chapter posts |
-| Crew and join | White | Faculty coordinators, student crew note and contact links |
+| Crew | White | Faculty coordinators and the student crew note |
+| Join | ACM blue | Contact links and a white email button |
 | Footer | Black | Section links, outside links and the legal line |
+
+Event photos are cropped to the display ratio and served as WebP at 320w and 640w with `srcset`. The browser picks one width instead of downloading a full size JPEG. All five images reserve their space before they load.
 
 There is one quiet load reveal on the hero. Nothing scroll animates, and `prefers-reduced-motion` turns the reveal off.
 
@@ -40,6 +43,7 @@ Faculty portraits come from the city theme assets and are served from `/next/fac
 | `fonts/` | Self hosted Archivo and Inter latin files. |
 | `acm-mark-white.png` | Transparent white chevron for the dark footer. |
 | `og-card.png` | Social preview card, also used by the route metadata. |
+| `media/` | WebP event thumbnails at 320w and 640w, cropped to the display ratio. |
 
 ## Production details
 

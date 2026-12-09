@@ -114,13 +114,14 @@ section[id]{scroll-margin-top:96px}
 .people p{color:var(--muted);font-size:14px}
 .crew__note{margin-top:32px;max-width:70ch;color:var(--muted)}
 
-.join{border-top:1px solid var(--ink);padding:88px 0}
+.join{background:var(--blue);color:var(--white);padding:88px 0}
 .join__grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
 .join h2{font-size:clamp(2rem,4vw,3rem);font-weight:800}
-.join p{margin-top:16px;max-width:52ch;color:var(--muted)}
+.join p{margin-top:16px;max-width:52ch;color:rgba(255,255,255,.86)}
 .join__links{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.join__links a:not(.button){font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.join__links a:not(.button):hover{color:var(--blue)}
+.join__links a:not(.button){font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:4px}
+.join__links a:not(.button):hover{color:var(--white);text-decoration-color:var(--white)}
+.join :focus-visible{outline-color:var(--white)}
 
 .footer{background:var(--ink);color:var(--white);padding:64px 0 24px}
 .footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
@@ -173,8 +174,8 @@ section[id]{scroll-margin-top:96px}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .utility,.topbar,.skip,.styles,.hero__actions,.join__links .button,.footer nav{display:none}
-  .hero,.record,.footer{background:var(--white);color:var(--ink)}
-  .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
+  .hero,.record,.join,.footer{background:var(--white);color:var(--ink)}
+  .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.join p,.join__links a:not(.button),.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
   .hero__grid,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
   .figures,.figures li,.section-head--inverse{border-color:var(--line)}
   .figures li,.file__list>div,.timeline li{break-inside:avoid}
