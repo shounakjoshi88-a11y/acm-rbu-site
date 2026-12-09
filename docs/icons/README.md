@@ -17,4 +17,5 @@ Small line icons used in README headings. They are local SVGs with a single stro
 - Use round caps and joins consistently.
 - Keep one idea per icon. Do not make a logo out of a heading icon.
 
-Embed with `<img src="icons/name.svg" width="18" height="18" alt="">`, adjusting the relative path. Decorative icons get an empty `alt` so screen readers skip them.
+Embed with `<img src="build.svg" width="18" height="18" alt="">`, adjusting the relative path. Decorative icons get an empty `alt` so screen readers skip them.
+
