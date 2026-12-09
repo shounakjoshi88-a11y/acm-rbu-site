@@ -12,7 +12,7 @@
 
 This is the formal, institutional reading of the chapter. It uses solid ACM blue, white and black, with hairline rules instead of shadows and no gradients anywhere. Blue is an accent rather than a background: the hero is white, the chapter fact card is blue, and the closing call to action is blue. A small ACM chevron in `acm-chevron.svg` marks each section heading, taken from the chapter's own mark. The type is Archivo for headings and Inter for body text, both self hosted in `fonts/`.
 
-`index.html` is the overview page. It keeps a short about block, the record, six domain tiles with icons, the three latest events as cards and a contact band. Hovering or focusing an event card slides its description up from the bottom; touch screens show the note directly. Each overview links to a detailed page in `pages/`.
+`index.html` is the overview page. It keeps a short about block, the record, six domain tiles with icons, the three latest events as cards and a contact band. The header links go straight to the detail pages, not to anchors on this page. Hovering or focusing an event card slides its description up from the bottom; touch screens show the note directly. Each overview block also links to a detailed page in `pages/`.
 
 The page is a single column of clear sections:
 
