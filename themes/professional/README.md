@@ -10,13 +10,13 @@
 
 ## What this theme does
 
-This is the plain, institutional reading of the chapter. It uses solid ACM blue, white and black, with hairline rules instead of shadows and no gradients anywhere. The type is Archivo for headings and Inter for body text, both self hosted in `fonts/`.
+This is the formal, institutional reading of the chapter. It uses solid ACM blue, white and black, with hairline rules instead of shadows and no gradients anywhere. Blue is an accent rather than a background: the hero is white, the chapter fact card is blue, and the closing call to action is blue. A small ACM chevron in `acm-chevron.svg` marks each section heading, taken from the chapter's own mark. The type is Archivo for headings and Inter for body text, both self hosted in `fonts/`.
 
 The page is a single column of clear sections:
 
 | Section | Colour | What it carries |
 | --- | --- | --- |
-| Hero | ACM blue | Chapter name, founding date, join actions and a fact panel |
+| Hero | White with a blue fact card | Chapter name, founding date, join actions and a fact panel |
 | Record | Black | Six verified numbers from the chapter file |
 | Programmes | White | Five programme lines with their latest outing |
 | Events | Light grey | A dated timeline with photos from chapter posts |
@@ -41,6 +41,7 @@ Faculty portraits come from the city theme assets and are served from `/next/fac
 | `index.html` | All page copy and section structure. |
 | `site.css` | Palette, type scale, layout, responsive and print rules. |
 | `fonts/` | Self hosted Archivo and Inter latin files. |
+| `acm-chevron.svg` | Blue chevron used above every section heading. |
 | `acm-mark-white.png` | Transparent white chevron for the dark footer. |
 | `og-card.png` | Social preview card, also used by the route metadata. |
 | `media/` | WebP event thumbnails at 320w and 640w, cropped to the display ratio. |

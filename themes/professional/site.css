@@ -48,35 +48,36 @@ section[id]{scroll-margin-top:96px}
 .styles{border-left:1px solid var(--line);padding-left:24px;gap:16px}
 .styles span{color:var(--blue);font-weight:600}
 
-/* Hero: one solid blue block, one quiet load reveal. */
+/* Hero: white canvas, one solid blue fact card, one quiet load reveal. */
 @keyframes arrive{from{transform:translateY(12px)}to{transform:none}}
-.hero{background:var(--blue);color:var(--white);padding:96px 0 104px}
+.hero{background:var(--white);color:var(--ink);border-bottom:4px solid var(--blue);padding:88px 0 76px}
 .hero__grid{display:grid;grid-template-columns:1.35fr .85fr;gap:64px;align-items:start}
 .hero__copy{animation:arrive .5s ease-out both}
-.kicker{display:inline-block;border-left:3px solid var(--white);padding-left:12px;font-size:14px;font-weight:600;color:rgba(255,255,255,.85)}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.9rem);font-weight:800;letter-spacing:-.04em;max-width:17ch;margin:26px 0 24px}
-.lede{font-size:1.125rem;line-height:1.65;max-width:56ch;color:rgba(255,255,255,.88)}
+.kicker{display:inline-block;border-left:3px solid var(--blue);padding-left:12px;font-size:14px;font-weight:600;color:var(--muted)}
+.hero h1{font-size:clamp(2.7rem,5.8vw,5rem);font-weight:800;letter-spacing:-.045em;line-height:1.02;max-width:17ch;margin:24px 0 22px}
+.lede{font-size:1.125rem;line-height:1.65;max-width:56ch;color:var(--muted)}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
 .button--light{background:var(--white);color:var(--blue)}
 .button--light:hover{background:var(--ink);color:var(--white)}
-.button--ghost{border-color:rgba(255,255,255,.65);color:var(--white)}
-.button--ghost:hover{background:rgba(255,255,255,.14)}
+.button--outline{border-color:var(--ink);color:var(--ink)}
+.button--outline:hover{background:var(--ink);color:var(--white)}
 .button--blue{background:var(--blue);color:var(--white)}
 .button--blue:hover{background:var(--blue-deep)}
-.hero :focus-visible,.record :focus-visible{outline-color:var(--white)}
+.record :focus-visible{outline-color:var(--white)}
 
-.file{background:var(--white);color:var(--ink);border-top:6px solid var(--ink);padding:24px;animation:arrive .5s ease-out .1s both}
-.file__head{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
-.file__head span:last-child{color:var(--muted)}
+.file{background:var(--blue);color:var(--white);border-top:6px solid var(--ink);padding:26px;animation:arrive .5s ease-out .1s both}
+.file__head{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.35);font-size:13px;font-weight:600}
+.file__head span:last-child{color:rgba(255,255,255,.75)}
 .file__list{margin:0}
-.file__list>div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
-.file__list dt{color:var(--muted)}
+.file__list>div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.28);font-size:14px}
+.file__list dt{color:rgba(255,255,255,.75)}
 .file__list dd{margin:0;font-weight:600}
-.file__note{margin-top:16px;font-size:12px;color:var(--muted)}
+.file__note{margin-top:16px;font-size:12px;color:rgba(255,255,255,.72)}
 
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;padding-bottom:20px;margin-bottom:36px;border-bottom:1px solid var(--line)}
-.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;border-left:4px solid var(--blue);padding-left:14px}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800}
+.section-head h2::before{content:"";display:block;width:40px;height:16px;background:url('acm-chevron.svg') no-repeat left center;margin-bottom:16px}
 .section-head p{max-width:52ch;font-size:15px;color:var(--muted)}
 .section-head--inverse{border-color:rgba(255,255,255,.3)}
 .section-head--inverse p{color:rgba(255,255,255,.75)}
