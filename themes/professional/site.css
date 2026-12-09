@@ -31,7 +31,7 @@ section[id]{scroll-margin-top:96px}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;padding:12px 18px;background:var(--white);color:var(--ink);font-weight:600}
 .skip:focus{left:12px;top:12px}
 
-.utility{background:var(--ink);color:var(--white)}
+.utility{background:var(--ink);color:var(--white);border-top:5px solid var(--blue)}
 .utility__row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:13px;font-weight:500;letter-spacing:.01em}
 
 .topbar{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--ink)}
@@ -49,7 +49,7 @@ section[id]{scroll-margin-top:96px}
 .styles span{color:var(--blue);font-weight:600}
 
 /* Hero: one solid blue block, one quiet load reveal. */
-@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes arrive{from{transform:translateY(12px)}to{transform:none}}
 .hero{background:var(--blue);color:var(--white);padding:96px 0 104px}
 .hero__grid{display:grid;grid-template-columns:1.35fr .85fr;gap:64px;align-items:start}
 .hero__copy{animation:arrive .5s ease-out both}
@@ -76,7 +76,7 @@ section[id]{scroll-margin-top:96px}
 .file__note{margin-top:16px;font-size:12px;color:var(--muted)}
 
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;padding-bottom:20px;margin-bottom:36px;border-bottom:1px solid var(--line)}
-.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;border-left:4px solid var(--blue);padding-left:14px}
 .section-head p{max-width:52ch;font-size:15px;color:var(--muted)}
 .section-head--inverse{border-color:rgba(255,255,255,.3)}
 .section-head--inverse p{color:rgba(255,255,255,.75)}
@@ -100,7 +100,7 @@ section[id]{scroll-margin-top:96px}
 .events{background:var(--paper);padding:96px 0}
 .timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .timeline li{display:grid;grid-template-columns:150px 1fr 160px;gap:32px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line)}
-.when{font-family:'Archivo',Arial,sans-serif;font-size:15px;font-weight:600;color:var(--blue)}
+.when{border-left:2px solid var(--blue);padding-left:12px;font-family:'Archivo',Arial,sans-serif;font-size:15px;font-weight:600;color:var(--blue)}
 .timeline h3{font-size:1.25rem;font-weight:600;margin-bottom:8px}
 .timeline p{color:var(--muted)}
 .timeline a{color:var(--blue);font-weight:600;text-underline-offset:3px}
@@ -168,4 +168,15 @@ section[id]{scroll-margin-top:96px}
   html{scroll-behavior:auto}
   .hero__copy,.file{animation:none}
   .button{transition:none}
+}
+
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .utility,.topbar,.skip,.styles,.hero__actions,.join__links .button,.footer nav{display:none}
+  .hero,.record,.footer{background:var(--white);color:var(--ink)}
+  .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
+  .hero__grid,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
+  .figures,.figures li,.section-head--inverse{border-color:var(--line)}
+  .figures li,.file__list>div,.timeline li{break-inside:avoid}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px;word-break:break-all}
 }
