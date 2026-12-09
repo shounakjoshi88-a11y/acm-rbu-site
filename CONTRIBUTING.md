@@ -67,6 +67,8 @@ Squash or merge as the reviewer prefers. Do not merge a red build.
 - page modules generate from the theme HTML,
 - Next.js exports both routes.
 
+`npm run docs:check` checks local README links, images and em dashes in active docs.
+
 `npm run verify` checks the published output:
 
 - `dist/index.html` and `dist/next/index.html` exist,
@@ -74,6 +76,10 @@ Squash or merge as the reviewer prefers. Do not merge a red build.
 - the retired network page is gone,
 - expected page markers are present,
 - `dist/` stays under 25 MB.
+
+`npm run a11y` checks the built pages for image `alt` text, button labels, page language and the main landmark.
+
+CI also runs `npm audit --audit-level=high` so high severity dependency issues block a merge.
 
 A build artifact is uploaded on every CI run for inspection.
 

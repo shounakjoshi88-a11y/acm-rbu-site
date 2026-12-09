@@ -46,7 +46,7 @@ export default function CityPage() {
               <button className="ar" id="pv" aria-label="Previous chapter" />
               <button className="ar" id="nx" aria-label="Next chapter" />
               <div id="ttl" className="c" aria-live="polite" />
-              <button id="hctl" hidden />
+              <button id="hctl" aria-label="Show book controls" hidden />
             </div>
             <div className="cue" aria-hidden="true" />
           </section>

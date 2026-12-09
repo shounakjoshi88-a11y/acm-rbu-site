@@ -61,5 +61,6 @@ This theme expects WebGL. If a browser blocks WebGL entirely, the book area will
 - Keep the Classic / City fold switch in the header. It is how readers get back to `/`.
 - The build copies the theme's assets into `public/next/`, so new files added here ship automatically. No registry change is needed for assets inside this theme.
 
-Theme registration lives in [`../site.config.mjs`](../site.config.mjs). General rules are in the [root README](../../README.md).
+Theme registration lives in [`../site.config.mjs`](../../site.config.mjs). General rules are in the [root README](../../README.md).
+
 
