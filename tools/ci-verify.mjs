@@ -57,7 +57,7 @@ for (const [slug, needles] of [
   ["about", ["About the chapter", "Where the chapter fits", "Chapter timeline", "Common questions", "style-switch"]],
   ["domains", ["Domains we work in", "Domain map", "Formats we use", "What each domain looks like"]],
   ["events", ["Latest three", "Session 2025-26 reports", "HackerRank assessment", "Event formats"]],
-  ["team", ["The 2026-27 crew", "Faculty coordinators", "Teams and what they do", "Chapter member"]],
+  ["team", ["The 2026-27 crew", "Faculty coordinators", "Teams and what they do", "Technical Lead"]],
   ["contact", ["Get in touch", "info@rbustudentchapter.acm.org", "How membership works"]],
 ]) {
   const file = path.join(DIST, "professional", slug, "index.html");
@@ -72,6 +72,8 @@ const team = fs.existsSync(path.join(DIST, "professional/team/index.html"))
   : "";
 const linkedProfiles = (team.match(/linkedin\.com/g) || []).length;
 if (linkedProfiles < 23) problems.push(`professional/team has ${linkedProfiles} LinkedIn profiles, expected 23`);
+const iconLinks = (team.match(/class="social-link"/g) || []).length;
+if (iconLinks < 23) problems.push(`professional/team has ${iconLinks} LinkedIn icon links, expected 23`);
 
 let bytes = 0;
 const walk = (dir) => {
