@@ -46,7 +46,7 @@ for (const [label, text, needles] of [
   ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
-  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "id=\"work\"", "id=\"questions\"", "domain-grid", "event-card", "srcset=", "decoding=\"async\""]],
+  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "id=\"work\"", "id=\"questions\"", "domain-grid", "event-card", "style-switch", "aria-label=\"Page style\"", "srcset=", "decoding=\"async\""]],
 ]) {
   for (const needle of needles) {
     if (!text.includes(needle)) problems.push(`${label} output missing "${needle}"`);
@@ -54,7 +54,7 @@ for (const [label, text, needles] of [
 }
 
 for (const [slug, needles] of [
-  ["about", ["About the chapter", "Where the chapter fits", "Chapter timeline", "Common questions"]],
+  ["about", ["About the chapter", "Where the chapter fits", "Chapter timeline", "Common questions", "style-switch"]],
   ["domains", ["Domains we work in", "Domain map", "Formats we use", "What each domain looks like"]],
   ["events", ["Latest three", "Session 2025-26 reports", "HackerRank assessment", "Event formats"]],
   ["team", ["The 2026-27 crew", "Faculty coordinators", "Teams and what they do", "Chapter member"]],
