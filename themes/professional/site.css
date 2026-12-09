@@ -23,6 +23,13 @@ body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.6 'Inter'
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 ::selection{background:var(--paper);color:var(--ink)}
+
+/* Quiet scrollbars that use the same neutral ramp as the rest of the site. */
+html,body,.table-wrap{scrollbar-width:thin;scrollbar-color:var(--line) var(--paper)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px;border:2px solid var(--paper)}
+::-webkit-scrollbar-corner{background:var(--paper)}
 img{max-width:100%;display:block}
 a{color:inherit}
 p{margin:0}
@@ -47,9 +54,14 @@ section[id]{scroll-margin-top:96px}
 .nav,.styles{display:flex;align-items:center;gap:22px}
 .nav{margin-left:auto}
 .nav a,.styles a,.styles span{font-size:14px;font-weight:500;text-decoration:none;padding:6px 0}
-.nav a:hover,.styles a:hover{color:var(--blue)}
 .styles{gap:16px}
 .styles span{color:var(--blue);font-weight:600}
+
+/* Page style segmented control. One obvious toggle, not a row of loose links. */
+.style-switch{display:inline-flex;align-items:center;gap:2px;height:40px;padding:3px;background:var(--paper);border:1px solid var(--line);border-radius:8px;flex:none}
+.style-switch__opt{display:inline-flex;align-items:center;justify-content:center;min-width:60px;height:32px;padding:0 10px;border-radius:6px;font-size:13px;font-weight:600;line-height:1;color:var(--muted);text-decoration:none;white-space:nowrap;transition:background-color .14s ease-out,color .14s ease-out}
+.style-switch__opt.is-active{background:var(--blue);color:var(--white)}
+.style-switch__opt:not(.is-active):active{background:var(--line);color:var(--ink)}
 
 /* Hero: white canvas, one solid blue fact card, one quiet load reveal. */
 @keyframes arrive{from{transform:translateY(12px)}to{transform:none}}
@@ -64,11 +76,8 @@ section[id]{scroll-margin-top:96px}
 .hero .button,.join__links .button{height:48px;padding:0 24px;font-size:16px}
 @media (pointer:coarse){.button{min-height:44px;height:auto;padding-top:12px;padding-bottom:12px}}
 .button--light{background:var(--white);color:var(--blue)}
-.button--light:hover{background:var(--ink);color:var(--white)}
 .button--outline{border-color:var(--border-strong);color:var(--ink)}
-.button--outline:hover{background:var(--ink);color:var(--white)}
 .button--blue{background:var(--blue);color:var(--white)}
-.button--blue:hover{background:var(--blue-deep)}
 
 
 .file{background:var(--paper);color:var(--ink);border-top:4px solid var(--blue);padding:32px;animation:arrive .5s ease-out .1s both}
@@ -100,7 +109,6 @@ section[id]{scroll-margin-top:96px}
 .faq__item{border-bottom:1px solid var(--line)}
 .faq__item summary{position:relative;list-style:none;cursor:pointer;padding:20px 44px 20px 0;font-family:'Archivo',Arial,sans-serif;font-size:1.05rem;font-weight:600}
 .faq__item summary::-webkit-details-marker{display:none}
-.faq__item summary:hover{color:var(--blue)}
 .faq__mark{position:absolute;right:4px;top:27px;width:16px;height:2px;background:var(--blue)}
 .faq__mark::after{content:"";position:absolute;left:7px;top:-7px;width:2px;height:16px;background:var(--blue)}
 .faq__item[open] .faq__mark::after{display:none}
@@ -148,7 +156,6 @@ section[id]{scroll-margin-top:96px}
 .join p{margin-top:16px;max-width:52ch;color:rgba(255,255,255,.86)}
 .join__links{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .join__links a:not(.button){font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:4px}
-.join__links a:not(.button):hover{color:var(--white);text-decoration-color:var(--white)}
 .join :focus-visible{outline-color:var(--white)}
 
 .footer{background:var(--ink);color:var(--white);padding:64px 0 24px}
@@ -158,7 +165,6 @@ section[id]{scroll-margin-top:96px}
 .footer h2{font-family:'Inter',Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;margin-bottom:16px}
 .footer nav{display:flex;flex-direction:column;align-items:flex-start}
 .footer nav a{font-size:14px;color:rgba(255,255,255,.75);text-decoration:none;padding:3px 0}
-.footer nav a:hover{color:var(--white);text-decoration:underline;text-underline-offset:3px}
 .footer__legal{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:rgba(255,255,255,.6)}
 .footer :focus-visible{outline-color:var(--white)}
 
@@ -182,7 +188,7 @@ section[id]{scroll-margin-top:96px}
 .event-card__base .when{color:var(--blue);font-weight:600}
 .event-card__reveal{position:absolute;left:0;right:0;bottom:0;padding:20px;background:var(--blue);transform:translateY(100%);transition:transform .24s ease-out}
 .event-card__reveal p{font-size:14px;color:var(--white);margin:0}
-.event-card:hover .event-card__reveal,.event-card:focus-within .event-card__reveal{transform:translateY(0)}
+.event-card:focus-within .event-card__reveal{transform:translateY(0)}
 @media (hover:none){
   .event-card__reveal{position:static;transform:none;margin-top:16px}
 }
@@ -232,10 +238,10 @@ section[id]{scroll-margin-top:96px}
 .strip__body a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
 .table-wrap{overflow-x:auto}
-.data-table{width:100%;border-collapse:collapse;font-size:14px}
-.data-table th{background:var(--paper);text-align:left;padding:12px 16px;font-weight:600;color:var(--ink);white-space:nowrap}
-.data-table td{padding:12px 16px;color:var(--muted);vertical-align:top}
-.data-table tbody tr:nth-child(even){background:var(--paper)}
+.data-table{width:100%;border-collapse:collapse;font-size:15px}
+.data-table th{text-align:left;padding:16px 16px 14px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--border-strong);white-space:normal}
+.data-table td{padding:16px;color:var(--ink);border-bottom:1px solid var(--line);vertical-align:top}
+.data-table tbody tr:last-child td{border-bottom:1px solid var(--line)}
 .data-table a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* Detail page chrome */
@@ -244,7 +250,6 @@ section[id]{scroll-margin-top:96px}
 .doc-top .brand img{filter:none}
 .doc-nav{display:flex;flex-wrap:wrap;gap:18px;margin-left:auto}
 .doc-nav a{font-size:14px;font-weight:500;text-decoration:none;padding:6px 0}
-.doc-nav a:hover{color:var(--blue)}
 .doc-nav a[aria-current="page"]{color:var(--blue);font-weight:600}
 .crumbs{display:flex;gap:10px;padding:26px 0 0;font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--blue);font-weight:600;text-decoration:none}
@@ -329,6 +334,70 @@ section[id]{scroll-margin-top:96px}
   .doc-section{padding:48px 0}
   .person img,.person__initials{height:240px}
 }
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover,.styles a:hover{color:var(--blue)}
+  .button--light:hover{background:var(--ink);color:var(--white)}
+  .button--outline:hover{background:var(--ink);color:var(--white)}
+  .button--blue:hover{background:var(--blue-deep)}
+  .faq__item summary:hover{color:var(--blue)}
+  .join__links a:not(.button):hover{color:var(--white);text-decoration-color:var(--white)}
+  .footer nav a:hover{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+  .event-card:hover .event-card__reveal{transform:translateY(0)}
+  .doc-nav a:hover{color:var(--blue)}
+  ::-webkit-scrollbar-thumb:hover{background:var(--border-strong)}
+}
+
+/* Mobile layer: phone first, then the wider rules above enhance it. */
+html{background:var(--white)}
+body{min-height:100vh;min-height:100dvh;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a,button,summary,[role="button"]{touch-action:manipulation}
+img,svg{height:auto}
+.topbar,.doc-top{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.record,.mission-band,.overview,.doc-section,.faq,.crew,.footer{padding-left:0;padding-right:0}
+
+@media (max-width:640px){
+  .utility{display:none}
+  .topbar__row,.doc-top__row{min-height:56px;gap:10px;padding-top:8px;padding-bottom:8px}
+  .topbar .brand img{width:28px;height:28px}
+  .style-switch{height:52px;padding:4px;gap:2px}
+  .style-switch__opt{min-width:56px;height:44px;padding:0 8px;font-size:12px}
+  .nav,.doc-nav{min-height:44px;align-items:center}
+  .nav a,.doc-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
+  .hero{padding-top:40px;padding-bottom:48px}
+  .hero h1{font-size:clamp(2rem,8.6vw,2.4rem);line-height:1.12;max-width:none}
+  .lede{font-size:16px}
+  .hero__actions{flex-direction:column;align-items:stretch;gap:12px}
+  .hero__actions .button{width:100%;height:48px}
+  .file{padding:24px}
+  .file__list>div{padding-bottom:16px}
+  .section-head h2{font-size:1.5rem}
+  .figures span,.domain p,.person p,.about p,.report p,.faq__answer p,.data-table td{font-size:15px}
+  .figures strong,.stat-grid strong{font-size:2rem}
+  .faq__item summary{min-height:52px;display:flex;align-items:center;font-size:16px;padding-right:36px}
+  .faq__mark{top:24px}
+  .footer nav a{min-height:44px;display:flex;align-items:center}
+  .join__links .button{width:100%;height:auto;min-height:48px;white-space:normal;text-align:center;overflow-wrap:anywhere;padding:12px 16px;font-size:14px}
+  .join__links a:not(.button){min-height:44px;display:flex;align-items:center}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .data-table{min-width:520px}
+  .doc-section{content-visibility:auto;contain-intrinsic-size:auto 640px}
+  .style-switch{order:2;margin-left:auto}
+  .doc-nav{order:3}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+  .topbar,.doc-top{position:static}
+  .hero{padding-top:24px;padding-bottom:32px}
+  .utility{display:none}
+}
+
+@media (prefers-contrast:more){:root{--line:#8b95a5;--muted:#3a4452}}
+@media (forced-colors:active){.button,.style-switch__opt{border:1px solid ButtonText}}
+
+.button:active{background:var(--blue-deep);color:var(--white)}
+.button--outline:active{background:var(--paper);color:var(--ink)}
+.style-switch__opt.is-active:active{background:var(--blue-deep)}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

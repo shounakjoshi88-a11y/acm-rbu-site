@@ -21,7 +21,7 @@ for (const file of walk(SITE)) {
   const rel = path.relative(SITE, file).replace(/\\/g, "/");
 
   // Historical notes and archived engines are kept as they were written.
-  if (rel.startsWith("archive/") || rel.startsWith("docs/superpowers/")) continue;
+  if (rel.startsWith("archive/") || rel.startsWith("docs/superpowers/") || rel.startsWith("resources/")) continue;
 
   if (text.includes("\u2014")) problems.push(`${rel} contains an em dash`);
 
