@@ -360,8 +360,8 @@ img,svg{height:auto}
   .utility{display:none}
   .topbar__row,.doc-top__row{min-height:56px;gap:10px;padding-top:8px;padding-bottom:8px}
   .topbar .brand img{width:28px;height:28px}
-  .style-switch{height:52px;padding:4px;gap:2px}
-  .style-switch__opt{min-width:56px;height:44px;padding:0 8px;font-size:12px}
+  .style-switch{height:38px;padding:3px;gap:2px}
+  .style-switch__opt{min-width:48px;height:30px;padding:0 7px;font-size:11.5px}
   .nav,.doc-nav{min-height:44px;align-items:center}
   .nav a,.doc-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
   .hero{padding-top:40px;padding-bottom:48px}
