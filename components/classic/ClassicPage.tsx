@@ -86,6 +86,7 @@ function Header() {
         <nav className="modes" aria-label="Page style">
           <a className="modes__btn" href="./" aria-current="page">Classic</a>
           <a className="modes__btn" href="/next/">City fold</a>
+          <a className="modes__btn" href="/professional/">Professional</a>
         </nav>
         <a className="btn btn--primary btn--sm" href="#join">Join</a>
       </div>

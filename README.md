@@ -13,7 +13,7 @@
 
 <p align="center">One site, one build, one deployment. A Next.js static export.</p>
 
-<p align="center"><code>themes/</code> is the visual source of truth. The root Next.js app renders those themes at <code>/</code> and <code>/next/</code> without changing how they look.</p>
+<p align="center"><code>themes/</code> is the visual source of truth. The root Next.js app renders those themes at <code>/</code>, <code>/next/</code> and <code>/professional/</code> without changing how they look.</p>
 
 ![Repository map](docs/assets/site-map.svg)
 
@@ -23,12 +23,13 @@
 | --- | --- | --- | --- |
 | Classic | `/` | `themes/classic/` | [README](themes/classic/README.md) |
 | City fold | `/next/` | `themes/city-fold/` | [README](themes/city-fold/README.md) |
+| Professional | `/professional/` | `themes/professional/` | [README](themes/professional/README.md) |
 
-The **Classic / City fold** switch in either page header moves between them.
+The **Classic / City fold / Professional** switch in every page header moves between them.
 
-Both pages are written as React components under `components/`. The classic page is completely hand-written React. The city fold page is a React shell whose own script still renders the chapter sections and runs the book, so the original animation code stays intact.
+All three pages are written as React components under `components/`. The classic page is completely hand-written React. The city fold page is a React shell whose own script still renders the chapter sections and runs the book, so the original animation code stays intact. The professional page renders its source HTML from `themes/professional/`, so that file stays the single source of truth.
 
-## How the two pages work
+## How the three pages work
 
 ![Classic ink mark](docs/assets/classic-mark.svg)
 
@@ -37,6 +38,10 @@ The classic page draws its chapter mark in WebGL. `scene.js` does two passes: it
 ![City fold journey](docs/assets/city-fold.svg)
 
 The city fold page is one self-contained HTML file. Its data object holds the copy, team, events and FAQs. Its script builds the page sections, then builds a CSS 3D book. A `fan()` function sets page angles and `matrix3d` transforms place the walls and floor. Five Canvas2D spreads are drawn from code: a smoke village, a steam city, an electric dawn, an infinite compute skyline and a paper boat journey. The boat follows a painted river, then sails out into the chapters below. Controls cover click, arrows, keyboard, swipe and a `Ctrl K` jump menu.
+
+![Professional palette](docs/assets/professional-palette.svg)
+
+The professional page is a plain institutional layout. It uses solid ACM blue, white and black with hairline rules, no gradients and no shadows. Archivo handles headings and Inter handles body text, both self hosted in the theme. Blue opens the page, a black record band follows, then white programme and crew sections, a grey event timeline, and a black footer. One short reveal runs on the hero and reduced motion turns it off.
 
 ## Quick start
 
@@ -58,7 +63,7 @@ Every pull request runs five checks through `.github/workflows/ci.yml`: **Source
 
 Use the [PR template](.github/PULL_REQUEST_TEMPLATE.md) and read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Branch names should be short and descriptive. One idea per PR. Do not push directly to `main`.
 
-The **Protect main** ruleset enforces this: one approval, resolved review threads, a green CI check, no deletion and no force pushes. It has no bypass actors.
+The **Protect main** ruleset keeps those five checks as the gate. It does not require a separate approver, so you can merge your own pull request once CI is green. It still blocks direct pushes, deletion and force pushes. It has no bypass actors.
 
 ## Folder map
 
@@ -67,11 +72,14 @@ The **Protect main** ruleset enforces this: one approval, resolved review thread
 | `themes/` | Master folder. Every live theme lives here. [Guide](themes/README.md) |
 | `themes/classic/` | Classic page source. Sitemap lives here. [Guide](themes/classic/README.md) |
 | `themes/city-fold/` | City fold page and faculty photos. [Guide](themes/city-fold/README.md) |
+| `themes/professional/` | Professional page, CSS and fonts. [Guide](themes/professional/README.md) |
 | `themes/_template/` | Copy this to start a new theme. Ignored by the build. [Guide](themes/_template/README.md) |
 | `app/(classic)/` | React route for `/`. Layout imports the classic CSS. |
 | `app/(city)/next/` | React route for `/next/`. |
+| `app/(professional)/professional/` | React route for `/professional/`. Layout imports its CSS. |
 | `components/classic/` | Hand-written React components for the classic page. |
 | `components/city/` | React shell for the city fold page. |
+| `components/professional/` | React route component for the professional page. |
 | `components/useThemeScripts.ts` | Runs the source theme scripts after React renders. |
 | `generated/` | Scripts and styles extracted from `themes/`. Do not edit by hand. |
 | `tools/generate-pages.mjs` | Extracts theme scripts, styles and metadata into `generated/`. |

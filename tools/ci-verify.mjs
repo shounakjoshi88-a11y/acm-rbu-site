@@ -10,6 +10,9 @@ const problems = [];
 const required = [
   "index.html",
   "next/index.html",
+  "professional/index.html",
+  "professional/site.css",
+  "professional/fonts/Archivo-800-latin.woff2",
   "media/acm-logo-200.png",
   "next/faculty/devishree-naidu.jpg",
   "next/faculty/dhanashree-junghare.jpg",
@@ -21,6 +24,9 @@ if (fs.existsSync(path.join(DIST, "net.html"))) problems.push("dist/net.html sho
 
 const classic = fs.existsSync(path.join(DIST, "index.html")) ? fs.readFileSync(path.join(DIST, "index.html"), "utf8") : "";
 const city = fs.existsSync(path.join(DIST, "next/index.html")) ? fs.readFileSync(path.join(DIST, "next/index.html"), "utf8") : "";
+const professional = fs.existsSync(path.join(DIST, "professional/index.html"))
+  ? fs.readFileSync(path.join(DIST, "professional/index.html"), "utf8")
+  : "";
 const citySource = fs.existsSync(path.join(SITE, "generated/city-fold.ts"))
   ? fs.readFileSync(path.join(SITE, "generated/city-fold.ts"), "utf8")
   : "";
@@ -29,6 +35,7 @@ for (const [label, text, needles] of [
   ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
+  ["professional", professional, ["Computing is something we build together", "id=\"record\"", "id=\"programmes\"", "id=\"events\"", "id=\"crew\"", "id=\"join\"", "Chapter file"]],
 ]) {
   for (const needle of needles) {
     if (!text.includes(needle)) problems.push(`${label} output missing "${needle}"`);

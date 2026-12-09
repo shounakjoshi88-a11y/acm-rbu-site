@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Professional theme palette and page stack">
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="40" y="52" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#0b0b0b">Professional theme, three colours</text>
+
+  <rect x="40" y="76" width="260" height="120" fill="#005ba8"/>
+  <text x="60" y="116" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#ffffff">ACM blue</text>
+  <text x="60" y="166" font-family="Courier New, monospace" font-size="18" fill="#ffffff">#005BA8</text>
+
+  <rect x="320" y="76" width="260" height="120" fill="#ffffff" stroke="#c9d3dd" stroke-width="2"/>
+  <text x="340" y="116" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#0b0b0b">White</text>
+  <text x="340" y="166" font-family="Courier New, monospace" font-size="18" fill="#0b0b0b">#FFFFFF</text>
+
+  <rect x="600" y="76" width="260" height="120" fill="#0b0b0b"/>
+  <text x="620" y="116" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#ffffff">Black</text>
+  <text x="620" y="166" font-family="Courier New, monospace" font-size="18" fill="#ffffff">#0B0B0B</text>
+
+  <text x="40" y="244" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#0b0b0b">Page stack</text>
+  <rect x="40" y="258" width="128" height="44" fill="#005ba8"/>
+  <text x="52" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#ffffff">Hero, blue</text>
+  <rect x="176" y="258" width="128" height="44" fill="#0b0b0b"/>
+  <text x="188" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#ffffff">Record, black</text>
+  <rect x="312" y="258" width="128" height="44" fill="#ffffff" stroke="#0b0b0b" stroke-width="2"/>
+  <text x="324" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0b0b0b">Programmes</text>
+  <rect x="448" y="258" width="128" height="44" fill="#f2f5f8" stroke="#c9d3dd" stroke-width="2"/>
+  <text x="460" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0b0b0b">Events</text>
+  <rect x="584" y="258" width="128" height="44" fill="#ffffff" stroke="#0b0b0b" stroke-width="2"/>
+  <text x="596" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#0b0b0b">Crew, join</text>
+  <rect x="720" y="258" width="140" height="44" fill="#0b0b0b"/>
+  <text x="732" y="286" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#ffffff">Footer, black</text>
+  <text x="40" y="336" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4a5561">Solid fills only. No gradients, no shadows, no rounded corners.</text>
+</svg>
