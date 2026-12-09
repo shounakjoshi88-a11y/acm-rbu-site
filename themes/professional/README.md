@@ -36,8 +36,14 @@ Faculty portraits come from the city theme assets and are served from `/next/fac
 | File | Job |
 | --- | --- |
 | `index.html` | All page copy and section structure. |
-| `site.css` | Palette, type scale, layout and responsive rules. |
+| `site.css` | Palette, type scale, layout, responsive and print rules. |
 | `fonts/` | Self hosted Archivo and Inter latin files. |
+| `acm-mark-white.png` | Transparent white chevron for the dark footer. |
+| `og-card.png` | Social preview card, also used by the route metadata. |
+
+## Production details
+
+The route layout in `app/(professional)/professional/layout.tsx` publishes a canonical URL, Open Graph and Twitter cards pointing at `og-card.png`, a theme colour, and JSON-LD organisation data built from the same verified facts as the page. External links use `noopener noreferrer`. Lists keep their semantics with `role="list"`. The hero reveal only moves the content, so text is readable while it runs. Print styles strip the navigation and keep the ink readable on paper.
 
 ## Edit safely
 

@@ -13,6 +13,8 @@ const required = [
   "professional/index.html",
   "professional/site.css",
   "professional/fonts/Archivo-800-latin.woff2",
+  "professional/og-card.png",
+  "professional/acm-mark-white.png",
   "media/acm-logo-200.png",
   "next/faculty/devishree-naidu.jpg",
   "next/faculty/dhanashree-junghare.jpg",
