@@ -15,6 +15,8 @@ const required = [
   "professional/fonts/Archivo-800-latin.woff2",
   "professional/og-card.png",
   "professional/acm-mark-white.png",
+  "professional/media/post-2026-10-11-b-640.webp",
+  "professional/media/post-2025-12-winter-320.webp",
   "media/acm-logo-200.png",
   "next/faculty/devishree-naidu.jpg",
   "next/faculty/dhanashree-junghare.jpg",
@@ -37,7 +39,7 @@ for (const [label, text, needles] of [
   ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
-  ["professional", professional, ["Computing is something we build together", "id=\"record\"", "id=\"programmes\"", "id=\"events\"", "id=\"crew\"", "id=\"join\"", "Chapter file"]],
+  ["professional", professional, ["Computing is something we build together", "id=\"record\"", "id=\"programmes\"", "id=\"events\"", "id=\"crew\"", "id=\"join\"", "Chapter file", "srcset=", "decoding=\"async\""]],
 ]) {
   for (const needle of needles) {
     if (!text.includes(needle)) problems.push(`${label} output missing "${needle}"`);
