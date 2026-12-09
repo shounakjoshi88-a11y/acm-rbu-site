@@ -1,6 +1,6 @@
 # Contributing
 
-This repo uses one Next.js app and one build. `themes/` is the source of truth for the two live pages. Please keep changes small and reviewable.
+This repo uses one Next.js app and one build. `themes/` is the source of truth for the three live pages. Please keep changes small and reviewable.
 
 ## Before you start
 
@@ -43,14 +43,12 @@ Use the PR template. A reviewer should be able to understand:
 Required before merge:
 
 1. CI is green on the pull request.
-2. At least one reviewer approved.
-3. Visual changes include screenshots or a clear description of what to check.
-4. No unresolved review threads.
-5. The branch is up to date with `main`.
+2. Visual changes include screenshots or a clear description of what to check.
+3. The branch is up to date with `main`.
 
-These are enforced by the **Protect main** repository ruleset. It targets the default branch, requires the `Source checks, build and output checks` status check, requires one approving review, dismisses stale reviews on new pushes, requires review threads to be resolved, and blocks deletion and force pushes. There are no bypass actors.
+These are enforced by the **Protect main** repository ruleset. It targets the default branch, requires the five CI status checks, and blocks direct pushes, deletion and force pushes. It has no bypass actors and does not require a separate approver, so you can merge your own pull request once CI is green.
 
-Squash or merge as the reviewer prefers. Do not merge a red build.
+You may still ask someone for a review. There is no gate waiting on it. Do not merge a red build.
 
 ## What CI checks
 

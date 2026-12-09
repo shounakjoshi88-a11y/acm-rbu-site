@@ -33,11 +33,18 @@ export const PAGES = [
     source: "themes/city-fold",
     type: "folder",
   },
+  {
+    slug: "professional",
+    label: "Professional",
+    source: "themes/professional",
+    type: "folder",
+  },
 ];
 
 export const NAV = [
   { label: "Classic page", href: "/" },
   { label: "City fold", href: "/next/" },
+  { label: "Professional", href: "/professional/" },
 ];
 
 export const REDIRECTS = [

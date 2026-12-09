@@ -12,6 +12,7 @@
 | --- | --- | --- | --- |
 | `classic/` | `/` | `files`, fixed list plus `media/` | [README](classic/README.md) |
 | `city-fold/` | `/next/` | `folder`, whole folder copied | [README](city-fold/README.md) |
+| `professional/` | `/professional/` | `folder`, whole folder copied | [README](professional/README.md) |
 | `_template/` | none | ignored, starting point | [README](_template/README.md) |
 
 ## How registration works
@@ -23,7 +24,7 @@
 - `source` points at the folder under `themes/`.
 - `type` says how to copy it. `files` copies a named list plus named folders. `folder` copies everything.
 
-The root build copies each theme's assets into `public/`. `tools/generate-pages.mjs` extracts scripts, styles and metadata into `generated/`. The React components in `components/classic/` and `components/city/` render the registered routes, which Next.js exports to `dist/`. `build.mjs` also checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
+The root build copies each theme's assets into `public/`. `tools/generate-pages.mjs` extracts scripts, styles and metadata into `generated/`. The React components in `components/classic/`, `components/city/` and `components/professional/` render the registered routes, which Next.js exports to `dist/`. `build.mjs` also checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
 
 ## Add a theme
 
@@ -47,10 +48,11 @@ Then:
 
 ## Working on an existing theme
 
-Read its own README before editing. The two active themes work very differently:
+Read its own README before editing. The three active themes work differently:
 
-- **Classic** is a set of small source files. Its hero is a WebGL canvas that draws a morphing ink mark from code. The page content is plain HTML.
-- **City fold** is a single HTML file. Its script holds the content data and builds every section, including the 3D book, the painted spreads and the sailing boat.
+- **Classic** is a set of small source files. Its hero is a WebGL canvas that draws a morphing ink mark from code. Its React page is hand written.
+- **City fold** is a single HTML file. Its script holds the content data and builds every section, including the 3D book, the painted spreads and the sailing boat. Its React shell keeps the exact ids that script needs.
+- **Professional** is one HTML file with one CSS file. Its markup is the source of truth, rendered on the React route from the generated body. It uses solid blue, white and black with no gradients.
 
 Keep the page self-contained unless you have a reason to split it. The build copies the whole folder, so new assets inside it ship automatically.
 

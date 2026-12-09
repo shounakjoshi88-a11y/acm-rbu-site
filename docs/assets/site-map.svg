@@ -16,22 +16,26 @@
     <text x="80" y="202" font-size="20" font-weight="bold" fill="#2457ff">themes/</text>
     <text x="80" y="224" font-size="13" fill="#5d6272">one master folder for every live page</text>
 
-    <rect x="76" y="244" width="320" height="118" rx="10" fill="#e2ebfd"/>
-    <text x="94" y="270" font-size="16" font-weight="bold">classic/</text>
-    <text x="94" y="294" font-size="13">served at /</text>
-    <text x="94" y="316" font-size="12" fill="#4d5661">index.html, site.css, ink.css</text>
-    <text x="94" y="336" font-size="12" fill="#4d5661">fonts.css, scene.js, site.js</text>
-    <text x="94" y="356" font-size="12" fill="#4d5661">media/, sitemap.xml</text>
+    <rect x="76" y="234" width="320" height="94" rx="10" fill="#e2ebfd"/>
+    <text x="94" y="258" font-size="16" font-weight="bold">classic/</text>
+    <text x="94" y="280" font-size="13">served at /</text>
+    <text x="94" y="302" font-size="12" fill="#4d5661">site.css, ink.css, fonts.css</text>
+    <text x="94" y="320" font-size="12" fill="#4d5661">scene.js, site.js, media/</text>
 
-    <rect x="76" y="376" width="320" height="118" rx="10" fill="#e2ebfd"/>
-    <text x="94" y="402" font-size="16" font-weight="bold">city-fold/</text>
-    <text x="94" y="426" font-size="13">served at /next/</text>
-    <text x="94" y="448" font-size="12" fill="#4d5661">index.html, self contained</text>
-    <text x="94" y="468" font-size="12" fill="#4d5661">faculty/ coordinator photos</text>
-    <text x="94" y="488" font-size="12" fill="#4d5661">Classic / City fold switch</text>
+    <rect x="76" y="336" width="320" height="94" rx="10" fill="#e2ebfd"/>
+    <text x="94" y="360" font-size="16" font-weight="bold">city-fold/</text>
+    <text x="94" y="382" font-size="13">served at /next/</text>
+    <text x="94" y="404" font-size="12" fill="#4d5661">index.html, self contained</text>
+    <text x="94" y="422" font-size="12" fill="#4d5661">faculty/ coordinator photos</text>
 
-    <rect x="76" y="508" width="320" height="52" rx="10" fill="#f4efe2" stroke="#c9c2b2"/>
-    <text x="94" y="539" font-size="14" font-weight="bold">_template/, ignored by build</text>
+    <rect x="76" y="438" width="320" height="94" rx="10" fill="#e2ebfd"/>
+    <text x="94" y="462" font-size="16" font-weight="bold">professional/</text>
+    <text x="94" y="484" font-size="13">served at /professional/</text>
+    <text x="94" y="506" font-size="12" fill="#4d5661">site.css, fonts/, solid blue</text>
+    <text x="94" y="524" font-size="12" fill="#4d5661">white and black only</text>
+
+    <rect x="76" y="540" width="320" height="34" rx="10" fill="#f4efe2" stroke="#c9c2b2"/>
+    <text x="94" y="562" font-size="14" font-weight="bold">_template/, ignored by build</text>
 
     <!-- archive -->
     <rect x="440" y="170" width="300" height="408" rx="12" fill="#fff" stroke="#8b93a6" stroke-width="3"/>
