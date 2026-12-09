@@ -28,7 +28,6 @@
   <rect x="720" y="248" width="140" height="42" fill="#005ba8"/>
   <text x="732" y="275" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#ffffff">Join, blue</text>
 
-  <path d="M42 322 54 330 42 338 M58 325 66 330 58 335" fill="none" stroke="#005ba8" stroke-width="3"/>
-  <text x="86" y="335" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4a5561">The chapter chevron marks every section heading.</text>
+  <text x="40" y="335" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4a5561">Blue is an accent. White and light neutral carry the reading.</text>
   <text x="40" y="382" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#4a5561">Solid fills only. No gradients, no shadows, no rounded corners.</text>
 </svg>

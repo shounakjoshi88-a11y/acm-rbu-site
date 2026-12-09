@@ -46,7 +46,7 @@ for (const [label, text, needles] of [
   ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
-  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "domain-grid", "event-card", "srcset=", "decoding=\"async\""]],
+  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "id=\"work\"", "id=\"questions\"", "domain-grid", "event-card", "srcset=", "decoding=\"async\""]],
 ]) {
   for (const needle of needles) {
     if (!text.includes(needle)) problems.push(`${label} output missing "${needle}"`);
@@ -54,11 +54,11 @@ for (const [label, text, needles] of [
 }
 
 for (const [slug, needles] of [
-  ["about", ["About the chapter", "What the chapter is", "Common questions"]],
-  ["domains", ["Domains we work in", "domain__icon", "Six areas"]],
-  ["events", ["Latest three", "Prajwalan 2K26", "HackerRank assessment"]],
-  ["team", ["The 2026-27 crew", "Office bearers", "Chapter member"]],
-  ["contact", ["Get in touch", "info@rbustudentchapter.acm.org", "+91 8668253437"]],
+  ["about", ["About the chapter", "Where the chapter fits", "Chapter timeline", "Common questions"]],
+  ["domains", ["Domains we work in", "Domain map", "Formats we use", "What each domain looks like"]],
+  ["events", ["Latest three", "Session 2025-26 reports", "HackerRank assessment", "Event formats"]],
+  ["team", ["The 2026-27 crew", "Faculty coordinators", "Teams and what they do", "Chapter member"]],
+  ["contact", ["Get in touch", "info@rbustudentchapter.acm.org", "How membership works"]],
 ]) {
   const file = path.join(DIST, "professional", slug, "index.html");
   const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";

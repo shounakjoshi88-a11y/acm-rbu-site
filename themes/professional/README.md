@@ -10,9 +10,11 @@
 
 ## What this theme does
 
-This is the formal, institutional reading of the chapter. It uses solid ACM blue, white and black, with hairline rules instead of shadows and no gradients anywhere. Blue is an accent rather than a background: the hero is white, the chapter fact card is blue, and the closing call to action is blue. A small ACM chevron in `acm-chevron.svg` marks each section heading, taken from the chapter's own mark. The type is Archivo for headings and Inter for body text, both self hosted in `fonts/`.
+This is the formal, institutional reading of the chapter. It uses solid ACM blue, white and black, with hairline rules instead of shadows and no gradients anywhere. Blue is an accent rather than a background: the hero is white, the chapter fact card is blue, the record band is a light neutral, and the closing call to action is the one blue band. The record figures are blue on that light band. No decorative rules or chevrons sit above headings, and only accordions keep hairline dividers. The type is Archivo for headings and Inter for body text, both self hosted in `fonts/`.
 
-`index.html` is the overview page. It keeps a short about block, the record, six domain tiles with icons, the three latest events as cards and a contact band. The header links go straight to the detail pages, not to anchors on this page. Hovering or focusing an event card slides its description up from the bottom; touch screens show the note directly. Each overview block also links to a detailed page in `pages/`.
+`index.html` is the overview page. It opens with the hero and a quiet chapter fact sheet, then a three-part mission band, the record, six domain tiles with icons, the five programme lines, the three latest events as cards, a crew preview, three short questions and a contact band. The header links go straight to the detail pages, not to anchors on this page. Hovering or focusing an event card slides its description up from the bottom; touch screens show the note directly. Each overview block also links to a detailed page in `pages/`.
+
+The detail pages carry the weight: full mission and timeline, a domain map and formats, the 2025-26 event reports with speakers and participation, team structures and earlier leadership, and membership steps with contact routes. All of it comes from the chapter's reports and its own site content.
 
 The page is a single column of clear sections:
 
@@ -46,7 +48,6 @@ Faculty portraits come from the city theme assets and are served from `/next/fac
 | `index.html` | All page copy and section structure. |
 | `site.css` | Palette, type scale, layout, responsive and print rules. |
 | `fonts/` | Self hosted Archivo and Inter latin files. |
-| `acm-chevron.svg` | Blue chevron used above every section heading. |
 | `acm-mark-white.png` | Transparent white chevron for the dark footer. |
 | `og-card.png` | Social preview card, also used by the route metadata. |
 | `media/` | WebP event thumbnails at 320w and 640w, cropped to the display ratio. |
