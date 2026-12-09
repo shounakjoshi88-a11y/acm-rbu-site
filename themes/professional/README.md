@@ -52,7 +52,7 @@ Faculty portraits come from the city theme assets and are served from `/next/fac
 
 ## Production details
 
-The route layout in `app/(professional)/professional/layout.tsx` publishes a canonical URL, Open Graph and Twitter cards pointing at `og-card.png`, a theme colour, and JSON-LD organisation data built from the same verified facts as the page. External links use `noopener noreferrer`. Lists keep their semantics with `role="list"`. The hero reveal only moves the content, so text is readable while it runs. Print styles strip the navigation and keep the ink readable on paper.
+The route layout in `app/(professional)/professional/layout.tsx` publishes a canonical URL, Open Graph and Twitter cards pointing at `og-card.png`, a theme colour, and JSON-LD organisation data built from the same verified facts as the page. External links use `noopener noreferrer`. Lists keep their semantics with `role="list"`. On small screens the masthead collapses to one compact brand row and a single section strip, so the hero starts near the top of the viewport. The hero reveal only moves the content, so text is readable while it runs. Print styles strip the navigation and keep the ink readable on paper.
 
 ## Edit safely
 

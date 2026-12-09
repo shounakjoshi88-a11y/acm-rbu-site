@@ -178,17 +178,34 @@ section[id]{scroll-margin-top:96px}
 
 @media (max-width:640px){
   .shell{width:calc(100% - 32px)}
-  .utility__row{flex-direction:column;gap:2px;font-size:12px}
-  .hero{padding:64px 0 72px}
-  .hero h1{font-size:clamp(2.2rem,10vw,3rem)}
+  html{scroll-padding-top:120px}
+  section[id]{scroll-margin-top:120px}
+
+  .utility__row{padding:7px 0;font-size:11px}
+  .utility__row p:last-child{display:none}
+
+  .topbar__row{gap:10px;padding:10px 0}
+  .brand img{width:28px;height:28px}
+  .brand__name strong{font-size:15px}
+  .brand__name small{font-size:10px}
+  .styles{order:2;margin-left:auto;border-left:0;padding-left:0;gap:10px}
+  .styles a,.styles span{font-size:12px;padding:4px 0}
+  .nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:10px;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;font-size:13px;padding:4px 0}
+
+  .hero{padding:56px 0 64px}
+  .hero h1{font-size:clamp(2rem,9vw,2.8rem);letter-spacing:-.035em}
   .lede{font-size:1rem}
-  .record,.programmes,.events,.crew{padding:64px 0}
+  .file{padding:20px}
+  .file__list>div{padding:10px 0}
+
+  .record,.mission,.programmes,.events,.crew,.faq{padding:64px 0}
   .section-head{flex-direction:column;align-items:flex-start;gap:10px}
   .figures{grid-template-columns:1fr}
   .lines{grid-template-columns:1fr}
   .timeline li{grid-template-columns:1fr}
   .timeline img{grid-column:1;max-width:none;height:180px}
-  .file__list>div{grid-template-columns:1fr;gap:2px}
   .footer__grid{grid-template-columns:1fr}
   .footer__legal{flex-direction:column;gap:6px}
 }
