@@ -1,4 +1,5 @@
 import { body } from "@/generated/professional";
+import ThemeBody from "@/components/professional/ThemeBody";
 
 /**
  * The professional theme keeps its markup in themes/professional/index.html.
@@ -6,5 +7,5 @@ import { body } from "@/generated/professional";
  * of truth for both the standalone page and this React route.
  */
 export default function ProfessionalPage() {
-  return <div className="professional" dangerouslySetInnerHTML={{ __html: body }} />;
+  return <ThemeBody body={body} />;
 }

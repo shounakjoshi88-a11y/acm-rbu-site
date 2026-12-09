@@ -12,19 +12,20 @@
 
 This is the formal, institutional reading of the chapter. It uses solid ACM blue, white and black, with hairline rules instead of shadows and no gradients anywhere. Blue is an accent rather than a background: the hero is white, the chapter fact card is blue, and the closing call to action is blue. A small ACM chevron in `acm-chevron.svg` marks each section heading, taken from the chapter's own mark. The type is Archivo for headings and Inter for body text, both self hosted in `fonts/`.
 
+`index.html` is the overview page. It keeps a short about block, the record, six domain tiles with icons, the three latest events as cards and a contact band. Hovering or focusing an event card slides its description up from the bottom; touch screens show the note directly. Each overview links to a detailed page in `pages/`.
+
 The page is a single column of clear sections:
 
-| Section | Colour | What it carries |
+| Page | URL | What it carries |
 | --- | --- | --- |
-| Hero | White with a blue fact card | Chapter name, founding date, join actions and a fact panel |
-| Mission | White | Chapter mission, about text and the three pillars |
-| Record | Black | Six verified numbers from the chapter file |
-| Programmes | White | Five programme lines with their latest outing |
-| Events | Light grey | A dated timeline with photos from chapter posts |
-| Crew | White | Faculty coordinators and the student crew note |
-| FAQ | Light grey | Seven verified questions using native `details` panels |
-| Join | ACM blue | Email, social, Discord and phone contact links |
-| Footer | Black | Section links, outside links and the legal line |
+| `index.html` | `/professional/` | Overview: about, record, domains, three events, crew and contact |
+| `pages/about.html` | `/professional/about/` | Mission, full about text, pillars, record and seven questions |
+| `pages/domains.html` | `/professional/domains/` | Six domains with icons and the five programme lines |
+| `pages/events.html` | `/professional/events/` | Three latest cards and full reports from the chapter PDFs |
+| `pages/team.html` | `/professional/team/` | 23 members with roles, portraits and LinkedIn profiles |
+| `pages/contact.html` | `/professional/contact/` | Every contact channel and the joining questions |
+
+The event reports, installation roles and office bearer list come from the PDFs in `resources/` at the repo root. Portraits come from the chapter's shared image folder and are resized to WebP. Where no portrait exists, the member shows initials. LinkedIn profiles are linked by URL only. No profile data is scraped.
 
 The mission, pillars, FAQ and contact details come from the chapter's own content already used in the city fold theme. Nothing is invented. The FAQ uses native `details` and `summary`, so it works with the keyboard without JavaScript.
 
@@ -49,6 +50,8 @@ Faculty portraits come from the city theme assets and are served from `/next/fac
 | `acm-mark-white.png` | Transparent white chevron for the dark footer. |
 | `og-card.png` | Social preview card, also used by the route metadata. |
 | `media/` | WebP event thumbnails at 320w and 640w, cropped to the display ratio. |
+| `pages/` | Detailed sub-pages, one HTML file per section. |
+| `people/` | WebP portraits of chapter members. Missing portraits fall back to initials. |
 
 ## Production details
 

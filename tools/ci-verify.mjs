@@ -17,6 +17,13 @@ const required = [
   "professional/acm-mark-white.png",
   "professional/media/post-2026-10-11-b-640.webp",
   "professional/media/post-2025-12-winter-320.webp",
+  "professional/about/index.html",
+  "professional/domains/index.html",
+  "professional/events/index.html",
+  "professional/team/index.html",
+  "professional/contact/index.html",
+  "professional/people/vaishnavi-singh.webp",
+  "professional/people/reeti-khandelwal.webp",
   "media/acm-logo-200.png",
   "next/faculty/devishree-naidu.jpg",
   "next/faculty/dhanashree-junghare.jpg",
@@ -39,12 +46,32 @@ for (const [label, text, needles] of [
   ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
-  ["professional", professional, ["Computing is something we build together", "id=\"mission\"", "id=\"record\"", "id=\"programmes\"", "id=\"events\"", "id=\"crew\"", "id=\"faq\"", "id=\"join\"", "Chapter file", "Empowering future tech leaders", "What is ACM RBU Student Chapter?", "srcset=", "decoding=\"async\""]],
+  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "domain-grid", "event-card", "srcset=", "decoding=\"async\""]],
 ]) {
   for (const needle of needles) {
     if (!text.includes(needle)) problems.push(`${label} output missing "${needle}"`);
   }
 }
+
+for (const [slug, needles] of [
+  ["about", ["About the chapter", "What the chapter is", "Common questions"]],
+  ["domains", ["Domains we work in", "domain__icon", "Six areas"]],
+  ["events", ["Latest three", "Prajwalan 2K26", "HackerRank assessment"]],
+  ["team", ["The 2026-27 crew", "Office bearers", "Chapter member"]],
+  ["contact", ["Get in touch", "info@rbustudentchapter.acm.org", "+91 8668253437"]],
+]) {
+  const file = path.join(DIST, "professional", slug, "index.html");
+  const text = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
+  for (const needle of needles) {
+    if (!text.includes(needle)) problems.push(`professional/${slug} output missing "${needle}"`);
+  }
+}
+
+const team = fs.existsSync(path.join(DIST, "professional/team/index.html"))
+  ? fs.readFileSync(path.join(DIST, "professional/team/index.html"), "utf8")
+  : "";
+const linkedProfiles = (team.match(/linkedin\.com/g) || []).length;
+if (linkedProfiles < 23) problems.push(`professional/team has ${linkedProfiles} LinkedIn profiles, expected 23`);
 
 let bytes = 0;
 const walk = (dir) => {

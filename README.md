@@ -41,7 +41,7 @@ The city fold page is one self-contained HTML file. Its data object holds the co
 
 ![Professional palette](docs/assets/professional-palette.svg)
 
-The professional page is a formal institutional layout. It uses solid ACM blue, white and black with hairline rules, no gradients and no shadows. Archivo handles headings and Inter handles body text, both self hosted in the theme. A white hero carries a blue chapter fact card, the chapter chevron marks each section, and the record band is black. A mission section with the chapter's own about text and three pillars follows, then the record, programmes, a grey event timeline, the crew, a grey FAQ built from native `details` panels, a blue join band with every contact route and a black footer. One short reveal runs on the hero and reduced motion turns it off. Event photos are cropped WebP files at two widths with `srcset`, so the page downloads a fraction of the original JPEG bytes. The route publishes a canonical URL, social cards, a theme colour and organisation metadata for search engines.
+The professional page is a formal institutional layout. It uses solid ACM blue, white and black with hairline rules, no gradients and no shadows. Archivo handles headings and Inter handles body text, both self hosted in the theme. The overview at `/professional/` keeps things short: about, record, six domains with icons, the three latest events as cards whose notes slide up from the bottom on hover or focus, the crew and a contact band. Each overview links to a detailed page under `/professional/about/`, `/domains/`, `/events/`, `/team/` and `/contact/`. Those pages use the chapter's own reports in `resources/`, its verified FAQ text and its LinkedIn profile links. One short reveal runs on the hero and reduced motion turns it off. Event photos are cropped WebP files at two widths with `srcset`. Every route publishes a canonical URL and social cards.
 
 ## Quick start
 
@@ -72,11 +72,11 @@ The **Protect main** ruleset keeps those five checks as the gate. It does not re
 | `themes/` | Master folder. Every live theme lives here. [Guide](themes/README.md) |
 | `themes/classic/` | Classic page source. Sitemap lives here. [Guide](themes/classic/README.md) |
 | `themes/city-fold/` | City fold page and faculty photos. [Guide](themes/city-fold/README.md) |
-| `themes/professional/` | Professional page, CSS and fonts. [Guide](themes/professional/README.md) |
+| `themes/professional/` | Professional overview, detailed sub-pages, CSS, fonts and portraits. [Guide](themes/professional/README.md) |
 | `themes/_template/` | Copy this to start a new theme. Ignored by the build. [Guide](themes/_template/README.md) |
 | `app/(classic)/` | React route for `/`. Layout imports the classic CSS. |
 | `app/(city)/next/` | React route for `/next/`. |
-| `app/(professional)/professional/` | React route for `/professional/`. Layout imports its CSS. |
+| `app/(professional)/professional/` | React routes for `/professional/` and its detail pages. Layout imports its CSS. |
 | `components/classic/` | Hand-written React components for the classic page. |
 | `components/city/` | React shell for the city fold page. |
 | `components/professional/` | React route component for the professional page. |
