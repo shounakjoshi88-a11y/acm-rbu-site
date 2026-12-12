@@ -43,7 +43,7 @@ const citySource = fs.existsSync(path.join(SITE, "generated/city-fold.ts"))
   : "";
 
 for (const [label, text, needles] of [
-  ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record"]],
+  ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record", "Prajwalan 2K26", "/professional/team/", "320w"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
   ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "id=\"work\"", "id=\"questions\"", "domain-grid", "event-card", "style-switch", "aria-label=\"Page style\"", "srcset=", "decoding=\"async\""]],

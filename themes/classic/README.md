@@ -20,6 +20,8 @@ The hero is not an image. `scene.js` draws the chapter mark as a field of blue i
 
 Below the hero, the page is plain semantic HTML: record numbers, programme lines, events, faculty, crew and join details. The copy is the chapter's real record, not invented text.
 
+The page uses the same system as the other themes: solid paper and ink fills, one blue accent, no gradients, no glass, no marquee and almost no hairline rules. Sections separate by space and band colour. The Classic, City fold and Professional control is one segmented toggle with a blue active option. Content is visible on load; the only entrance is the headline words rising once. Hover exists only for fine pointers, touch gets pressed states, and scrollbars use the page's neutral ramp. Event and roll photos are cropped WebP at two widths with `srcset`. Faculty portraits show on the crew section and link to the full team page.
+
 ## Files
 
 | File | Job |
@@ -36,7 +38,7 @@ Below the hero, the page is plain semantic HTML: record numbers, programme lines
 
 ## Edit safely
 
-- Change copy in `index.html`, not in JavaScript.
+- Change copy in `index.html` and in `components/classic/ClassicPage.tsx` together. The React page is hand written, so both copies must stay in step.
 - Change the mark palette in `scene.js` and `ink.css` together so the ink still reads as ink.
 - Add a new CSS or JS file: add its name to the `files` array in `site.config.mjs` at the repo root. The build copies only listed files for this theme.
 - Add a new asset folder: add it to the `dirs` array in `site.config.mjs`.
