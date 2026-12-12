@@ -75,9 +75,16 @@ section[id]{scroll-margin-top:96px}
 
 /* Hero: white canvas, one solid blue fact card, one quiet load reveal. */
 @keyframes arrive{from{transform:translateY(12px)}to{transform:none}}
-.hero{background:var(--white);color:var(--ink);padding:88px 0 76px}
-.hero__grid{display:grid;grid-template-columns:1.35fr .85fr;gap:64px;align-items:start}
+.hero{background:var(--white);color:var(--ink);overflow:hidden}
+.hero__inner{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;width:min(1120px,calc(100% - 48px));margin-inline:auto;padding:88px 0}
 .hero__copy{animation:arrive .5s ease-out both}
+@media (min-width:1001px){
+  .hero__inner{width:100%;max-width:none;padding:0 0 0 max(24px,calc((100vw - 1120px)/2));align-items:stretch}
+  .hero__copy{padding:96px 48px 96px 0;align-self:center}
+  .hero .hero-photo{height:100%;min-height:560px;margin:0}
+  .hero .hero-photo>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:center 28%;border-radius:0}
+  .hero .hero-photo__card{left:24px;right:auto;bottom:24px;width:min(360px,calc(100% - 48px))}
+}
 .kicker{display:inline-block;border-left:3px solid var(--blue);padding-left:12px;font-size:14px;font-weight:600;color:var(--muted)}
 .hero h1{font-size:clamp(2.7rem,5.8vw,5rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;max-width:17ch;margin:24px 0 22px}
 .lede{font-size:1.125rem;line-height:1.65;max-width:56ch;color:var(--muted)}
@@ -327,9 +334,9 @@ section[id]{scroll-margin-top:96px}
   .topbar__row{flex-wrap:wrap;gap:14px 24px;padding:12px 0}
   .nav{margin-left:0;order:3;width:100%;flex-wrap:wrap;gap:18px}
   .styles{order:2;margin-left:auto;padding-left:18px}
-  .hero__grid{grid-template-columns:1fr;gap:40px}
+  .hero__inner{grid-template-columns:1fr;gap:40px;padding:64px 0 0}
   .mission__grid{grid-template-columns:1fr;gap:32px}
-  .hero-photo{max-width:560px}
+  .hero-photo{max-width:640px}
   .figures{grid-template-columns:repeat(2,1fr)}
   .timeline li{grid-template-columns:120px 1fr;gap:12px 24px}
   .timeline img{grid-column:2;width:100%;max-width:280px;height:150px}
@@ -363,7 +370,7 @@ section[id]{scroll-margin-top:96px}
   .nav::-webkit-scrollbar{display:none}
   .nav a{flex:none;font-size:13px;padding:4px 0}
 
-  .hero{padding:56px 0 64px}
+  .hero__inner{padding:56px 0 0}
   .hero h1{font-size:clamp(2rem,9vw,2.8rem);letter-spacing:-.035em}
   .lede{font-size:1rem}
   .hero-photo__card{padding:16px}
@@ -417,13 +424,13 @@ img,svg{height:auto}
   .style-switch__opt{min-width:0;flex:1 1 auto;height:30px;padding:0 clamp(5px,1.6vw,10px);font-size:clamp(10px,2.8vw,12px)}
   .nav,.doc-nav{min-height:44px;align-items:center}
   .nav a,.doc-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
-  .hero{padding-top:40px;padding-bottom:48px}
+  .hero__inner{padding-top:40px}
   .hero h1{font-size:clamp(2rem,8.6vw,2.4rem);line-height:1.12;max-width:none}
   .lede{font-size:16px}
   .hero__actions{flex-direction:column;align-items:stretch;gap:12px}
   .hero__actions .button{width:100%;height:48px}
-  .hero-photo{margin-bottom:132px}
-  .hero-photo__card{left:12px;right:12px;bottom:-112px;padding:14px 16px}
+  .hero-photo{margin-bottom:28px}
+  .hero-photo__card{position:relative;left:auto;right:auto;bottom:auto;margin:-36px 12px 0;padding:14px 16px}
   .hero-photo__facts{grid-template-columns:1fr 1fr;gap:12px 16px}
   .section-head h2{font-size:1.5rem}
   .figures span,.domain p,.person p,.about p,.report p,.faq__answer p,.data-table td{font-size:15px}
@@ -457,7 +464,7 @@ img,svg{height:auto}
 
 @media (orientation:landscape) and (max-height:500px){
   .topbar,.doc-top{position:static}
-  .hero{padding-top:24px;padding-bottom:32px}
+  .hero__inner{padding-top:24px}
   .utility{display:none}
 }
 
@@ -479,7 +486,7 @@ img,svg{height:auto}
   .utility,.topbar,.skip,.styles,.hero__actions,.join__links .button,.footer nav{display:none}
   .hero,.record,.mission,.faq,.join,.footer{background:var(--white);color:var(--ink)}
   .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.join p,.join__links a:not(.button),.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
-  .hero__grid,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
+  .hero__inner,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
   .hero-photo__card{position:static;margin-top:12px;background:var(--white);border:1px solid var(--line)}
   .figures,.figures li,.section-head--inverse{border-color:var(--line)}
   .figures li,.hero-photo__facts>div,.timeline li{break-inside:avoid}
