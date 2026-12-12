@@ -74,8 +74,9 @@ section[id]{scroll-margin-top:84px}
 
 /* Hero: white canvas, one solid blue fact card, one quiet load reveal. */
 @keyframes arrive{from{transform:translateY(12px)}to{transform:none}}
-.hero{background:var(--white);color:var(--ink);overflow:hidden}
-.hero__inner{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;width:min(1120px,calc(100% - 48px));margin-inline:auto;padding:var(--s-9) 0}
+.hero{position:relative;background:var(--blue);color:var(--white);overflow:hidden}
+.hero__word{position:absolute;left:max(24px,calc((100vw - var(--shell))/2));bottom:-.38em;font-family:'Archivo',Arial,sans-serif;font-weight:700;font-size:clamp(8rem,15vw,15rem);line-height:.8;letter-spacing:-.04em;color:rgba(255,255,255,.12);z-index:0;pointer-events:none;user-select:none}
+.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center;width:min(1120px,calc(100% - 48px));margin-inline:auto;padding:var(--s-9) 0}
 .hero__copy{animation:arrive .32s ease-out both}
 @media (min-width:1001px){
   .hero__inner{width:100%;max-width:none;padding:0 0 0 max(24px,calc((100vw - 1120px)/2));align-items:stretch}
@@ -84,8 +85,8 @@ section[id]{scroll-margin-top:84px}
   .hero .hero-photo>img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:center 28%;border-radius:0}
   .hero .hero-photo__card{left:24px;right:auto;bottom:24px;width:min(384px,calc(100% - 48px))}
 }
-.hero h1{font-size:clamp(2rem,1.4rem + 2.2vw,3.5rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;max-width:17ch;margin:0 0 24px}
-.lede{font-size:1.125rem;line-height:1.65;max-width:56ch;color:var(--muted)}
+.hero h1{font-size:clamp(2.75rem,1.8rem + 3vw,4.75rem);font-weight:700;letter-spacing:-.03em;line-height:1.02;max-width:13ch;margin:0 0 24px}
+.lede{font-size:1.25rem;line-height:1.55;max-width:52ch;color:#d9e6f2}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .button{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;min-width:88px;font-weight:600;font-size:15px;line-height:1;text-decoration:none;white-space:nowrap;border:1px solid transparent;border-radius:6px;transition:background-color .14s ease-out,color .14s ease-out,border-color .14s ease-out}
 .hero .button,.join__links .button{height:48px;padding:0 24px;font-size:16px}
@@ -93,26 +94,23 @@ section[id]{scroll-margin-top:84px}
 .button--light{background:var(--white);color:var(--blue)}
 .button--outline{border-color:var(--border-strong);color:var(--ink)}
 .button--blue{background:var(--blue);color:var(--white)}
+.button--outline-light{border-color:rgba(255,255,255,.6);color:var(--white)}
+.hero :focus-visible{outline-color:var(--white)}
+.hero .button--light:active{background:var(--blue-tint);color:var(--blue-deep)}
 
 
-/* Hero photo with a frosted fact panel over it: glass earns its place here
-   because the panel truly sits on top of photography. */
+/* Hero photo with a solid fact card over it: the one floating layer on
+   the page, so it carries the one shadow. */
 .hero-photo{position:relative;margin:0 0 128px;animation:arrive .32s ease-out .08s both}
 .hero-photo>img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 30%;border-radius:6px;background:var(--paper)}
 .hero-photo__card{
   position:absolute;left:16px;right:16px;bottom:-118px;
   padding:var(--s-5);
-  background:rgba(255,255,255,0.92);
-  border:1px solid rgba(255,255,255,0.65);
+  background:var(--white);
+  border:1px solid var(--line);
   border-radius:6px;
+  box-shadow:0 24px 48px rgba(0,45,90,.22),0 2px 8px rgba(0,45,90,.12);
   color:var(--ink);
-}
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)){
-  .hero-photo__card{
-    background:rgba(255,255,255,0.78);
-    -webkit-backdrop-filter:blur(14px) saturate(1.4);
-    backdrop-filter:blur(14px) saturate(1.4);
-  }
 }
 .file__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font-size:12px;font-weight:600;color:var(--muted)}
 .file__head span:first-child{color:var(--ink);font-family:'Archivo',Arial,sans-serif;font-size:1rem;font-weight:700}
@@ -335,6 +333,7 @@ section[id]{scroll-margin-top:84px}
   .nav{margin-left:0;order:3;width:100%;flex-wrap:wrap;gap:18px}
   .styles{order:2;margin-left:auto;padding-left:18px}
   .hero__inner{grid-template-columns:1fr;gap:32px;padding:64px 0 0}
+  .hero__word{display:none}
   .mission__grid{grid-template-columns:1fr;gap:32px}
   .figures{grid-template-columns:repeat(2,1fr)}
   .timeline li{grid-template-columns:120px 1fr;gap:12px 24px}
@@ -397,6 +396,8 @@ section[id]{scroll-margin-top:84px}
   .nav a:hover,.styles a:hover{color:var(--blue)}
   .button--light:hover{background:var(--ink);color:var(--white)}
   .button--outline:hover{background:var(--ink);color:var(--white)}
+  .button--outline-light:hover{background:var(--white);color:var(--blue)}
+  .hero .button--light:hover{background:var(--blue-tint);color:var(--blue-deep)}
   .button--blue:hover{background:var(--blue-deep)}
   .faq__item summary:hover{color:var(--blue)}
   .join__links a:not(.button):hover{color:var(--white);text-decoration-color:var(--white)}
@@ -422,7 +423,7 @@ img,svg{height:auto}
   .nav,.doc-nav{min-height:44px;align-items:center}
   .nav a,.doc-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:14px}
   .hero__inner{padding-top:40px}
-  .hero h1{line-height:1.1;max-width:none}
+  .hero h1{line-height:1.04;max-width:none}
   .lede{font-size:16px}
   .hero__actions{flex-direction:column;align-items:stretch;gap:12px}
   .hero__actions .button{width:100%;height:48px}
@@ -508,7 +509,7 @@ img,svg{height:auto}
   .hero,.record,.mission,.faq,.join,.footer{background:var(--white);color:var(--ink)}
   .hero h1,.lede,.file__note,.section-head--inverse p,.figures span,.join p,.join__links a:not(.button),.join__foot nav a,.join__legal,.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
   .hero__inner,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
-  .hero-photo__card{position:static;margin-top:12px;background:var(--white);border:1px solid var(--line)}
+  .hero-photo__card{position:static;margin-top:12px;background:var(--white);border:1px solid var(--line);box-shadow:none}
   .figures,.figures li,.section-head--inverse{border-color:var(--line)}
   .figures li,.hero-photo__facts>div,.timeline li{break-inside:avoid}
   a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px;word-break:break-all}
