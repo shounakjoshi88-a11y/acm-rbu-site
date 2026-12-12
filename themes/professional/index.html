@@ -3,9 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="light">
   <title>ACM RBU Student Chapter | Ramdeobaba University, Nagpur</title>
-  <meta name="description" content="The ACM student chapter at Ramdeobaba University, Nagpur. An overview of the chapter, its domains, recent events and how to get in touch.">
+  <meta name="description" content="The ACM student chapter at Ramdeobaba University, Nagpur. Workshops, hackathons and research, run by students for students.">
   <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="site.css">
 </head>
@@ -22,18 +21,18 @@
       <input class="menu__toggle" type="checkbox" id="menu-toggle">
       <label class="menu__btn" for="menu-toggle">Menu</label>
       <div class="menu__panel">
-      <nav class="nav" aria-label="Section pages">
-        <a href="#about">About</a>
-        <a href="/professional/domains/">Domains</a>
-        <a href="/professional/events/">Events</a>
-        <a href="/professional/team/">Crew</a>
-        <a href="/professional/contact/">Contact</a>
-      </nav>
-      <div class="style-switch" role="group" aria-label="Page style">
-        <a class="style-switch__opt" href="/">Classic</a>
-        <a class="style-switch__opt" href="/next/">City fold</a>
-        <a class="style-switch__opt is-active" href="/professional/" aria-current="page">Professional</a>
-      </div>
+        <nav class="nav" aria-label="Section pages">
+          <a href="#about">About</a>
+          <a href="/professional/domains/">Domains</a>
+          <a href="/professional/events/">Events</a>
+          <a href="/professional/team/">Crew</a>
+          <a href="/professional/contact/">Contact</a>
+        </nav>
+        <div class="style-switch" role="group" aria-label="Page style">
+          <a class="style-switch__opt" href="/">Classic</a>
+          <a class="style-switch__opt" href="/next/">City fold</a>
+          <a class="style-switch__opt is-active" href="/professional/" aria-current="page">Professional</a>
+        </div>
       </div>
     </div>
   </header>
@@ -41,13 +40,13 @@
   <main id="main">
     <section class="hero" id="hero">
       <span class="hero__word" aria-hidden="true">ACM</span>
-      <div class="hero__inner">
+      <div class="shell hero__inner">
         <div class="hero__copy">
           <h1>Computing is something we build together.</h1>
           <p class="lede">The ACM student chapter at Ramdeobaba University, Nagpur. Workshops, hackathons and research, run by students for students.</p>
           <div class="hero__actions">
-            <a class="button button--light" href="#contact">Join the chapter</a>
-            <a class="button button--outline button--outline-light" href="#events">See the events</a>
+            <a class="button button--white" href="#contact">Join the chapter</a>
+            <a class="button button--line" href="#events">See the events</a>
           </div>
           <div class="hero__proof" aria-label="Chapter facts">
             <div><strong>2018</strong><span>Chapter founded</span></div>
@@ -71,46 +70,48 @@
       </div>
     </section>
 
-    <section class="overview overview--about" id="about">
+    <section class="manifesto" id="about">
       <div class="shell">
-        <div class="section-head">
+        <div class="manifesto__head">
           <h2>About the chapter</h2>
           <p>A student chapter of the Association for Computing Machinery.</p>
         </div>
-        <div class="about">
-          <p>Our mission is to promote innovation, leadership, and technical excellence among students in computing through practical learning and academic industry collaboration.</p>
-          <p>The chapter serves as a platform for learning, networking, and professional growth through student driven initiatives. It bridges the gap between academia and industry through expert talks, panel discussions, and industry interactions.</p>
+        <div class="manifesto__grid">
+          <p class="manifesto__statement">Our mission is to promote innovation, leadership, and technical excellence among students in computing through practical learning and academic industry collaboration.</p>
+          <div class="manifesto__note">
+            <p>The chapter serves as a platform for learning, networking, and professional growth through student driven initiatives. It bridges the gap between academia and industry through expert talks, panel discussions, and industry interactions.</p>
+            <p class="doc__note"><a href="/professional/about/">Read the full chapter story</a></p>
+          </div>
         </div>
-        <div class="mission-band__grid">
+        <div class="manifesto__pillars">
           <div><h3>Innovation</h3><p>Hackathons, workshops and collaborative projects that push technology further.</p></div>
           <div><h3>Leadership</h3><p>Mentorship, speaker sessions and hands on experience running a technical community.</p></div>
           <div><h3>Networking</h3><p>Connections with industry professionals, alumni and peers across Nagpur and beyond.</p></div>
         </div>
-        <p class="doc__note"><a href="/professional/about/">Read the full chapter story</a></p>
       </div>
     </section>
 
-    <section class="overview" id="domains">
+    <section class="domain-index" id="domains">
       <div class="shell">
-        <div class="section-head">
+        <div class="domain-index__head">
           <h2>Domains</h2>
           <p>Six areas that keep showing up in our work.</p>
         </div>
         <ul class="domain-grid" role="list">
-          <li class="domain"><svg class="domain__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="10" r="4"/><circle cx="32" cy="10" r="4"/><circle cx="20" cy="30" r="4"/><path d="M11 12 18 27M29 12 22 27M12 10h16"/></svg><h3>AI and machine learning</h3></li>
-          <li class="domain"><svg class="domain__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="2"/><path d="M4 14h32M9 11h2M14 11h2"/></svg><h3>Web development</h3></li>
-          <li class="domain"><svg class="domain__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 4 34 9v11c0 8-6 13-14 16C12 33 6 28 6 20V9z"/><path d="m14 20 4 4 8-9"/></svg><h3>Cybersecurity</h3></li>
-          <li class="domain"><svg class="domain__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 30a7 7 0 0 1 .5-14 10 10 0 0 1 19 3 6 6 0 0 1-1 11z"/><path d="M14 34h14"/></svg><h3>Cloud computing</h3></li>
-          <li class="domain"><svg class="domain__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 34h30M10 34V20M18 34V11M26 34V24M34 34V16"/></svg><h3>Data science</h3></li>
-          <li class="domain"><svg class="domain__icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 12-8 8 8 8M25 12l8 8-8 8M23 6l-6 28"/></svg><h3>Open source</h3></li>
+          <li><a href="/professional/domains/"><h3>AI and machine learning</h3></a></li>
+          <li><a href="/professional/domains/"><h3>Web development</h3></a></li>
+          <li><a href="/professional/domains/"><h3>Cybersecurity</h3></a></li>
+          <li><a href="/professional/domains/"><h3>Cloud computing</h3></a></li>
+          <li><a href="/professional/domains/"><h3>Data science</h3></a></li>
+          <li><a href="/professional/domains/"><h3>Open source</h3></a></li>
         </ul>
         <p class="doc__note"><a href="/professional/domains/">See each domain and the programmes behind it</a></p>
       </div>
     </section>
 
-    <section class="overview overview--grey home-events" id="events">
+    <section class="event-reel" id="events">
       <div class="shell">
-        <div class="section-head">
+        <div class="event-reel__head">
           <h2>Latest events</h2>
           <p>The latest three, with the short note from each report.</p>
         </div>
@@ -132,34 +133,35 @@
       </div>
     </section>
 
-    <section class="overview" id="crew">
+    <section class="crew-register" id="crew">
       <div class="shell">
-        <div class="section-head">
+        <div class="crew-register__head">
           <h2>Faculty coordinators</h2>
           <p>On the university record, and named in the chapter's event reports.</p>
         </div>
-        <ul class="people-grid people-grid--faculty home-faculty" role="list">
-          <li class="person"><img src="/next/faculty/devishree-naidu.jpg" alt="Dr. Devishree Naidu" width="180" height="220" loading="lazy"><div><h3>Dr. Devishree Naidu</h3><p>Faculty coordinator</p></div></li>
-          <li class="person"><img src="/next/faculty/dhanashree-junghare.jpg" alt="Prof. Dhanashree Junghare" width="180" height="220" loading="lazy"><div><h3>Prof. Dhanashree Junghare</h3><p>Faculty coordinator</p></div></li>
+        <ul class="people-grid people-grid--faculty" role="list">
+          <li class="person"><img src="/next/faculty/devishree-naidu.jpg" alt="Dr. Devishree Naidu" width="180" height="220" loading="lazy" decoding="async"><div><h3>Dr. Devishree Naidu</h3><p>Faculty coordinator</p></div></li>
+          <li class="person"><img src="/next/faculty/dhanashree-junghare.jpg" alt="Prof. Dhanashree Junghare" width="180" height="220" loading="lazy" decoding="async"><div><h3>Prof. Dhanashree Junghare</h3><p>Faculty coordinator</p></div></li>
         </ul>
         <p class="doc__note"><a href="/professional/team/">Meet all 23 members of the 2026-27 crew</a></p>
       </div>
     </section>
 
-    <section class="join" id="contact">
-      <div class="shell join__grid">
-        <div>
-          <h2>Come build with us.</h2>
-          <p>Turn up to a workshop, pitch an event, or write the first line of the next thing we ship.</p>
+    <section class="contact" id="contact">
+      <div class="shell">
+        <div class="contact__inner">
+          <div>
+            <h2>Come build with us.</h2>
+            <p>Turn up to a workshop, pitch an event, or write the first line of the next thing we ship.</p>
+          </div>
+          <div class="contact__links">
+            <a class="button button--white" href="mailto:info@rbustudentchapter.acm.org">info@rbustudentchapter.acm.org</a>
+            <a href="https://www.instagram.com/acm_rbu/" rel="noopener noreferrer" target="_blank">@acm_rbu on Instagram</a>
+            <a class="social-text-link" href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#linkedin"/></svg><span>LinkedIn</span></a>
+            <a href="/professional/contact/">All contact channels and joining details</a>
+          </div>
         </div>
-        <div class="join__links">
-          <a class="button button--light" href="mailto:info@rbustudentchapter.acm.org">info@rbustudentchapter.acm.org</a>
-          <a href="https://www.instagram.com/acm_rbu/" rel="noopener noreferrer" target="_blank">@acm_rbu on Instagram</a>
-          <a class="social-text-link" href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true"><use href="#linkedin"/></svg><span>LinkedIn</span></a>
-          <a href="/professional/contact/">All contact channels and joining details</a>
-        </div>
-      </div>
-      <div class="shell join__foot">
+        <div class="shell join__foot">
           <nav aria-label="Overview">
             <h2>Overview</h2>
             <a href="#about">About</a><a href="#domains">Domains</a><a href="#events">Events</a><a href="#contact">Contact</a>
@@ -176,12 +178,12 @@
             <a href="https://rbunagpur.in/computer-science-engineering-and-emerging-technologies/acm/" rel="noopener noreferrer" target="_blank">The university record</a>
           </nav>
         </div>
-      <div class="shell join__legal">
-        <span>© 2026 ACM RBU Student Chapter</span>
-        <span>Assembled by the student crew.</span>
+        <div class="shell join__legal">
+          <span>© 2026 ACM RBU Student Chapter</span>
+          <span>Assembled by the student crew.</span>
+        </div>
       </div>
     </section>
   </main>
-
 </body>
 </html>
