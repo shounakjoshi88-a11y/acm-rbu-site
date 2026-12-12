@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../themes/classic/media/acm-logo-200.png" width="56" height="56" alt="ACM logo">
+  <img src="../themes/professional/media/acm-logo-200.png" width="56" height="56" alt="ACM logo">
 </p>
 
 <h1 align="center">Docs and design assets</h1>

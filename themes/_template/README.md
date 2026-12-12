@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../classic/media/acm-logo-200.png" width="56" height="56" alt="ACM RBU site logo">
+  <img src="../professional/media/acm-logo-200.png" width="56" height="56" alt="ACM RBU site logo">
 </p>
 
 <h1 align="center">Theme template</h1>

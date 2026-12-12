@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { metadata as themeMeta } from "@/generated/professional";
 import Motion from "@/components/professional/Motion";
-import "../../../themes/professional/site.css";
+import "../../themes/professional/site.css";
 
 const SITE = "https://acm-rbu-site.vercel.app";
-const PAGE = `${SITE}/professional/`;
-const CARD = "/professional/og-card.png";
+const PAGE = `${SITE}/`;
+const CARD = "/og-card.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: themeMeta.title,
   description: themeMeta.description,
-  alternates: { canonical: "/professional/" },
+  alternates: { canonical: "/" },
   openGraph: {
     title: "ACM RBU Student Chapter",
     description: themeMeta.description,
