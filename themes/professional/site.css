@@ -128,14 +128,16 @@ a,button,summary,label,input{touch-action:manipulation}
 /* ---------- domain index: black field ---------- */
 /* Solid black chapter interstitial: huge statement, one real image slab,
    blue hard offset. Borrowed from modern solid-field sites, not a card kit. */
-.field-note{padding:0 0 112px;background:var(--black);color:var(--white)}
+.field-note{padding:0 0 112px;background:var(--white);color:var(--ink)}
 .field-note__image{width:100%;aspect-ratio:16/6;overflow:hidden}
 .field-note__image img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
 .field-note__panel{text-align:center;padding-top:72px}
 .field-note__panel h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.5rem);margin-bottom:16px}
-.field-note__panel p{font-size:18px;color:var(--on-muted);margin:0 auto 32px;max-width:52ch}
+.field-note__panel p{font-size:18px;color:var(--muted);margin:0 auto 32px;max-width:52ch}
+.field-note .button--pill{background:var(--blue);color:var(--white)}
+.field-note .button--pill:hover{background:var(--black);color:var(--white)}
 
-.domain-index{padding:112px 0;background:var(--black);color:var(--white)}
+.domain-index{padding:112px 0;background:var(--blue);color:var(--white)}
 .domain-index__head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:48px}
 .domain-index__head h2{font-size:clamp(2rem,1.4rem + 2vw,3.25rem);font-weight:800}
 .domain-index__head p{font-size:15px;color:var(--on-muted);max-width:34ch}
@@ -184,7 +186,7 @@ a,button,summary,label,input{touch-action:manipulation}
 .crew-register .doc__note{margin-top:32px}
 
 /* ---------- closing band and footer ---------- */
-.contact{padding:96px 0 32px;background:var(--black);color:var(--white)}
+.contact{padding:96px 0 32px;background:var(--blue);color:var(--white)}
 .contact__inner{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:start;padding-bottom:64px;border-bottom:1px solid var(--line-on)}
 .contact h2{font-size:clamp(2.5rem,1.6rem + 2.6vw,4rem);font-weight:400;line-height:1.06;max-width:16ch}
 .contact__inner p{margin-top:24px;margin-bottom:32px;font-size:18px;color:var(--on-muted);max-width:46ch}
@@ -293,7 +295,7 @@ a,button,summary,label,input{touch-action:manipulation}
 .doc__head h1{font-size:clamp(2.5rem,1.6rem + 2.4vw,4rem);font-weight:400;line-height:1.04}
 .doc__lede{margin-top:24px;font-size:1.15rem;line-height:1.6;max-width:62ch;color:var(--muted)}
 .doc-section{padding:80px 0;border-bottom:1px solid var(--line)}
-.doc-section--alt{background:var(--black);color:var(--white);border:0;padding:96px 0}
+.doc-section--alt{background:var(--blue);color:var(--white);border:0;padding:96px 0}
 .doc-section--alt .section-head{border-bottom-color:var(--line-on)}
 .doc-section--alt .section-head p,.doc-section--alt p,.doc-section--alt td,.doc-section--alt th,.doc-section--alt span,.doc-section--alt li,.doc-section--alt a{color:var(--white)}
 .doc-section--alt .figures strong,.doc-section--alt .stat-grid strong{color:var(--white)}
@@ -428,7 +430,7 @@ a,button,summary,label,input{touch-action:manipulation}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .topbar,.skip,.menu__btn,.menu__panel,.hero__actions,.contact__links .button{display:none}
-  .hero,.domain-index,.contact,.doc-section--alt{background:var(--white);color:var(--black)}
+  .hero,.field-note,.domain-index,.contact,.doc-section--alt{background:var(--white);color:var(--black)}
   .hero h1,.lede,.hero__proof span,.domain-index *, .contact *{color:var(--black)}
   .hero__inner,.contact__inner{grid-template-columns:1fr 1fr}
   .hero-photo__card{position:static;box-shadow:none;margin-top:16px}
