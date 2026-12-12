@@ -11,7 +11,7 @@ for (const page of PAGES) {
   const dir = path.join(SITE, page.source);
   if (!fs.existsSync(path.join(dir, "index.html"))) problems.push(`missing ${page.source}/index.html`);
   if (!fs.existsSync(path.join(dir, "README.md"))) problems.push(`missing ${page.source}/README.md`);
-  if (!page.slug && page.type !== "files") problems.push("classic theme must be type: files");
+  if (!page.slug && page.type !== "files" && page.type !== "folder") problems.push(`root theme must be type files or folder: ${page.source}`);
   if (page.slug && page.type !== "folder") problems.push(`${page.slug} must be type: folder`);
 }
 

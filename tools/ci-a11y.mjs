@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const problems = [];
-const pages = ["index.html", "next/index.html"];
+const pages = ["index.html"];
 
 for (const page of pages) {
   const file = path.join(SITE, "dist", page);
@@ -14,7 +14,7 @@ for (const page of pages) {
     continue;
   }
   const html = fs.readFileSync(file, "utf8");
-  const label = page.startsWith("next/") ? "city" : "classic";
+  const label = "professional";
 
   for (const match of html.matchAll(/<img\b([^>]*)>/gi)) {
     if (!/\balt\s*=/.test(match[1])) problems.push(`${label}: img without alt (${match[1].slice(0, 50)})`);

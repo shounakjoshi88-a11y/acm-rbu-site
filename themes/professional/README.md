@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../classic/media/acm-logo-200.png" width="72" height="72" alt="ACM logo">
+  <img src="media/acm-logo-200.png" width="72" height="72" alt="ACM logo">
 </p>
 
 <h1 align="center">Professional theme</h1>

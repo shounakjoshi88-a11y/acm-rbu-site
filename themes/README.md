@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../themes/classic/media/acm-logo-200.png" width="64" height="64" alt="ACM logo">
+  <img src="../themes/professional/media/acm-logo-200.png" width="64" height="64" alt="ACM logo">
 </p>
 
 <h1 align="center">Themes</h1>
@@ -10,9 +10,7 @@
 
 | Folder | URL | Build type | Guide |
 | --- | --- | --- | --- |
-| `classic/` | `/` | `files`, fixed list plus `media/` | [README](classic/README.md) |
-| `city-fold/` | `/next/` | `folder`, whole folder copied | [README](city-fold/README.md) |
-| `professional/` | `/professional/` | `folder`, whole folder copied | [README](professional/README.md) |
+| `professional/` | `/` | `folder`, whole folder copied | [README](professional/README.md) |
 | `_template/` | none | ignored, starting point | [README](_template/README.md) |
 
 ## How registration works
@@ -24,7 +22,7 @@
 - `source` points at the folder under `themes/`.
 - `type` says how to copy it. `files` copies a named list plus named folders. `folder` copies everything.
 
-The root build copies each theme's assets into `public/`. `tools/generate-pages.mjs` extracts scripts, styles and metadata into `generated/`. The React components in `components/classic/`, `components/city/` and `components/professional/` render the registered routes, which Next.js exports to `dist/`. `build.mjs` also checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
+The root build copies each theme's assets into `public/`. `tools/generate-pages.mjs` extracts scripts, styles and metadata into `generated/`. The React components in `components/professional/` render the registered routes, which Next.js exports to `dist/`. `build.mjs` also checks that no folder under `themes/` was forgotten. A forgotten folder is a build error on purpose. Nothing silently disappears.
 
 ## Add a theme
 
