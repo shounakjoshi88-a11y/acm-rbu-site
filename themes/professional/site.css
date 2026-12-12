@@ -44,7 +44,17 @@ section[id]{scroll-margin-top:96px}
 .utility{background:var(--ink);color:var(--white);border-top:5px solid var(--blue)}
 .utility__row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:13px;font-weight:500;letter-spacing:.01em}
 
-.topbar{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--ink)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+/* Glass belongs to the one element that truly overlays scrolling content: this
+   sticky homepage header. Everywhere else the site stays solid. The toggle
+   inside keeps an opaque track so its labels keep contrast over any photo. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)){
+  .topbar{
+    background:rgba(255,255,255,0.78);
+    -webkit-backdrop-filter:blur(14px) saturate(1.5);
+    backdrop-filter:blur(14px) saturate(1.5);
+  }
+}
 .topbar__row{display:flex;align-items:center;gap:28px;min-height:72px}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .brand img{width:34px;height:34px}
