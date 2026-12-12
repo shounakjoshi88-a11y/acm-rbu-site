@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
   <title>Domains | ACM RBU</title>
   <meta name="description" content="The technical domains the ACM RBU student chapter works across, and the programmes it runs in each.">
   <link rel="stylesheet" href="../site.css">
@@ -13,9 +15,12 @@
   <header class="doc-top">
     <div class="shell doc-top__row">
       <a class="brand" href="/professional/">
-        <img src="/media/acm-logo-200.png" alt="ACM logo" width="34" height="34">
+        <img src="/media/acm-logo-200.png" alt="ACM logo" width="32" height="32">
         <span class="brand__name"><strong>ACM RBU</strong><small>Student Chapter</small></span>
       </a>
+      <input class="menu__toggle" type="checkbox" id="menu-toggle">
+      <label class="menu__btn" for="menu-toggle">Menu</label>
+      <div class="menu__panel">
       <nav class="doc-nav" aria-label="Section pages">
         <a href="/professional/">Overview</a>
         <a href="/professional/about/">About</a>
@@ -28,6 +33,7 @@
         <a class="style-switch__opt" href="/">Classic</a>
         <a class="style-switch__opt" href="/next/">City fold</a>
         <a class="style-switch__opt is-active" href="/professional/" aria-current="page">Professional</a>
+      </div>
       </div>
     </div>
   </header>
