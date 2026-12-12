@@ -46,18 +46,10 @@ if (!reduced) {
     return n ? { li, n, end: Number(n.textContent.replace(/[^\d]/g, "")) } : null;
   });
 
+  /* The figures are already set in the markup. No counter runs over them, so a
+     reader never sees a wrong number on the way to the right one. */
   function countUp({ n, end }) {
-    if (!Number.isFinite(end) || end <= 0) return;
-    const started = performance.now();
-    const dur = 1250;
-    const step = (now) => {
-      const t = Math.min(1, (now - started) / dur);
-      n.textContent = String(Math.round(end * ease(t)));
-      if (t < 1) requestAnimationFrame(step);
-      else n.textContent = String(end);
-    };
-    n.textContent = "0";
-    requestAnimationFrame(step);
+    if (Number.isFinite(end) && end > 0) n.textContent = String(end);
   }
 
   const revealed = new Set();
@@ -107,7 +99,7 @@ if (!reduced) {
     setTimeout(() => el.classList.add("is-in"), delay);
   }
 
-  splitHeadline(document.querySelector(".hero h1"), 260);
+  splitHeadline(document.querySelector(".hero h1"), 120);
 
   /* ------------------------------------------------------------- the roll -- */
 

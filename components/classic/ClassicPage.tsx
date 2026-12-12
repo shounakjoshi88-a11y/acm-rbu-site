@@ -14,55 +14,60 @@ const STATS = [
 
 const PROGRAMMES = [
   { n: "P1", title: "Workshops and bootcamps", text: "Hands-on learning in AI/ML, cybersecurity, web development and open source.", latest: "Fundamentals of Deep Learning with NVIDIA, March 2024." },
-  { n: "P2", title: "Hackathons and contests", text: "Competitive programming that sharpens how you think under a clock.", latest: "Prajwalan, a DSA contest with ₹12,000 in prizes, October 2025." },
+  { n: "P2", title: "Hackathons and contests", text: "Competitive programming that sharpens how you think under a clock.", latest: "Prajwalan 2K26, three rounds on Unstop with more than 1000 registrations, October 2026." },
   { n: "P3", title: "Talks and guest lectures", text: "Sessions with engineers, alumni and researchers who do the work.", latest: "a principal engineer at Autodesk on cracking MNC interviews, March 2025." },
   { n: "P4", title: "Research and paper writing", text: "Academic writing, and sending students to conferences and journals.", latest: "the ACM Winter School on Digital Twins, December 2025." },
   { n: "P5", title: "Tech for good", text: "Technology pointed at problems outside the campus gate.", latest: "ECOTHON, the sustainability hackathon with REEF RBU." },
   { n: "P6", title: "Something new", text: "An empty slot this year's crew hasn't filled yet. It usually goes to whoever asks first." },
 ];
 
+const webp = (stem: string) => ({
+  src: `media/${stem}-640.webp`,
+  srcSet: `media/${stem}-320.webp 320w, media/${stem}-640.webp 640w`,
+});
+
 const EVENTS = [
+  {
+    date: "28 October 2026",
+    title: "Prajwalan 2K26",
+    text: "The chapter's online DSA contest on Unstop: three rounds, six problems and more than 1000 registrations, with cash prizes for the top three. Details are on ",
+    link: "https://unstop.com/p/prajwalan-2k26-ramdeobaba-university-1771520",
+    linkText: "the contest page on Unstop",
+    img: webp("post-2025-10-prajwalan"),
+    alt: "The Prajwalan announcement card: a lit diya and the words Ignition of Ideas",
+    w: 640, h: 440,
+  },
   {
     date: "October 2026",
     title: "Technical Interview Readiness Program",
-    text: "Crew members invigilated the HackerRank skill-assessment round of this placement-readiness program, with Lambence Pvt. Ltd. and the CDPC Cell.",
-    img: "media/post-2026-10-11-b.jpg",
+    text: "Crew members invigilated the HackerRank skill-assessment round of this placement-readiness program, with Lambence Pvt. Ltd. and the CDPC Cell. Around 2400 third and fourth year students took part, and the top 200 fourth year students were offered interviews.",
+    img: webp("post-2026-10-11-b"),
     alt: "The chapter crew with faculty and guests at the Technical Interview Readiness Program",
-    w: 800, h: 600,
+    w: 640, h: 440,
   },
   {
-    date: "2026",
-    title: "ECOTHON — Code for a Greener Tomorrow",
-    text: "A sustainability hackathon with REEF RBU: environment-first problem statements, judged by Hemant Barapatre, CEO of Cluematrix Technologies.",
-    img: "media/post-2026-02-04-a.jpg",
+    date: "28 January 2026",
+    title: "ECOTHON: Code for a Greener Tomorrow",
+    text: "A sustainability hackathon with REEF RBU under Prakriti'26. 190 teams and around 800 students tackled environment-first problems, judged by Hemant Barapatre, CEO of Cluematrix Technologies.",
+    img: webp("post-2026-02-04-a"),
     alt: "The crew with guests after ECOTHON, in front of the event board",
-    w: 800, h: 600,
+    w: 640, h: 440,
+  },
+  {
+    date: "19 January 2026",
+    title: "Technofrenzy 3.0: Shadows of Hollywood",
+    text: "The flagship event, three acts in: Lights Out & Logic On, Ultimate Bid Battle, and Fast & Furious, a code circuit.",
+    img: webp("post-2026-01-technofrenzy"),
+    alt: "The crew with a giant ACM letter cut-out at Technofrenzy 3.0",
+    w: 640, h: 440,
   },
   {
     date: "15–24 December 2025",
     title: "ACM Winter School: Digital Twins",
     text: "Hosted at RBU for fifty students selected across the country, with experts from TCS Research, IIT Bombay, IIT Delhi and Monash University. Covered by Tarun Bharat and Navrashtra.",
-    img: "media/post-2025-12-winter.jpg",
+    img: webp("post-2025-12-winter"),
     alt: "Faculty and guests at the head table during the ACM Winter School 2025 inauguration",
-    w: 400, h: 250,
-  },
-  {
-    date: "12 October 2025",
-    title: "Prajwalan — ignition of ideas",
-    text: "The chapter's Diwali DSA contest on Unstop: two hours, certificates from ACM. It has its own site, ",
-    link: "https://acm-prajwalan.vercel.app/",
-    linkText: "acm-prajwalan.vercel.app",
-    img: "media/post-2025-10-prajwalan.jpg",
-    alt: "The Prajwalan announcement card: a lit diya and the words Ignition of Ideas",
-    w: 800, h: 420,
-  },
-  {
-    date: "2025–26 session",
-    title: "Technofrenzy 3.0 — Shadows of Hollywood",
-    text: "The flagship event, three acts in: Lights Out & Logic On, Ultimate Bid Battle, and Fast & Furious, a code circuit.",
-    img: "media/post-2026-01-technofrenzy.jpg",
-    alt: "The crew with a giant ACM letter cut-out at Technofrenzy 3.0",
-    w: 800, h: 600,
+    w: 640, h: 440,
   },
 ];
 
@@ -111,7 +116,7 @@ function Hero() {
             </p>
             <div className="hero__cta">
               <a className="btn btn--primary" href="#join">Join the chapter</a>
-              <a className="hero__next" href="#record">See the record</a>
+              <a className="btn btn--quiet" href="#record">See the record</a>
             </div>
           </div>
           <div className="stage-wrap">
@@ -161,17 +166,6 @@ function Record() {
   );
 }
 
-function Ticker() {
-  const items = ["INNOVANZA'25", "AICWiC 2020", "Winter School 2025", "Prajwalan", "Technofrenzy 3.0", "ECOTHON 2026", "TIRP 2026"];
-  return (
-    <div className="ticker" aria-hidden="true">
-      <div className="ticker__track">
-        {[...items, ...items].map((t, i) => <span key={`${t}-${i}`}>{t}</span>)}
-      </div>
-    </div>
-  );
-}
-
 function Programmes() {
   return (
     <section className="sect" id="work">
@@ -183,7 +177,6 @@ function Programmes() {
         <ul className="grid6">
           {PROGRAMMES.map((p) => (
             <li key={p.n} className={p.n === "P6" ? "grid6__open" : undefined}>
-              <span className="grid6__n" aria-hidden="true">{p.n}</span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>
               {p.latest ? <p className="grid6__last"><span className="latest">Latest:</span> {p.latest}</p> : null}
@@ -197,18 +190,23 @@ function Programmes() {
 
 function Roll() {
   const photos = [
-    ["post-2026-02-04-c.jpg", "Students filling the hall during ECOTHON"],
-    ["post-2026-02-04-d.jpg", "Two students presenting their team's idea on stage at ECOTHON"],
-    ["post-2026-10-11-c.jpg", "Students working at lab machines during the Technical Interview Readiness Program"],
-    ["post-2026-02-04-b.jpg", "A memento presented at the front of the hall, with the ECOTHON boards behind"],
-    ["post-2026-02-04-e.jpg", "Judges and organisers at the front of the hall during ECOTHON"],
+    ["post-2026-02-04-c", "Students filling the hall during ECOTHON"],
+    ["post-2026-02-04-d", "Two students presenting their team's idea on stage at ECOTHON"],
+    ["post-2026-10-11-c", "Students working at lab machines during the Technical Interview Readiness Program"],
+    ["post-2026-02-04-b", "A memento presented at the front of the hall, with the ECOTHON boards behind"],
+    ["post-2026-02-04-e", "Judges and organisers at the front of the hall during ECOTHON"],
   ];
   return (
     <section className="roll" aria-label="Photos from the chapter's events">
       <ul className="roll__strip">
-        {photos.map(([src, alt]) => (
-          <li key={src}><img src={`media/${src}`} alt={alt} width={800} height={600} loading="lazy" /></li>
-        ))}
+        {photos.map(([stem, alt]) => {
+          const img = webp(stem);
+          return (
+            <li key={stem}>
+              <img src={img.src} srcSet={img.srcSet} sizes="(max-width: 640px) 74vw, 30vw" alt={alt} width={640} height={400} loading="lazy" decoding="async" />
+            </li>
+          );
+        })}
       </ul>
       <p className="roll__note">ECOTHON and the Technical Interview Readiness Program, from the chapter's own photos.</p>
     </section>
@@ -231,10 +229,11 @@ function Events() {
                 <h3>{e.title}</h3>
                 <p>{e.text}{e.link ? <><a href={e.link}>{e.linkText}</a>.</> : null}</p>
               </div>
-              <img src={e.img} alt={e.alt} width={e.w} height={e.h} loading="lazy" />
+              <img src={e.img.src} srcSet={e.img.srcSet} sizes="(max-width: 1023px) 100vw, 46vw" alt={e.alt} width={e.w} height={e.h} loading="lazy" decoding="async" />
             </li>
           ))}
         </ul>
+        <p className="events__more"><a href="/professional/events/">Read the full event reports</a></p>
       </div>
     </section>
   );
@@ -246,14 +245,21 @@ function Crew() {
       <div className="wrap">
         <header className="sect__head">
           <h2>The crew</h2>
-          <p className="sect__note">Two faculty coordinators on the university record, and eighteen students who do the work.</p>
+          <p className="sect__note">Two faculty coordinators on the university record, and the students who do the work.</p>
         </header>
         <ul className="people">
-          <li><h3>Dr. Devishree Naidu</h3><p>Faculty coordinator</p></li>
-          <li><h3>Prof. Dhanashree Junghare</h3><p>Faculty coordinator</p></li>
+          <li>
+            <img src="/next/faculty/devishree-naidu.jpg" alt="Dr. Devishree Naidu" width={180} height={220} loading="lazy" decoding="async" />
+            <h3>Dr. Devishree Naidu</h3><p>Faculty coordinator</p>
+          </li>
+          <li>
+            <img src="/next/faculty/dhanashree-junghare.jpg" alt="Prof. Dhanashree Junghare" width={180} height={220} loading="lazy" decoding="async" />
+            <h3>Prof. Dhanashree Junghare</h3><p>Faculty coordinator</p>
+          </li>
           <li>
             <h3>The student crew</h3>
-            <p>Eighteen members run sessions, sponsorships, media and the events on this page. The full roster goes up when the crew page ships.</p>
+            <p>Students run sessions, sponsorships, media and the events on this page.</p>
+            <p className="people__more"><a href="/professional/team/">Meet the 2026-27 crew</a></p>
           </li>
         </ul>
       </div>
@@ -271,8 +277,10 @@ function Join() {
         </div>
         <a className="join__mail" href="mailto:info@rbustudentchapter.acm.org">info@rbustudentchapter.acm.org</a>
         <div className="join__links">
-          <a className="join__text" href="https://www.instagram.com/acm_rbu/" rel="noopener" target="_blank">@acm_rbu on Instagram</a>
-          <a className="join__text" href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener" target="_blank">The chapter on LinkedIn</a>
+          <a className="join__text" href="https://www.instagram.com/acm_rbu/" rel="noopener noreferrer" target="_blank">@acm_rbu on Instagram</a>
+          <a className="join__text" href="https://www.linkedin.com/company/acm-rbu-student-chapter" rel="noopener noreferrer" target="_blank">The chapter on LinkedIn</a>
+          <a className="join__text" href="https://discord.com/channels/1424409163370594446/1424409164209197170" rel="noopener noreferrer" target="_blank">The chapter on Discord</a>
+          <a className="join__text" href="tel:+918668253437">+91 8668253437</a>
         </div>
       </div>
     </section>
@@ -296,9 +304,10 @@ function Footer() {
           <a href="https://acm-prajwalan.vercel.app/" rel="noopener" target="_blank">Prajwalan</a>
           <a href="https://rbunagpur.in/computer-science-engineering-and-emerging-technologies/acm/" rel="noopener" target="_blank">The university record</a>
         </nav>
-        <div className="foot__col foot__col--soon">
-          <p>Still being wired up</p><span>Events archive</span><span>Gallery</span><span>Crew page</span>
-        </div>
+        <nav className="foot__col" aria-label="Detail pages">
+          <p className="foot__colname">Detail pages</p>
+          <a href="/professional/about/">About</a><a href="/professional/domains/">Domains</a><a href="/professional/events/">Events</a><a href="/professional/team/">Team</a><a href="/professional/contact/">Contact</a>
+        </nav>
       </div>
       <div className="wrap foot__legal">
         <span>© 2026 ACM RBU Student Chapter</span>
@@ -318,7 +327,6 @@ export default function ClassicPage() {
       <main id="main">
         <Hero />
         <Record />
-        <Ticker />
         <Programmes />
         <Roll />
         <Events />
