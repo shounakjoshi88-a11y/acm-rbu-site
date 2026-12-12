@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { metadata as themeMeta } from "@/generated/professional";
+import Motion from "@/components/professional/Motion";
 import "../../../themes/professional/site.css";
 
 const SITE = "https://acm-rbu-site.vercel.app";
@@ -61,6 +62,7 @@ export default function ProfessionalLayout({ children }: { children: React.React
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <Motion />
       {children}
     </>
   );
