@@ -44,7 +44,7 @@ section[id]{scroll-margin-top:96px}
 .utility{background:var(--ink);color:var(--white);border-top:5px solid var(--blue)}
 .utility__row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:13px;font-weight:500;letter-spacing:.01em}
 
-.topbar{position:sticky;top:0;z-index:20;background:var(--white);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:20;background:var(--white);border-top:4px solid var(--blue);border-bottom:1px solid var(--line)}
 /* Glass belongs to the one element that truly overlays scrolling content: this
    sticky homepage header. Everywhere else the site stays solid. The toggle
    inside keeps an opaque track so its labels keep contrast over any photo. */
@@ -191,6 +191,14 @@ section[id]{scroll-margin-top:96px}
 .join__links{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .join__links a:not(.button){font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:4px}
 .join :focus-visible{outline-color:var(--white)}
+
+/* footer links live inside the blue contact band on the homepage */
+.join__foot{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px;margin-top:64px}
+.join__foot h2{font-family:'Inter',Arial,sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;color:var(--white)}
+.join__foot nav{display:flex;flex-direction:column;align-items:flex-start}
+.join__foot nav a{font-size:14px;color:rgba(255,255,255,.82);text-decoration:none;padding:4px 0}
+.join__foot nav a:hover{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+.join__legal{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.35);font-size:13px;color:rgba(255,255,255,.75)}
 
 .footer{background:var(--ink);color:var(--white);padding:64px 0 24px}
 .footer__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
@@ -440,6 +448,9 @@ img,svg{height:auto}
   .footer nav a{min-height:44px;display:flex;align-items:center}
   .join__links .button{width:100%;height:auto;min-height:48px;white-space:normal;text-align:center;overflow-wrap:anywhere;padding:12px 16px;font-size:14px}
   .join__links a:not(.button){min-height:44px;display:flex;align-items:center}
+  .join__foot{grid-template-columns:1fr;gap:28px;margin-top:48px}
+  .join__foot nav a{min-height:44px;display:inline-flex;align-items:center}
+  .join__legal{flex-direction:column;gap:6px}
   .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .table-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .table-stack,.table-stack tbody,.table-stack tr,.table-stack td{display:block;width:100%}
@@ -485,7 +496,7 @@ img,svg{height:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .utility,.topbar,.skip,.styles,.hero__actions,.join__links .button,.footer nav{display:none}
   .hero,.record,.mission,.faq,.join,.footer{background:var(--white);color:var(--ink)}
-  .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.join p,.join__links a:not(.button),.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
+  .hero h1,.lede,.kicker,.file__note,.section-head--inverse p,.figures span,.join p,.join__links a:not(.button),.join__foot nav a,.join__legal,.footer__grid>div>p,.footer nav a,.footer__legal{color:var(--ink)}
   .hero__inner,.join__grid,.footer__grid{grid-template-columns:1fr 1fr}
   .hero-photo__card{position:static;margin-top:12px;background:var(--white);border:1px solid var(--line)}
   .figures,.figures li,.section-head--inverse{border-color:var(--line)}
