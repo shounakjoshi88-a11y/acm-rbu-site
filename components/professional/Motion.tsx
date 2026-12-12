@@ -14,6 +14,17 @@ export default function Motion() {
     const root = document.documentElement;
     root.classList.add("motion-ready");
 
+    const progress = document.createElement("div");
+    progress.className = "scroll-line";
+    progress.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progress);
+    const updateProgress = () => {
+      const travel = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${travel > 0 ? window.scrollY / travel : 0})`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
     const sections = Array.from(document.querySelectorAll("main section")).filter(
       (section) => !section.classList.contains("hero"),
     );
@@ -34,6 +45,8 @@ export default function Motion() {
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", updateProgress);
+      progress.remove();
       sections.forEach((section) => section.removeAttribute("data-reveal"));
       root.classList.remove("motion-ready");
     };

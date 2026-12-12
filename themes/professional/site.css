@@ -34,6 +34,7 @@ button,input,select,textarea{font:inherit}
 ::selection{background:var(--blue);color:var(--white)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .shell{width:min(var(--shell),calc(100% - 48px));margin-inline:auto}
+.scroll-line{position:fixed;left:0;top:4px;z-index:60;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .skip{position:absolute;left:-9999px;top:0;z-index:100;padding:12px 16px;background:var(--black);color:var(--white);font-weight:600}
 .skip:focus{left:12px;top:12px}
 .icon-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -116,6 +117,15 @@ a,button,summary,label,input{touch-action:manipulation}
 .manifesto__pillars p{font-size:15px;color:var(--muted)}
 
 /* ---------- domain index: black field ---------- */
+/* Solid black chapter interstitial: huge statement, one real image slab,
+   blue hard offset. Borrowed from modern solid-field sites, not a card kit. */
+.field-note{padding:112px 0;background:var(--black);color:var(--white)}
+.field-note__inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.field-note__copy h2{font-size:clamp(2.5rem,1.6rem + 3.4vw,5rem);font-weight:800;line-height:.98;max-width:14ch}
+.field-note__copy p{margin-top:24px;font-size:18px;color:var(--on-muted);max-width:36ch}
+.field-note__photo{position:relative;margin:0;border:12px solid var(--blue)}
+.field-note__photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 20%}
+
 .domain-index{padding:112px 0;background:var(--black);color:var(--white)}
 .domain-index__head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:48px}
 .domain-index__head h2{font-size:clamp(2rem,1.4rem + 2vw,3.25rem);font-weight:800}
@@ -310,6 +320,9 @@ a,button,summary,label,input{touch-action:manipulation}
   .hero-photo{margin-bottom:128px}
   .hero-photo>img{min-height:0;aspect-ratio:16/10}
   .hero__word{display:none}
+  .field-note{padding:64px 0}
+  .field-note__inner{grid-template-columns:1fr;gap:32px}
+  .field-note__photo{border-width:8px}
   .manifesto__grid{grid-template-columns:1fr;gap:32px}
   .manifesto__note{border-left:0;border-top:2px solid var(--blue);padding:24px 0 0}
   .event-grid{grid-template-columns:1fr 1fr;gap:24px}
