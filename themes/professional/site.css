@@ -112,8 +112,8 @@ a,button,summary,label,input{touch-action:manipulation}
 
 /* ---------- chapter manifesto ---------- */
 .manifesto{padding:0 0 112px}
-.manifesto__image{width:100%;aspect-ratio:16/5;overflow:hidden;background:var(--black)}
-.manifesto__image img{width:100%;height:100%;object-fit:cover;object-position:center 32%}
+.manifesto__image{width:100%;aspect-ratio:3/1;overflow:hidden;background:var(--black)}
+.manifesto__image img{width:100%;height:100%;object-fit:cover;object-position:center}
 .manifesto__row{display:grid;grid-template-columns:1.1fr .9fr;gap:96px;padding-top:64px}
 .manifesto__row h2{font-size:clamp(2rem,1.4rem + 2vw,3rem);margin-bottom:16px}
 .manifesto__lead{font-size:18px;line-height:1.5;margin-bottom:24px}
