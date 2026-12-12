@@ -117,14 +117,6 @@ a,button,summary,label,input{touch-action:manipulation}
 /* ---------- domain index: black field ---------- */
 /* Solid black chapter interstitial: huge statement, one real image slab,
    blue hard offset. Borrowed from modern solid-field sites, not a card kit. */
-.field-note{padding:0 0 112px;background:var(--white);color:var(--ink)}
-.field-note__image{width:100%;aspect-ratio:16/6;overflow:hidden}
-.field-note__image img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
-.field-note__panel{text-align:center;padding-top:72px}
-.field-note__panel h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.5rem);margin-bottom:16px}
-.field-note__panel p{font-size:18px;color:var(--muted);margin:0 auto 32px;max-width:52ch}
-.field-note .button--pill{background:var(--blue);color:var(--white)}
-.field-note .button--pill:hover{background:var(--black);color:var(--white)}
 
 .domain-index{padding:112px 0;background:var(--blue);color:var(--white)}
 .domain-index__head{display:flex;justify-content:space-between;align-items:end;gap:48px;margin-bottom:48px}
@@ -319,9 +311,6 @@ a,button,summary,label,input{touch-action:manipulation}
   .hero__inner{grid-template-columns:1fr;gap:0;padding:64px 0 0}
   .hero__copy{padding:0 0 48px}
   .hero-photo>img{min-height:0;aspect-ratio:16/10}
-  .field-note{padding:0 0 64px}
-  .field-note__image{aspect-ratio:16/9}
-  .field-note__panel{padding-top:48px}
   .manifesto__row{grid-template-columns:1fr;gap:32px;padding-top:48px}
   .manifesto__facts-inner{grid-template-columns:1fr;gap:24px}
   .manifesto__facts{padding:48px 0}
@@ -414,7 +403,7 @@ a,button,summary,label,input{touch-action:manipulation}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .topbar,.skip,.menu__btn,.menu__panel,.hero__actions,.contact__links .button{display:none}
-  .hero,.field-note,.domain-index,.contact,.doc-section--alt{background:var(--white);color:var(--black)}
+  .hero,.domain-index,.contact,.doc-section--alt{background:var(--white);color:var(--black)}
   .hero h1,.lede,.hero__proof span,.domain-index *, .contact *{color:var(--black)}
   .hero__inner,.contact__inner{grid-template-columns:1fr 1fr}
 }
