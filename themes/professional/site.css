@@ -82,7 +82,7 @@ a,button,summary,label,input{touch-action:manipulation}
 
 /* ---------- hero: one blue field, one graphic anchor ---------- */
 .hero{position:relative;overflow:hidden;background:var(--white);color:var(--ink)}
-.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:stretch;padding:96px 0 0}
+.hero__inner{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:stretch;padding:96px 0}
 .hero__copy{align-self:center;padding:0 48px 96px 0;animation:hero-in .62s var(--ease) both}
 .hero__context{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--blue);margin-bottom:24px}
 .hero h1{font-size:clamp(2.5rem,1.6rem + 2.6vw,4.25rem);font-weight:400;line-height:1.04;max-width:16ch;margin:0 0 24px}
@@ -92,23 +92,12 @@ a,button,summary,label,input{touch-action:manipulation}
 .hero .text-link--light{color:var(--blue)}
 .hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;animation:hero-in .62s var(--ease) .16s both}
 @keyframes hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hero-photo{position:relative;margin:0 0 128px;animation:hero-in .62s var(--ease) .12s both}
+.hero-photo{position:relative;margin:0;animation:hero-in .62s var(--ease) .12s both}
 .hero-photo>img{width:100%;height:100%;object-fit:cover;object-position:center 28%;min-height:480px}
 @media (min-width:1001px){
   .hero__inner{width:100%;max-width:none;padding-left:max(24px,calc((100vw - var(--shell))/2));padding-right:0}
   .hero-photo>img{min-height:640px}
 }
-.hero-photo__card{position:absolute;left:24px;bottom:-118px;width:min(384px,calc(100% - 48px));padding:24px;background:rgba(255,255,255,.92);color:var(--ink);border:1px solid rgba(255,255,255,.7);box-shadow:0 16px 40px rgba(0,0,0,.14)}
-@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
-  .hero-photo__card{background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
-}
-.file__head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px;font-size:12px;font-weight:600;color:var(--muted)}
-.file__head span:first-child{font-family:var(--display);font-size:1rem;font-weight:800;color:var(--black)}
-.hero-photo__facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0}
-.hero-photo__facts dt{font-size:12px;color:var(--muted)}
-.hero-photo__facts dd{margin:4px 0 0;font-size:14px;font-weight:600;color:var(--black)}
-.file__note{margin-top:16px;font-size:14px}
-.file__note a{color:var(--blue);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- chapter manifesto ---------- */
 .manifesto{padding:0 0 112px}
@@ -329,7 +318,6 @@ a,button,summary,label,input{touch-action:manipulation}
 @media (max-width:1000px){
   .hero__inner{grid-template-columns:1fr;gap:0;padding:64px 0 0}
   .hero__copy{padding:0 0 48px}
-  .hero-photo{margin-bottom:128px}
   .hero-photo>img{min-height:0;aspect-ratio:16/10}
   .field-note{padding:0 0 64px}
   .field-note__image{aspect-ratio:16/9}
@@ -372,10 +360,6 @@ a,button,summary,label,input{touch-action:manipulation}
   .lede{font-size:17px}
   .hero__actions{flex-direction:column;align-items:stretch}
   .hero__actions .button{width:100%}
-  .hero-photo{margin-bottom:112px}
-  .hero-photo__card{left:12px;right:12px;bottom:-104px;width:auto;padding:16px;box-shadow:6px 6px 0 var(--black)}
-  .hero-photo__facts{gap:8px 12px}
-  .hero-photo__facts dd{font-size:13px}
   .manifesto{padding:64px 0}
   .manifesto__head,.domain-index__head,.event-reel__head,.crew-register__head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:32px}
   .domain-index{padding:64px 0}
@@ -433,5 +417,4 @@ a,button,summary,label,input{touch-action:manipulation}
   .hero,.field-note,.domain-index,.contact,.doc-section--alt{background:var(--white);color:var(--black)}
   .hero h1,.lede,.hero__proof span,.domain-index *, .contact *{color:var(--black)}
   .hero__inner,.contact__inner{grid-template-columns:1fr 1fr}
-  .hero-photo__card{position:static;box-shadow:none;margin-top:16px}
 }
