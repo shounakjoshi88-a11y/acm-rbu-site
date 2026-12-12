@@ -46,7 +46,7 @@ for (const [label, text, needles] of [
   ["classic", classic, ["Where computing is built", "data-stage", "City fold", "The record", "Prajwalan 2K26", "/professional/team/", "320w"]],
   ["city", city, ['id="stage"', 'id="top"', 'id="chapters"', 'id="foot"']],
   ["city source", citySource, ["City fold", "faculty/devishree-naidu.jpg", "buildRiver"]],
-  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "id=\"work\"", "id=\"questions\"", "domain-grid", "event-card", "style-switch", "aria-label=\"Page style\"", "srcset=", "decoding=\"async\""]],
+  ["professional", professional, ["Computing is something we build together", "id=\"about\"", "id=\"domains\"", "id=\"events\"", "id=\"crew\"", "id=\"contact\"", "About the chapter", "Faculty coordinators", "join__foot", "domain-grid", "event-card", "style-switch", "aria-label=\"Page style\"", "srcset=", "decoding=\"async\""]],
 ]) {
   for (const needle of needles) {
     if (!text.includes(needle)) problems.push(`${label} output missing "${needle}"`);
